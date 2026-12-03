@@ -667,6 +667,10 @@ html[data-theme="white"] .btn-theme { color:var(--text-secondary); border-color:
 .sign-inputs { background:var(--card); border:1.5px solid #b6e6f2; border-radius:var(--radius-lg); padding:18px 18px 8px; margin-bottom:16px; }
 .sign-inputs h4 { font-size:15px; margin-bottom:4px; color:var(--navy); }
 .sign-inputs .si-desc { font-size:12.5px; color:var(--text-secondary); line-height:1.6; margin-bottom:12px; }
+/* 서명자 화면 — 작성 중 자동 저장 안내 · 되살림 안내 */
+.sd-note { font-size:11.5px; color:var(--text-muted); line-height:1.6; margin:-6px 0 12px; }
+.mk-box .sd-note { margin:6px 0 0; }
+.sd-btns { display:flex; gap:6px; flex-wrap:wrap; }
 .si-row { margin-bottom:14px; }
 .si-row > label { display:block; font-size:13.5px; font-weight:700; margin-bottom:4px; }
 .si-row > label em { color:var(--danger); font-style:normal; }
@@ -2934,6 +2938,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
         <div class="signer-progress" id="signerProgress"></div>
       </div>
       <div class="rr-banner" id="rrBanner" style="display:none;"></div>
+      <div class="draft-bar" id="signDraftBar" style="display:none;"></div>
       <div id="doneMsgBox" style="display:none;background:linear-gradient(135deg,#ecfdf5,#f0f9ff);border:1.5px solid #a7f3d0;border-radius:var(--radius-lg);padding:24px;text-align:center;margin-bottom:20px;color:var(--navy);"></div>
       <div class="mk-box" id="signMarksBox" style="display:none;"></div>
       <div class="mk-bar" id="signMarksBar" style="display:none;"></div>
@@ -4467,7 +4472,7 @@ async function routeByProfile() {
 // ============================================================
 const SB_FN_ADMIN = SB_URL + '/functions/v1/esign-admin';
 const APP_URL = shareBase();
-const BUILD = '2026-11-23.4';   // 배포 확인용. 화면 하단과 콘솔에 표시된다.
+const BUILD = '2026-12-03.2';   // 배포 확인용. 화면 하단과 콘솔에 표시된다.
 
 
 // ============================================================
@@ -11935,6 +11940,12 @@ const SL = {
     popup_blocked: '팝업이 차단되었습니다. 「완료 문서 다운로드」를 이용해주세요.', orig_missing: '원본 문서를 찾을 수 없습니다.',
     in_title: '작성할 항목',
     in_desc: '요청자가 서명과 함께 받으려는 정보입니다. 입력한 내용은 완료 문서에 함께 들어갑니다.',
+    sd_note: '입력한 내용은 이 기기에만 24시간 동안 임시 저장되며, 서명을 마치면 바로 지워집니다.',
+    sd_restored: '작성하던 내용을 불러왔습니다 ({at} 저장). 이어서 작성하시겠어요?',
+    sd_continue: '이어서 작성',
+    sd_reset: '처음부터 다시',
+    sd_reset_confirm: '작성하던 내용을 지우고 처음부터 다시 작성할까요?',
+    sd_reset_done: '작성하던 내용을 지웠습니다.',
     in_optional: '(선택)',
     in_hint_phone: '숫자만 입력하세요. 하이픈(-)은 자동으로 들어갑니다.',
     in_hint_digits: '숫자만 입력할 수 있습니다.',
@@ -12149,6 +12160,12 @@ const SL = {
     popup_blocked: 'The pop-up was blocked. Please use 「Download completed document」.', orig_missing: 'The original document could not be found.',
     in_title: 'Information to fill in',
     in_desc: 'The requester asks you to provide the following along with your signature. Your entries will appear on the completed document.',
+    sd_note: 'Your entries are saved temporarily on this device only, for 24 hours, and are deleted as soon as you finish signing.',
+    sd_restored: 'We restored what you were filling in (saved {at}). Would you like to continue?',
+    sd_continue: 'Continue',
+    sd_reset: 'Start over',
+    sd_reset_confirm: 'Delete what you entered and start over?',
+    sd_reset_done: 'Your entries have been cleared.',
     in_optional: '(optional)',
     in_hint_phone: 'Numbers only. Hyphens are added automatically.',
     in_hint_digits: 'Numbers only.',
@@ -12362,6 +12379,12 @@ const SL = {
     popup_blocked: '弹出窗口被拦截。请使用「下载已完成文件」。', orig_missing: '找不到原始文件。',
     in_title: '需要填写的信息',
     in_desc: '请求方希望您在签名时一并填写以下信息。填写内容将显示在完成的文件中。',
+    sd_note: '您填写的内容仅在本设备上临时保存24小时，完成签名后将立即删除。',
+    sd_restored: '已恢复您之前填写的内容（{at} 保存）。要继续填写吗？',
+    sd_continue: '继续填写',
+    sd_reset: '重新开始',
+    sd_reset_confirm: '要删除已填写的内容并重新开始吗？',
+    sd_reset_done: '已删除填写的内容。',
     in_optional: '（选填）',
     in_hint_phone: '仅限数字，连字符（-）将自动添加。',
     in_hint_digits: '仅可输入数字。',
@@ -12575,6 +12598,12 @@ const SL = {
     popup_blocked: 'ポップアップがブロックされました。「完了文書をダウンロード」をご利用ください。', orig_missing: '元の文書が見つかりません。',
     in_title: '記入項目',
     in_desc: '依頼者が署名とあわせて記入をお願いしている項目です。入力内容は完了文書に記載されます。',
+    sd_note: '入力内容はこの端末にのみ24時間一時保存され、署名が完了するとすぐに削除されます。',
+    sd_restored: '入力途中の内容を復元しました（{at} 保存）。続きから入力しますか？',
+    sd_continue: '続きから入力',
+    sd_reset: '最初からやり直す',
+    sd_reset_confirm: '入力した内容を削除して、最初からやり直しますか？',
+    sd_reset_done: '入力内容を削除しました。',
     in_optional: '（任意）',
     in_hint_phone: '数字のみ入力してください。ハイフン（-）は自動で入ります。',
     in_hint_digits: '数字のみ入力できます。',
@@ -12788,6 +12817,12 @@ const SL = {
     popup_blocked: 'Cửa sổ bật lên bị chặn. Vui lòng dùng 「Tải tài liệu đã hoàn tất」.', orig_missing: 'Không tìm thấy tài liệu gốc.',
     in_title: 'Thông tin cần điền',
     in_desc: 'Người yêu cầu đề nghị bạn điền các thông tin sau cùng với chữ ký. Nội dung bạn nhập sẽ xuất hiện trên tài liệu hoàn tất.',
+    sd_note: 'Nội dung bạn nhập chỉ được lưu tạm trên thiết bị này trong 24 giờ và sẽ bị xóa ngay khi bạn ký xong.',
+    sd_restored: 'Đã khôi phục nội dung bạn đang điền (lưu lúc {at}). Bạn có muốn tiếp tục không?',
+    sd_continue: 'Tiếp tục',
+    sd_reset: 'Làm lại từ đầu',
+    sd_reset_confirm: 'Xóa nội dung đã nhập và làm lại từ đầu?',
+    sd_reset_done: 'Đã xóa nội dung đã nhập.',
     in_optional: '(không bắt buộc)',
     in_hint_phone: 'Chỉ nhập số. Dấu gạch nối (-) được thêm tự động.',
     in_hint_digits: 'Chỉ được nhập số.',
@@ -13015,14 +13050,20 @@ function setSignLang(lang) {
     myInputs().forEach(cfPaintInput);
   }
   if (state.cf) cfOpen(state.cf);
+  renderSignDraftBar();
   if (document.getElementById('typedFontGrid')) updateTypedPreview();
   if (lang !== 'ko') hidePromoBar();
 }
 
 async function openSignByToken(token) {
+  saveSignDraftNow();   // 쓰던 것이 있으면 먼저 저장
   state.signToken = token;
   state.signedPdf = null;
   state.signTexts = {};
+  state.signDraftKey = null; state.signDraftAt = null;
+  renderSignDraftBar();
+  // 작성 중 자동 저장 이름 (요청자의 미리보기에서는 쓰지 않는다)
+  const draftKey = state.signPreview ? null : await signDraftKeyFor(token);
   showPage('signPage');
   // 서명 버튼 자리는 문서마다 다시 그린다 (완료 문서 · 미리보기가 바꿔 놓았을 수 있다)
   const sa0 = document.querySelector('.sign-actions');
@@ -13056,6 +13097,8 @@ async function openSignByToken(token) {
   hideAccessLock();
 
   if (error || !data?.ok) {
+    // 더 이상 서명할 수 없는 문서면 이 기기에 남은 작성 내용도 지운다 (통신 오류 · 예약 발송 전에는 그대로 둔다)
+    if (draftKey && ['INVALID_TOKEN', 'DEADLINE_PASSED', 'DOC_CANCELLED', 'DOC_EXPIRED'].includes(data?.error)) clearSignDraft(draftKey);
     const msgs = {
       INVALID_TOKEN: st('err_INVALID_TOKEN'),
       DEADLINE_PASSED: st('err_DEADLINE_PASSED'),
@@ -13073,6 +13116,10 @@ async function openSignByToken(token) {
 
   state.signData = data;
   const d = data.document, s = data.signer;
+  // 작성하던 내용 (이미 서명했거나 끝난 문서면 지운다)
+  state.signDraftKey = draftKey;
+  if (draftKey && !signDraftOpen()) clearSignDraft(draftKey);
+  const draft = signDraftOpen() ? readSignDraft() : null;
   // 기입 항목 · 요청자가 정한 서명자 언어 (서명자가 직접 고른 언어가 있으면 그쪽이 우선)
   state.signInputVals = {};
   const inp = await loadSignInputs(token);
@@ -13080,12 +13127,16 @@ async function openSignByToken(token) {
     state.signLang = inp.lang;
     applySignLang();
   }
+  if (draft) restoreSignDraftInputs(draft);   // 작성하던 값이 먼저, 간편 가입 「내 정보」는 그다음 빈 칸만
   renderSignInputsBox();
   renderAfterNoteBox();
   if (state.signPreview) { const sa = document.getElementById('signerAcct'); if (sa) sa.style.display = 'none'; }
   else await renderSignerAcct();     // 간편 가입한 서명자면 내 정보로 기입 항목을 먼저 채운다
   await loadSignMarks(token);
+  if (draft) restoreSignDraftMarks(draft);
   renderSignMarksBox();
+  state.signDraftAt = draft ? draft.at : null;
+  renderSignDraftBar();
 
   document.getElementById('signDocTitle').textContent = d.title;
   document.getElementById('signRequester').textContent = d.requester_name;
@@ -13393,6 +13444,7 @@ async function renderSignerAcct() {
   cfProgress();
 }
 function signerOAuth(provider) {
+  saveSignDraftNow();   // 카카오 · 구글 다녀오는 동안 작성하던 내용이 남도록
   try { localStorage.setItem('io_signer_return', JSON.stringify({ token: state.signToken, at: Date.now() })); } catch (e) {}
   return signInWithProvider(provider);
 }
@@ -13593,7 +13645,7 @@ function renderSignInputsBox() {
   };
   box.style.display = '';
   box.innerHTML =
-    '<h4>' + ic('file-pen-line') + ' ' + st('in_title') + '<span class="si-prog" id="siProg"></span></h4><p class="si-desc">' + st('in_desc') + '</p>' +
+    '<h4>' + ic('file-pen-line') + ' ' + st('in_title') + '<span class="si-prog" id="siProg"></span></h4><p class="si-desc">' + st('in_desc') + '</p>' + signDraftNoteHtml() +
     '<p class="si-tap">' + ic('pointer') + ' ' + st('in_tap') + '</p>' +
     (state.signerAcct?.complete ? '<label class="sa-save"><input type="checkbox" id="saSave" checked> ' + st('sa_save') + '</label>' : '') +
     mine.map(f =>
@@ -13637,6 +13689,7 @@ function onSignInput(el) {
     if (bi && bi !== el) bi.value = el.value;
     cfZoom();
   }
+  scheduleSignDraftSave();
 }
 function showSignInputErr(f, key) {
   const row = document.getElementById('sirow_' + f.id);
@@ -13766,6 +13819,163 @@ function copyDocInputs() {
     .catch(() => showToast('복사하지 못했습니다.'));
 }
 
+// ===== 서명자 작성 중 자동 저장 (이 기기에만 · 24시간) =====
+// 카카오톡 안의 브라우저를 닫거나 다른 앱에 다녀오는 사이 화면이 새로 열려도 작성하던 내용이 남도록.
+// 저장: 작성할 항목 값 · 직접 추가한 항목(위치 · 크기 · 글자).
+// 저장하지 않음: 동의 체크(제출할 때마다 새로 받는다) · 서명 그림 · 접근 암호.
+// 지우는 때: 서명을 마치면 · 이미 서명했거나 끝난(취소 · 만료 · 기한 지남) 문서로 열리면 ·
+//            「처음부터 다시」 · 마지막 입력 후 24시간이 지나면 (어느 화면으로 열든).
+// 서명 링크(토큰) 원문은 기기에 남기지 않고 바꾼 값으로 이름을 짓는다. 요청자의 미리보기에서는 쓰지 않는다.
+const SIGN_DRAFT_PREFIX = 'io_sign_draft:';
+const SIGN_DRAFT_TTL = 24 * 3600000;
+let signDraftTimer = null, signDraftDirty = false;
+
+async function signDraftKeyFor(token) {
+  if (!token) return null;
+  const src = 'io-sign-draft|' + token;
+  try {
+    const h = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(src)));
+    return SIGN_DRAFT_PREFIX + Array.from(h.slice(0, 12), b => b.toString(16).padStart(2, '0')).join('');
+  } catch (e) {
+    // crypto.subtle 을 쓸 수 없는 브라우저 — 간단한 해시로 대신한다
+    let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+    for (let i = 0; i < src.length; i++) {
+      const c = src.charCodeAt(i);
+      h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677);
+    }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return SIGN_DRAFT_PREFIX + 'f' + (h2 >>> 0).toString(16).padStart(8, '0') + (h1 >>> 0).toString(16).padStart(8, '0');
+  }
+}
+// 저장한 지 24시간 안인지 (기기 시계가 앞으로 크게 어긋난 값도 버린다)
+const signDraftFresh = at => { const n = Date.now(); return at > 0 && n - at < SIGN_DRAFT_TTL && at - n < 3600000; };
+
+// 이 문서에 저장해도 되는 상태인지 (미리보기 아님 · 서명 전 · 끝나지 않은 문서)
+function signDraftOpen() {
+  return !!state.signDraftKey && !state.signPreview && !!state.signData &&
+    state.signData.signer?.status !== 'signed' &&
+    !['complete', 'cancelled', 'expired'].includes(state.signData.document?.status);
+}
+function readSignDraft() {
+  if (!state.signDraftKey) return null;
+  try {
+    const d = JSON.parse(localStorage.getItem(state.signDraftKey) || 'null');
+    if (d && d.v === 1 && signDraftFresh(d.at)) return d;
+    if (d) localStorage.removeItem(state.signDraftKey);
+  } catch (e) {}
+  return null;
+}
+function saveSignDraftNow() {
+  clearTimeout(signDraftTimer); signDraftTimer = null;
+  if (!signDraftDirty || !signDraftOpen()) return;
+  signDraftDirty = false;
+  const inputs = {};
+  myInputs().forEach(f => { const v = state.signInputVals?.[f.id]; if (v != null) inputs[f.id] = String(v); });
+  const rect = r => r ? { x: r.x, y: r.y, w: r.w, h: r.h } : undefined;
+  const marks = state.signMarksAllow
+    ? (state.myMarks || []).map(m => ({ kind: m.kind, page: m.page || 1, x: m.x, y: m.y, w: m.w, h: m.h, value: m.kind === 'text' ? String(m.value || '') : '',
+        label: m.label ? String(m.label).slice(0, 60) : undefined, cell: rect(m.cell), free: m.free ? true : undefined, bound: m.free ? rect(m.bound) : undefined }))
+    : null;
+  const has = Object.values(inputs).some(v => v.trim()) || !!marks?.length;
+  try {
+    if (has) localStorage.setItem(state.signDraftKey, JSON.stringify({ v: 1, at: Date.now(), inputs, marks }));
+    else localStorage.removeItem(state.signDraftKey);
+  } catch (e) { /* 저장 공간이 없거나 저장이 막힌 브라우저 — 서명에는 영향 없음 */ }
+}
+// 입력할 때마다 (잠깐 쉬었다가) 저장
+function scheduleSignDraftSave() {
+  if (!signDraftOpen()) return;
+  signDraftDirty = true;
+  clearTimeout(signDraftTimer);
+  signDraftTimer = setTimeout(saveSignDraftNow, 300);
+}
+function clearSignDraft(key) {
+  clearTimeout(signDraftTimer); signDraftTimer = null; signDraftDirty = false;
+  state.signDraftAt = null;
+  const k = key || state.signDraftKey;
+  if (k) { try { localStorage.removeItem(k); } catch (e) {} }
+  renderSignDraftBar();
+}
+// 24시간 지난 것 정리 (같은 기기를 다른 사람이 쓸 수 있으니)
+function sweepSignDrafts() {
+  try {
+    for (let i = localStorage.length - 1; i >= 0; i--) {
+      const k = localStorage.key(i);
+      if (!k || !k.startsWith(SIGN_DRAFT_PREFIX)) continue;
+      let at = 0;
+      try { at = +(JSON.parse(localStorage.getItem(k) || 'null')?.at) || 0; } catch (e) {}
+      if (!signDraftFresh(at)) localStorage.removeItem(k);
+    }
+  } catch (e) {}
+}
+// 다른 앱으로 넘어가거나 화면이 닫히는 순간 — 기다리던 저장을 바로
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveSignDraftNow(); });
+window.addEventListener('pagehide', saveSignDraftNow);
+
+// 다시 열었을 때 되살리기 — 지금 문서에 있는 항목만
+function restoreSignDraftInputs(d) {
+  let n = 0;
+  Object.entries(d?.inputs || {}).forEach(([id, v]) => {
+    const f = myInputs().find(x => String(x.id) === id);
+    if (!f || typeof v !== 'string') return;
+    state.signInputVals[f.id] = v.slice(0, 500);
+    n++;
+  });
+  return n;
+}
+const SIGN_DRAFT_KINDS = ['text', 'check', 'signature'];
+function restoreSignDraftMarks(d) {
+  if (!state.signMarksAllow || !Array.isArray(d?.marks)) return 0;
+  const num = v => typeof v === 'number' && isFinite(v);
+  const okRect = r => r && num(r.x) && num(r.y) && num(r.w) && num(r.h) &&
+    r.w > 0 && r.h > 0 && r.x >= 0 && r.y >= 0 && r.x + r.w <= 1.001 && r.y + r.h <= 1.001;
+  const rect = r => okRect(r) ? { x: r.x, y: r.y, w: r.w, h: r.h } : undefined;
+  state.myMarks = d.marks
+    .filter(m => m && SIGN_DRAFT_KINDS.includes(m.kind) && okRect(m))
+    .slice(0, 50)
+    .map(m => {
+      const o = { kind: m.kind, page: Math.max(1, parseInt(m.page, 10) || 1), x: m.x, y: m.y, w: m.w, h: m.h,
+        value: m.kind === 'text' ? String(m.value || '').slice(0, 200) : '', key: 'k' + Math.random().toString(36).slice(2) };
+      if (typeof m.label === 'string' && m.label) o.label = m.label.slice(0, 60);
+      const cell = rect(m.cell); if (cell) o.cell = cell;
+      if (m.free === true) { o.free = true; const b = rect(m.bound); if (b) o.bound = b; }
+      return o;
+    });
+  return state.myMarks.length;
+}
+// 작성할 항목 상자 안 한 줄 안내
+const signDraftNoteHtml = () => signDraftOpen() ? '<p class="sd-note"><svg class="ico" aria-hidden="true"><use href="#i-save"/></svg> ' + st('sd_note') + '</p>' : '';
+// 맨 위 안내: 「작성하던 내용을 불러왔습니다. 이어서 작성하시겠어요?」 [이어서 작성] [처음부터 다시]
+function renderSignDraftBar() {
+  const bar = document.getElementById('signDraftBar');
+  if (!bar) return;
+  if (!state.signDraftAt || !signDraftOpen()) { bar.style.display = 'none'; bar.innerHTML = ''; return; }
+  const at = new Date(state.signDraftAt).toLocaleString(SIGN_LOCALE[state.signLang] || 'ko-KR',
+    { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+  bar.style.display = '';
+  bar.innerHTML = '<span><svg class="ico" aria-hidden="true"><use href="#i-save"/></svg> ' + esc(st('sd_restored', { at })) + '</span>' +
+    '<span class="sd-btns"><button type="button" onclick="dismissSignDraftBar()">' + esc(st('sd_continue')) + '</button>' +
+    '<button type="button" onclick="resetSignDraft()">' + esc(st('sd_reset')) + '</button></span>';
+}
+function dismissSignDraftBar() { state.signDraftAt = null; renderSignDraftBar(); }
+// 「처음부터 다시」 — 이 기기에 저장한 것을 지우고 처음 열었을 때로 (서버에 있던 값 · 간편 가입 「내 정보」만 다시 채운다)
+function resetSignDraft() {
+  if (!confirm(st('sd_reset_confirm'))) return;
+  if (state.cf) { state.cf = null; cfClose(); }   // 열려 있던 입력줄은 닫는다 (지운 값을 다시 쓰지 않게)
+  clearSignDraft();
+  state.signInputVals = {};
+  if (state.signerAcct) autoFillFromProfile();
+  renderSignInputsBox();
+  myInputs().forEach(cfPaintInput);
+  cfProgress();
+  if (state.signMarksAllow) {
+    state.myMarks = (state.signMarks || []).filter(m => m.mine).map(m => ({ ...m, key: 'k' + Math.random().toString(36).slice(2) }));
+    renderSignMarksBox(); renderMyMarks();
+  }
+  showToast(st('sd_reset_done'));
+}
+
 // ===== 서명자 직접 추가 (체크 · 텍스트 · 서명란) =====
 // 요청자: 서명자별 허락
 function renderMarkPerms() {
@@ -13837,6 +14047,7 @@ function renderSignMarksBox() {
   box.innerHTML =
     '<h4>' + ic('square-plus') + ' ' + st('mk_title') + '<span class="mk-count">' + st('mk_count', { n: (state.myMarks || []).length }) + '</span></h4>' +
     '<p class="mk-desc mk-tapnote">' + ic('pointer') + ' ' + st('mk_tapnote') + '</p>' +
+    (myInputs().length ? '' : signDraftNoteHtml()) +   // 작성할 항목이 있으면 그 상자에 한 번만
     (mkAreas().length ? '<p class="mk-desc mk-area-note">' + ic('square-dashed') + ' ' + st('mk_area_only') + '</p>' : '') +
     // 안내는 서명자가 접거나 펼친 그대로 둔다
     '<details' + (state.mkGuideOpen ? ' open' : '') + ' ontoggle="state.mkGuideOpen=this.open"><summary>' + st('mk_how') + '</summary><ol>' +
@@ -13905,6 +14116,7 @@ function removeMyMark(key) {
   state.myMarks = (state.myMarks || []).filter(x => x.key !== key);
   if (state.cf?.m?.key === key) { state.cf = null; cfClose(); }
   renderMyMarks(); renderSignMarksBox();
+  scheduleSignDraftSave();
 }
 function checkSignMarks() {
   if (!state.signMarksAllow) return true;
@@ -14470,6 +14682,7 @@ function cfFinishMark(m) {
   if (!m.value) state.myMarks = (state.myMarks || []).filter(x => x !== m);
   renderMyMarks();
   renderSignMarksBox();
+  scheduleSignDraftSave();
 }
 function cfOnInput() {
   const t = state.cf, inp = document.querySelector('#cfBar .cf-inp');
@@ -14493,6 +14706,7 @@ function cfOnInput() {
     cfPaintMark(t.m);
   }
   cfZoom();
+  scheduleSignDraftSave();
 }
 function cfAct(a) {
   const t = state.cf;
@@ -14549,6 +14763,7 @@ function cfNudge(m, d) {
   cfPaintMark(m);
   cfZoom();
   cfReveal();
+  scheduleSignDraftSave();
 }
 // 글자 칸 → 체크 · 서명 자리로 바꾸기
 function cfConvert(m, kind) {
@@ -14568,6 +14783,7 @@ function cfConvert(m, kind) {
   state.cf = null;
   cfClose();
   renderMyMarks(); renderSignMarksBox();
+  scheduleSignDraftSave();
   if (kind === 'sign') goSignFromField();
 }
 // 빈 곳을 눌러 새로 추가 — □ 는 체크, 서명 자리는 서명, 칸은 그 칸 크기의 글자 칸, 칸이 아니면 누른 자리에
@@ -14583,6 +14799,7 @@ function cfCreateAt(pg, page, px, py, det0) {
     state.myMarks = (state.myMarks || []).concat({ key, kind: 'check', page, ...cfRatio(pg, r), value: '' });
     if (state.cf) cfClose();
     renderMyMarks(); renderSignMarksBox();
+    scheduleSignDraftSave();
     return;
   }
   const sig = cfSigSpot(pg, page, det, px, py);
@@ -14590,6 +14807,7 @@ function cfCreateAt(pg, page, px, py, det0) {
     state.myMarks = (state.myMarks || []).concat({ key, kind: 'signature', page, ...cfRatio(pg, cfClip(pg, page, sig)), value: '' });
     if (state.cf) cfClose();
     renderMyMarks(); renderSignMarksBox();
+    scheduleSignDraftSave();
     goSignFromField();
     return;
   }
@@ -14645,6 +14863,7 @@ function onSignDocTap(e) {
     if (m.kind === 'check') {   // 다시 누르면 체크를 지운다
       state.myMarks = state.myMarks.filter(x => x !== m);
       renderMyMarks(); renderSignMarksBox();
+      scheduleSignDraftSave();
       return;
     }
     goSignFromField();
@@ -17316,6 +17535,7 @@ async function submitPendingSignature(btn) {
     }
 
     if (!out.ok) {
+      if (out.error === 'ALREADY_SIGNED') { clearSignDraft(); state.signDraftKey = null; }
       const msgs = {
         ALREADY_SIGNED: st('err_ALREADY_SIGNED'),
         CONSENT_REQUIRED: st('err_CONSENT_REQUIRED'),
@@ -17326,6 +17546,8 @@ async function submitPendingSignature(btn) {
       return;
     }
 
+    // 서명을 마쳤으니 이 기기에 임시 저장한 작성 내용은 바로 지운다
+    clearSignDraft(); state.signDraftKey = null;
     closeSigModal();
     closePdfOverlay();
     state.signedNow = pend;   // 완료 화면의 「내가 서명한 문서 보기」에 쓴다
@@ -17489,6 +17711,7 @@ function init() {
   lpSetCycle('m');
   document.querySelectorAll('.headerLogoClone').forEach(el => el.src = LOGO_W);
   applyMode(curMode());
+  sweepSignDrafts();   // 24시간 지난 서명자 작성 내용은 어느 화면으로 열든 지운다
   // 앱으로 설치할 수 있게 서비스 워커 등록 (https 에서만 · 화면은 캐시하지 않는다)
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
   initSigners();
