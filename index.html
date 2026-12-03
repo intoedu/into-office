@@ -218,9 +218,9 @@ input,select,textarea { font-family:inherit; }
 .lp-plan .price-note { font-size:12px; color:var(--text-muted); margin-top:5px; min-height:18px; }
 .lp-plan ul { list-style:none; margin:20px 0 22px; display:flex; flex-direction:column; gap:9px; flex:1; }
 .lp-plan li { font-size:13px; color:var(--text-secondary); display:flex; gap:8px; align-items:flex-start; line-height:1.55; }
-.lp-plan li::before { content:'✓'; color:var(--cyan); font-weight:700; flex-shrink:0; }
+.lp-plan li::before { content:''; width:14px; height:14px; margin-top:3px; background-color:var(--cyan); -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat; flex-shrink:0; }
 .lp-plan li.muted { color:var(--text-muted); }
-.lp-plan li.muted::before { content:'·'; color:var(--text-muted); }
+.lp-plan li.muted::before { content:'·'; color:var(--text-muted); width:14px; height:auto; margin-top:0; text-align:center; background:none; -webkit-mask:none; mask:none; }
 .lp-plan .lp-btn { width:100%; text-align:center; }
 .lp-btn-soft { background:rgba(14,45,77,.06); color:var(--navy); }
 .lp-btn-soft:hover { background:rgba(14,45,77,.11); }
@@ -716,6 +716,8 @@ html[data-theme="white"] .btn-theme { color:var(--text-secondary); border-color:
 .cf-step { margin-left:auto; font-size:12.5px; color:var(--text-muted); font-weight:700; white-space:nowrap; }
 .cf-x { margin-left:8px; width:30px; height:30px; border-radius:8px; border:1px solid var(--border); background:var(--card); color:var(--text-secondary); font-size:14px; cursor:pointer; flex:none; }
 .cf-step:empty + .cf-x { margin-left:auto; }
+.cf-x { display:inline-flex; align-items:center; justify-content:center; padding:0; }
+.cf-btn .ico { vertical-align:-.22em; }
 .cf-zoom { display:block; width:100%; height:56px; margin:6px 0; border-radius:8px; border:1px solid var(--border); background:#fff; }
 .cf-inp { width:100%; padding:11px 12px; border:2px solid var(--cyan); border-radius:10px; font-size:16px; font-family:inherit; outline:none; background:#fff; color:#0e2d4d; }
 .cf-bar.mark .cf-inp { border-color:#7c3aed; }
@@ -1350,7 +1352,7 @@ select.sel { width:100%; padding:12px 14px; border:1.5px solid var(--border); bo
 .typed-font .tf-label b { font-size:9.5px; color:#fff; background:var(--cyan); border-radius:4px; padding:1px 4px; margin-left:3px; }
 .typed-font .tf-label { position:absolute; left:10px; bottom:6px; font-size:11px; color:var(--text-muted); font-family:'Pretendard Variable', Pretendard, sans-serif; }
 .typed-font.sel { border-color:var(--cyan); background:rgba(4,183,221,.06); box-shadow:0 0 0 3px rgba(4,183,221,.15); }
-.typed-font.sel::after { content:'✓'; position:absolute; right:10px; top:6px; font-size:13px; font-weight:800; color:var(--cyan); font-family:sans-serif; }
+.typed-font.sel::after { content:''; position:absolute; right:10px; top:9px; width:15px; height:15px; background-color:var(--cyan); -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat; }
 .upload-sig-zone { border:2px dashed var(--border); border-radius:8px; padding:24px; text-align:center; cursor:pointer; transition:all .2s; }
 .upload-sig-zone:hover { border-color:var(--cyan); background:rgba(4,183,221,0.04); }
 .upload-sig-zone img { max-width:100%; max-height:120px; margin-top:8px; }
@@ -1411,7 +1413,13 @@ select.sel { width:100%; padding:12px 14px; border:1.5px solid var(--border); bo
 .sl-globe { color:#fff; opacity:.8; margin-left:10px; width:17px; height:17px; vertical-align:middle; }
 .sl-globe + .sign-lang { margin-left:6px; }
 html[data-theme="white"] .sl-globe { color:var(--text-secondary); }
+.modal-close .ico { width:18px; height:18px; }
+.cmp-table td b .ico { width:20px; height:20px; stroke-width:2.6; vertical-align:-4px; }
+.smk-item .mk-x .ico, .sig-field .remove-field .ico { width:10px; height:10px; stroke-width:3; vertical-align:0; }
+.ip-chip .x .ico { width:11px; height:11px; vertical-align:-1px; }
+.fld-msg.ok .ico { vertical-align:-.18em; }
 #docSearch, #tplSearch { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238fa0b0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21 21-4.34-4.34'/%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:12px 50%; background-size:16px 16px; padding-left:36px; }
+
 
 
 /* ===== DARK MODE (generated) ===== */
@@ -1615,7 +1623,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
 </head>
 <body>
 <!-- 선 아이콘 스프라이트 — Lucide (https://lucide.dev) · ISC License · Copyright (c) Lucide Icons and Contributors. 쓸 때: <svg class="ico"><use href="#i-이름"/></svg> 또는 JS ic('이름') -->
-<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="i-alarm-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/><path d="M6.38 18.7 4 21"/><path d="M17.64 18.67 20 21"/></symbol><symbol id="i-baby" viewBox="0 0 24 24"><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M15 12h.01"/><path d="M19.38 6.813A9 9 0 0 1 20.8 10.2a2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/><path d="M9 12h.01"/></symbol><symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M4.929 4.929 19.07 19.071"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol><symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></symbol><symbol id="i-book-user" viewBox="0 0 24 24"><path d="M15 13a3 3 0 1 0-6 0"/><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/><circle cx="12" cy="8" r="2"/></symbol><symbol id="i-briefcase-business" viewBox="0 0 24 24"><path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol><symbol id="i-building-2" viewBox="0 0 24 24"><path d="M10 12h4"/><path d="M10 8h4"/><path d="M14 21v-3a2 2 0 0 0-4 0v3"/><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"/><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/></symbol><symbol id="i-bus" viewBox="0 0 24 24"><path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2s-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/></symbol><symbol id="i-bus-front" viewBox="0 0 24 24"><path d="M4 6 2 7"/><path d="M10 6h4"/><path d="m22 7-2-1"/><rect width="16" height="16" x="4" y="3" rx="2"/><path d="M4 11h16"/><path d="M8 15h.01"/><path d="M16 15h.01"/><path d="M6 19v2"/><path d="M18 21v-2"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></symbol><symbol id="i-car-front" viewBox="0 0 24 24"><path d="m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8"/><path d="M7 14h.01"/><path d="M17 14h.01"/><rect width="18" height="8" x="3" y="10" rx="2"/><path d="M5 18v2"/><path d="M19 18v2"/></symbol><symbol id="i-cctv" viewBox="0 0 24 24"><path d="M16.75 12h3.632a1 1 0 0 1 .894 1.447l-2.034 4.069a1 1 0 0 1-1.708.134l-2.124-2.97"/><path d="M17.106 9.053a1 1 0 0 1 .447 1.341l-3.106 6.211a1 1 0 0 1-1.342.447L3.61 12.3a2.92 2.92 0 0 1-1.3-3.91L3.69 5.6a2.92 2.92 0 0 1 3.92-1.3z"/><path d="M2 19h3.76a2 2 0 0 0 1.8-1.1L9 15"/><path d="M2 21v-4"/><path d="M7 9h.01"/></symbol><symbol id="i-chart-column" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></symbol><symbol id="i-circle-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol><symbol id="i-clipboard-list" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol><symbol id="i-clock-9" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6H8"/></symbol><symbol id="i-coins" viewBox="0 0 24 24"><path d="M13.744 17.736a6 6 0 1 1-7.48-7.48"/><path d="M15 6h1v4"/><path d="m6.134 14.768.866-.5 2 3.464"/><circle cx="16" cy="8" r="6"/></symbol><symbol id="i-credit-card" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/><path d="M6 14h2"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></symbol><symbol id="i-file-lock" viewBox="0 0 24 24"><path d="M4 9.8V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2h-3"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M9 17v-2a2 2 0 0 0-4 0v2"/><rect width="8" height="5" x="3" y="17" rx="1"/></symbol><symbol id="i-file-pen-line" viewBox="0 0 24 24"><path d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z"/><path d="M14.487 7.858A1 1 0 0 1 14 7V2"/><path d="M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516"/><path d="M8 18h1"/></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol><symbol id="i-folder-open" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol><symbol id="i-graduation-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol><symbol id="i-hand-coins" viewBox="0 0 24 24"><path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17"/><path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 16 6 6"/><circle cx="16" cy="9" r="2.9"/><circle cx="6" cy="5" r="3"/></symbol><symbol id="i-hand-heart" viewBox="0 0 24 24"><path d="M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m14.45 13.39 5.05-4.694C20.196 8 21 6.85 21 5.75a2.75 2.75 0 0 0-4.797-1.837.276.276 0 0 1-.406 0A2.75 2.75 0 0 0 11 5.75c0 1.2.802 2.248 1.5 2.946L16 11.95"/><path d="m2 15 6 6"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a1 1 0 0 0-2.75-2.91"/></symbol><symbol id="i-handshake" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></symbol><symbol id="i-hash" viewBox="0 0 24 24"><line x1="4" x2="20" y1="9" y2="9"/><line x1="4" x2="20" y1="15" y2="15"/><line x1="10" x2="8" y1="3" y2="21"/><line x1="16" x2="14" y1="3" y2="21"/></symbol><symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol><symbol id="i-import" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m8 11 4 4 4-4"/><path d="M8 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-4"/></symbol><symbol id="i-inbox" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol><symbol id="i-key-round" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></symbol><symbol id="i-landmark" viewBox="0 0 24 24"><path d="M10 18v-7"/><path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/></symbol><symbol id="i-laptop" viewBox="0 0 24 24"><path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z"/><path d="M20.054 15.987H3.946"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13"/><path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11"/><path d="m9 15 6-6"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol><symbol id="i-lock-keyhole" viewBox="0 0 24 24"><circle cx="12" cy="16" r="1"/><rect x="3" y="10" width="18" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></symbol><symbol id="i-mails" viewBox="0 0 24 24"><path d="M17 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 1-1.732"/><path d="m22 5.5-6.419 4.179a2 2 0 0 1-2.162 0L7 5.5"/><rect x="7" y="3" width="15" height="12" rx="2"/></symbol><symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14"/><path d="M8 6v8"/></symbol><symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></symbol><symbol id="i-monitor-down" viewBox="0 0 24 24"><path d="M12 13V7"/><path d="m15 10-3 3-3-3"/><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M12 17v4"/><path d="M8 21h8"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></symbol><symbol id="i-notepad-text" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M12 2v4"/><path d="M16 2v4"/><rect width="16" height="18" x="4" y="4" rx="2"/><path d="M8 10h6"/><path d="M8 14h8"/><path d="M8 18h5"/></symbol><symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></symbol><symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/></symbol><symbol id="i-party-popper" viewBox="0 0 24 24"><path d="M10 2.015a3 3 0 0 1 .836 3.216"/><path d="M14.53 8.849c0-.798.37-1.596 1.755-1.596 1.126 0 1.855-.515 1.855-1.684C18.153 2.948 20.6 2 22 2"/><path d="M15 2h.01"/><path d="M21 16h.01"/><path d="M22 11.764a3 3 0 0 0-4.246.247"/><path d="M22 7h.01"/><path d="M3.828 15.828 8.13 20.13"/><path d="m5.46 11.462 7.001 7"/><path d="M6 3h.01"/><path d="M6.591 8.465a1 1 0 0 1 1.585-.249l7.595 7.454a1 1 0 0 1-.341 1.646l-12.134 4.68A1 1 0 0 1 2 20.713L6.54 8.579z"/></symbol><symbol id="i-pen-tool" viewBox="0 0 24 24"><path d="m18 13-.654-4.736a4 4 0 0 0-2.756-3.266l-9.163-2.9a2 2 0 0 0-2.017.493l-.82.819a2 2 0 0 0-.492 2.017l2.9 9.163a4 4 0 0 0 3.266 2.756L13 18"/><path d="M18.648 12.352a1.205 1.205 0 0 1 1.704 0l1.296 1.296a1.205 1.205 0 0 1 0 1.704l-6.296 6.296a1.205 1.205 0 0 1-1.704 0l-1.296-1.296a1.205 1.205 0 0 1 0-1.704z"/><path d="m3 3 6.586 6.586"/><circle cx="11" cy="11" r="2"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></symbol><symbol id="i-pill" viewBox="0 0 24 24"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7"/><path d="m8.5 8.5 7 7"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></symbol><symbol id="i-plane" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2"/></symbol><symbol id="i-plane-takeoff" viewBox="0 0 24 24"><path d="M2 22h20"/><path d="M6.36 17.4 4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.4 2.4 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z"/></symbol><symbol id="i-pointer" viewBox="0 0 24 24"><path d="M22 14a8 8 0 0 1-8 8"/><path d="M18 11v-1a2 2 0 0 0-2-2 2 2 0 0 0-2 2"/><path d="M14 10V9a2 2 0 0 0-2-2 2 2 0 0 0-2 2v1"/><path d="M10 9.5V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v10"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></symbol><symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></symbol><symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/></symbol><symbol id="i-receipt" viewBox="0 0 24 24"><path d="M12 17V7"/><path d="M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8"/><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z"/></symbol><symbol id="i-rotate-cw" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"/><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M7 21h10"/></symbol><symbol id="i-scroll-text" viewBox="0 0 24 24"><path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"/><path d="M20.7 3.3 9.34 14.66"/></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-signature" viewBox="0 0 24 24"><path d="m21 17-2.156-1.868A.5.5 0 0 0 18 15.5v.5a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1c0-2.545-3.991-3.97-8.5-4a1 1 0 0 0 0 5c4.153 0 4.745-11.295 5.708-13.5a2.5 2.5 0 1 1 3.31 3.284"/><path d="M3 21h18"/></symbol><symbol id="i-smartphone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2" ry="2"/><path d="M12 18h.01"/></symbol><symbol id="i-square-check" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="m16 9-5.5 5.5L8 12"/></symbol><symbol id="i-square-dashed" viewBox="0 0 24 24"><path d="M5 3a2 2 0 0 0-2 2"/><path d="M19 3a2 2 0 0 1 2 2"/><path d="M21 19a2 2 0 0 1-2 2"/><path d="M5 21a2 2 0 0 1-2-2"/><path d="M9 3h1"/><path d="M9 21h1"/><path d="M14 3h1"/><path d="M14 21h1"/><path d="M3 9v1"/><path d="M21 9v1"/><path d="M3 14v1"/><path d="M21 14v1"/></symbol><symbol id="i-square-plus" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M8 12h8"/><path d="M12 8v8"/></symbol><symbol id="i-stamp" viewBox="0 0 24 24"><path d="M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-6 0c0 2 1 2 1 3.5V13"/><path d="M20 15.5a2.5 2.5 0 0 0-2.5-2.5h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1z"/><path d="M5 22h14"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></symbol><symbol id="i-tent" viewBox="0 0 24 24"><path d="M3.5 21 14 3"/><path d="M20.5 21 10 3"/><path d="M15.5 21 12 15l-3.5 6"/><path d="M2 21h20"/></symbol><symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol><symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol><symbol id="i-type" viewBox="0 0 24 24"><path d="M12 4v16"/><path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2"/><path d="M9 20h6"/></symbol><symbol id="i-undo-2" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></symbol></svg>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="i-alarm-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/><path d="M6.38 18.7 4 21"/><path d="M17.64 18.67 20 21"/></symbol><symbol id="i-baby" viewBox="0 0 24 24"><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M15 12h.01"/><path d="M19.38 6.813A9 9 0 0 1 20.8 10.2a2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/><path d="M9 12h.01"/></symbol><symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M4.929 4.929 19.07 19.071"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol><symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></symbol><symbol id="i-book-user" viewBox="0 0 24 24"><path d="M15 13a3 3 0 1 0-6 0"/><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/><circle cx="12" cy="8" r="2"/></symbol><symbol id="i-briefcase-business" viewBox="0 0 24 24"><path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol><symbol id="i-building-2" viewBox="0 0 24 24"><path d="M10 12h4"/><path d="M10 8h4"/><path d="M14 21v-3a2 2 0 0 0-4 0v3"/><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"/><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/></symbol><symbol id="i-bus" viewBox="0 0 24 24"><path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2s-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/></symbol><symbol id="i-bus-front" viewBox="0 0 24 24"><path d="M4 6 2 7"/><path d="M10 6h4"/><path d="m22 7-2-1"/><rect width="16" height="16" x="4" y="3" rx="2"/><path d="M4 11h16"/><path d="M8 15h.01"/><path d="M16 15h.01"/><path d="M6 19v2"/><path d="M18 21v-2"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></symbol><symbol id="i-car-front" viewBox="0 0 24 24"><path d="m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8"/><path d="M7 14h.01"/><path d="M17 14h.01"/><rect width="18" height="8" x="3" y="10" rx="2"/><path d="M5 18v2"/><path d="M19 18v2"/></symbol><symbol id="i-cctv" viewBox="0 0 24 24"><path d="M16.75 12h3.632a1 1 0 0 1 .894 1.447l-2.034 4.069a1 1 0 0 1-1.708.134l-2.124-2.97"/><path d="M17.106 9.053a1 1 0 0 1 .447 1.341l-3.106 6.211a1 1 0 0 1-1.342.447L3.61 12.3a2.92 2.92 0 0 1-1.3-3.91L3.69 5.6a2.92 2.92 0 0 1 3.92-1.3z"/><path d="M2 19h3.76a2 2 0 0 0 1.8-1.1L9 15"/><path d="M2 21v-4"/><path d="M7 9h.01"/></symbol><symbol id="i-chart-column" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></symbol><symbol id="i-circle-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol><symbol id="i-clipboard-list" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol><symbol id="i-clock-9" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6H8"/></symbol><symbol id="i-coins" viewBox="0 0 24 24"><path d="M13.744 17.736a6 6 0 1 1-7.48-7.48"/><path d="M15 6h1v4"/><path d="m6.134 14.768.866-.5 2 3.464"/><circle cx="16" cy="8" r="6"/></symbol><symbol id="i-credit-card" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/><path d="M6 14h2"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></symbol><symbol id="i-file-lock" viewBox="0 0 24 24"><path d="M4 9.8V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2h-3"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M9 17v-2a2 2 0 0 0-4 0v2"/><rect width="8" height="5" x="3" y="17" rx="1"/></symbol><symbol id="i-file-pen-line" viewBox="0 0 24 24"><path d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z"/><path d="M14.487 7.858A1 1 0 0 1 14 7V2"/><path d="M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516"/><path d="M8 18h1"/></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol><symbol id="i-folder-open" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol><symbol id="i-graduation-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol><symbol id="i-hand-coins" viewBox="0 0 24 24"><path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17"/><path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 16 6 6"/><circle cx="16" cy="9" r="2.9"/><circle cx="6" cy="5" r="3"/></symbol><symbol id="i-hand-heart" viewBox="0 0 24 24"><path d="M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m14.45 13.39 5.05-4.694C20.196 8 21 6.85 21 5.75a2.75 2.75 0 0 0-4.797-1.837.276.276 0 0 1-.406 0A2.75 2.75 0 0 0 11 5.75c0 1.2.802 2.248 1.5 2.946L16 11.95"/><path d="m2 15 6 6"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a1 1 0 0 0-2.75-2.91"/></symbol><symbol id="i-handshake" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></symbol><symbol id="i-hash" viewBox="0 0 24 24"><line x1="4" x2="20" y1="9" y2="9"/><line x1="4" x2="20" y1="15" y2="15"/><line x1="10" x2="8" y1="3" y2="21"/><line x1="16" x2="14" y1="3" y2="21"/></symbol><symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol><symbol id="i-import" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m8 11 4 4 4-4"/><path d="M8 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-4"/></symbol><symbol id="i-inbox" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol><symbol id="i-key-round" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></symbol><symbol id="i-landmark" viewBox="0 0 24 24"><path d="M10 18v-7"/><path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/></symbol><symbol id="i-laptop" viewBox="0 0 24 24"><path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z"/><path d="M20.054 15.987H3.946"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13"/><path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11"/><path d="m9 15 6-6"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol><symbol id="i-lock-keyhole" viewBox="0 0 24 24"><circle cx="12" cy="16" r="1"/><rect x="3" y="10" width="18" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></symbol><symbol id="i-mails" viewBox="0 0 24 24"><path d="M17 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 1-1.732"/><path d="m22 5.5-6.419 4.179a2 2 0 0 1-2.162 0L7 5.5"/><rect x="7" y="3" width="15" height="12" rx="2"/></symbol><symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14"/><path d="M8 6v8"/></symbol><symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></symbol><symbol id="i-monitor-down" viewBox="0 0 24 24"><path d="M12 13V7"/><path d="m15 10-3 3-3-3"/><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M12 17v4"/><path d="M8 21h8"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></symbol><symbol id="i-notepad-text" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M12 2v4"/><path d="M16 2v4"/><rect width="16" height="18" x="4" y="4" rx="2"/><path d="M8 10h6"/><path d="M8 14h8"/><path d="M8 18h5"/></symbol><symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></symbol><symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/></symbol><symbol id="i-party-popper" viewBox="0 0 24 24"><path d="M10 2.015a3 3 0 0 1 .836 3.216"/><path d="M14.53 8.849c0-.798.37-1.596 1.755-1.596 1.126 0 1.855-.515 1.855-1.684C18.153 2.948 20.6 2 22 2"/><path d="M15 2h.01"/><path d="M21 16h.01"/><path d="M22 11.764a3 3 0 0 0-4.246.247"/><path d="M22 7h.01"/><path d="M3.828 15.828 8.13 20.13"/><path d="m5.46 11.462 7.001 7"/><path d="M6 3h.01"/><path d="M6.591 8.465a1 1 0 0 1 1.585-.249l7.595 7.454a1 1 0 0 1-.341 1.646l-12.134 4.68A1 1 0 0 1 2 20.713L6.54 8.579z"/></symbol><symbol id="i-pen-tool" viewBox="0 0 24 24"><path d="m18 13-.654-4.736a4 4 0 0 0-2.756-3.266l-9.163-2.9a2 2 0 0 0-2.017.493l-.82.819a2 2 0 0 0-.492 2.017l2.9 9.163a4 4 0 0 0 3.266 2.756L13 18"/><path d="M18.648 12.352a1.205 1.205 0 0 1 1.704 0l1.296 1.296a1.205 1.205 0 0 1 0 1.704l-6.296 6.296a1.205 1.205 0 0 1-1.704 0l-1.296-1.296a1.205 1.205 0 0 1 0-1.704z"/><path d="m3 3 6.586 6.586"/><circle cx="11" cy="11" r="2"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></symbol><symbol id="i-pill" viewBox="0 0 24 24"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7"/><path d="m8.5 8.5 7 7"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></symbol><symbol id="i-plane" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2"/></symbol><symbol id="i-plane-takeoff" viewBox="0 0 24 24"><path d="M2 22h20"/><path d="M6.36 17.4 4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.4 2.4 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z"/></symbol><symbol id="i-pointer" viewBox="0 0 24 24"><path d="M22 14a8 8 0 0 1-8 8"/><path d="M18 11v-1a2 2 0 0 0-2-2 2 2 0 0 0-2 2"/><path d="M14 10V9a2 2 0 0 0-2-2 2 2 0 0 0-2 2v1"/><path d="M10 9.5V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v10"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></symbol><symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></symbol><symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/></symbol><symbol id="i-receipt" viewBox="0 0 24 24"><path d="M12 17V7"/><path d="M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8"/><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z"/></symbol><symbol id="i-rotate-cw" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"/><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M7 21h10"/></symbol><symbol id="i-scroll-text" viewBox="0 0 24 24"><path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"/><path d="M20.7 3.3 9.34 14.66"/></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-signature" viewBox="0 0 24 24"><path d="m21 17-2.156-1.868A.5.5 0 0 0 18 15.5v.5a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1c0-2.545-3.991-3.97-8.5-4a1 1 0 0 0 0 5c4.153 0 4.745-11.295 5.708-13.5a2.5 2.5 0 1 1 3.31 3.284"/><path d="M3 21h18"/></symbol><symbol id="i-smartphone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2" ry="2"/><path d="M12 18h.01"/></symbol><symbol id="i-square-check" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="m16 9-5.5 5.5L8 12"/></symbol><symbol id="i-square-dashed" viewBox="0 0 24 24"><path d="M5 3a2 2 0 0 0-2 2"/><path d="M19 3a2 2 0 0 1 2 2"/><path d="M21 19a2 2 0 0 1-2 2"/><path d="M5 21a2 2 0 0 1-2-2"/><path d="M9 3h1"/><path d="M9 21h1"/><path d="M14 3h1"/><path d="M14 21h1"/><path d="M3 9v1"/><path d="M21 9v1"/><path d="M3 14v1"/><path d="M21 14v1"/></symbol><symbol id="i-square-plus" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M8 12h8"/><path d="M12 8v8"/></symbol><symbol id="i-stamp" viewBox="0 0 24 24"><path d="M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-6 0c0 2 1 2 1 3.5V13"/><path d="M20 15.5a2.5 2.5 0 0 0-2.5-2.5h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1z"/><path d="M5 22h14"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></symbol><symbol id="i-tent" viewBox="0 0 24 24"><path d="M3.5 21 14 3"/><path d="M20.5 21 10 3"/><path d="M15.5 21 12 15l-3.5 6"/><path d="M2 21h20"/></symbol><symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol><symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol><symbol id="i-type" viewBox="0 0 24 24"><path d="M12 4v16"/><path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2"/><path d="M9 20h6"/></symbol><symbol id="i-undo-2" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol></svg>
 
 <!-- ===== LANDING PAGE (비로그인 공개 영역) ===== -->
 <!-- 처음 여는 동안 (로그인 확인 전) — 소개 페이지가 잠깐 보였다 사라지지 않게 -->
@@ -1892,11 +1900,11 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
             <td class="us"><b>건당 150~300원</b><span>요금제별 초과 단가</span></td>
             <td><b>건당 1,900원</b><span>충전</span></td></tr>
           <tr><th>카카오 알림톡 발송</th>
-            <td class="us"><b>✓</b><span>모든 요금제</span></td>
-            <td><b>✓</b><span>이메일 · 카카오톡</span></td></tr>
+            <td class="us"><b><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></b><span>모든 요금제</span></td>
+            <td><b><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></b><span>이메일 · 카카오톡</span></td></tr>
           <tr><th>외국어 서명 화면</th>
-            <td class="us"><b>✓</b><span>한 · 영 · 중 · 일 · 베트남어</span></td>
-            <td><b>✓</b><span>한 · 영 · 중 · 일 · 베트남어 · 프랑스어</span></td></tr>
+            <td class="us"><b><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></b><span>한 · 영 · 중 · 일 · 베트남어</span></td>
+            <td><b><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></b><span>한 · 영 · 중 · 일 · 베트남어 · 프랑스어</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -2013,7 +2021,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
   <div class="modal">
     <div class="modal-header">
       <h3>팀원 초대</h3>
-      <button class="modal-close" onclick="closeInvite()">✕</button>
+      <button class="modal-close" onclick="closeInvite()"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <div class="modal-body">
       <div id="inviteForm">
@@ -2054,7 +2062,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
   <div class="modal">
     <div class="modal-header">
       <h3>초대 코드로 합류</h3>
-      <button class="modal-close" onclick="closeJoin()">✕</button>
+      <button class="modal-close" onclick="closeJoin()"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <div class="modal-body">
       <div class="form-group">
@@ -2074,7 +2082,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
   <div class="modal">
     <div class="modal-header">
       <h3>조직 만들기</h3>
-      <button class="modal-close" onclick="closeOrgModal()">✕</button>
+      <button class="modal-close" onclick="closeOrgModal()"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <div class="modal-body">
       <p style="font-size:13px;color:var(--text-secondary);line-height:1.75;margin-bottom:18px;">
@@ -2105,7 +2113,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
   <div class="modal wide">
     <div class="modal-header">
       <h3>요금제 신청</h3>
-      <button class="modal-close" onclick="closePay()">✕</button>
+      <button class="modal-close" onclick="closePay()"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <div class="modal-body" style="max-height:72vh;overflow-y:auto;">
       <div id="payForm"><div class="sign-loading">불러오는 중…</div></div>
@@ -2118,7 +2126,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
   <div class="modal xwide">
     <div class="modal-header">
       <h3><svg class="ico" aria-hidden="true"><use href="#i-trash-2"/></svg> 휴지통</h3>
-      <button class="modal-close" onclick="closeTrash()">✕</button>
+      <button class="modal-close" onclick="closeTrash()"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <div class="modal-body" style="max-height:66vh;overflow-y:auto;">
       <div class="ret-banner warn" style="display:block;margin-bottom:16px;">
@@ -2140,7 +2148,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
   <div class="modal wide">
     <div class="modal-header">
       <h3 id="legalTitle">이용약관</h3>
-      <button class="modal-close" onclick="closeLegal()">✕</button>
+      <button class="modal-close" onclick="closeLegal()"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <div class="modal-body legal-doc" id="legalBody" style="max-height:72vh;overflow-y:auto;"></div>
     <div class="modal-footer">
@@ -2978,7 +2986,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
   <div class="modal wide">
     <div class="modal-header">
       <h3 data-sl="modal_title">서명 방법을 선택하세요</h3>
-      <button class="modal-close" onclick="closeSigModal()">✕</button>
+      <button class="modal-close" onclick="closeSigModal()"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <div class="modal-body">
       <div class="sig-tabs">
@@ -3038,7 +3046,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
   <div class="modal">
     <div class="modal-header">
       <h3>서명 요청 보내기</h3>
-      <button class="modal-close" onclick="closeShareModal()">✕</button>
+      <button class="modal-close" onclick="closeShareModal()"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <div class="modal-body">
       <div class="share-preview">
@@ -3073,7 +3081,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
   <div class="modal">
     <div class="modal-header">
       <h3>비밀번호 재설정</h3>
-      <button class="modal-close" onclick="closeForgot()">✕</button>
+      <button class="modal-close" onclick="closeForgot()"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <div class="modal-body">
       <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.8;margin-bottom:14px;">
@@ -3100,7 +3108,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
   <div class="modal wide">
     <div class="modal-header">
       <h3 id="pwHelpTitle">비밀번호 재설정 지원</h3>
-      <button class="modal-close" onclick="closePwHelp()">✕</button>
+      <button class="modal-close" onclick="closePwHelp()"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <div class="modal-body" style="max-height:66vh;overflow-y:auto;">
       <div style="background:var(--bg);border-radius:8px;padding:14px;margin-bottom:14px;">
@@ -3120,7 +3128,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
   <div class="modal wide">
     <div class="modal-header">
       <h3><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg> 서명 리마인드</h3>
-      <button class="modal-close" onclick="closeRemind()">✕</button>
+      <button class="modal-close" onclick="closeRemind()"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <div class="modal-body" style="max-height:68vh;overflow-y:auto;">
       <p style="font-size:12.5px;color:var(--text-secondary);margin-bottom:8px;">이렇게 발송됩니다 (카카오 승인 알림톡 · 문구 고정)</p>
@@ -3159,7 +3167,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
   <div class="modal">
     <div class="modal-header">
       <h3><svg class="ico" aria-hidden="true"><use href="#i-tag"/></svg> 라벨 편집</h3>
-      <button class="modal-close" onclick="closeLabelEditor()">✕</button>
+      <button class="modal-close" onclick="closeLabelEditor()"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <div class="modal-body">
       <p class="mem-sub" style="margin-bottom:10px;" id="labelModalDoc"></p>
@@ -3182,7 +3190,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
   <div class="modal">
     <div class="modal-header">
       <h3><svg class="ico" aria-hidden="true"><use href="#i-book-user"/></svg> 주소록에서 불러오기</h3>
-      <button class="modal-close" onclick="closeContactPicker()">✕</button>
+      <button class="modal-close" onclick="closeContactPicker()"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <div class="modal-body">
       <input type="search" id="ctPickSearch" placeholder="이름 · 연락처 · 메모 검색" oninput="renderContactPicker()"
@@ -3202,7 +3210,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
   <div class="modal" style="max-width:560px;">
     <div class="modal-header">
       <h3><svg class="ico" aria-hidden="true"><use href="#i-monitor-down"/></svg> 인투오피스 앱 설치</h3>
-      <button class="modal-close" onclick="document.getElementById('installModal').classList.remove('active')">✕</button>
+      <button class="modal-close" onclick="document.getElementById('installModal').classList.remove('active')"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <div class="modal-body" id="installBody" style="max-height:70vh;overflow-y:auto;"></div>
   </div>
@@ -3213,7 +3221,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
   <div class="modal" style="max-width:520px;">
     <div class="modal-header">
       <h3><svg class="ico" aria-hidden="true"><use href="#i-palette"/></svg> 테마 · 아이콘</h3>
-      <button class="modal-close" onclick="document.getElementById('themeModal').classList.remove('active')">✕</button>
+      <button class="modal-close" onclick="document.getElementById('themeModal').classList.remove('active')"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <div class="modal-body" id="themeBody"></div>
   </div>
@@ -3224,7 +3232,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
   <div class="modal" style="max-width:640px;">
     <div class="modal-header">
       <h3 id="piTitle">엑셀에서 불러오기</h3>
-      <button class="modal-close" onclick="closePeopleImport()">✕</button>
+      <button class="modal-close" onclick="closePeopleImport()"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <div class="modal-body">
       <p class="mem-sub" id="piSummary" style="margin-bottom:10px;"></p>
@@ -3243,7 +3251,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
   <div class="modal">
     <div class="modal-header">
       <h3 id="memModalTitle">회원 처리</h3>
-      <button class="modal-close" onclick="closeMemModal()">✕</button>
+      <button class="modal-close" onclick="closeMemModal()"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <div class="modal-body">
       <div style="background:var(--bg);border-radius:8px;padding:14px;margin-bottom:14px;">
@@ -3268,7 +3276,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
   <div class="modal wide">
     <div class="modal-header">
       <h3 id="noticeModalTitle">공지 작성</h3>
-      <button class="modal-close" onclick="closeNoticeEditor()">✕</button>
+      <button class="modal-close" onclick="closeNoticeEditor()"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <div class="modal-body" style="max-height:65vh;overflow-y:auto;">
       <div class="form-group">
@@ -3304,7 +3312,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
   <div class="modal wide">
     <div class="modal-header">
       <h3 id="reqModalTitle">요청 등록</h3>
-      <button class="modal-close" onclick="closeRequestEditor()">✕</button>
+      <button class="modal-close" onclick="closeRequestEditor()"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <div class="modal-body" style="max-height:65vh;overflow-y:auto;">
       <div id="reqFormArea">
@@ -3358,7 +3366,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
   <div class="modal wide">
     <div class="modal-header">
       <h3><svg class="ico" aria-hidden="true"><use href="#i-party-popper"/></svg> 완료 문서 전달</h3>
-      <button class="modal-close" onclick="closeSendDone()">✕</button>
+      <button class="modal-close" onclick="closeSendDone()"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <div class="modal-body" style="max-height:68vh;overflow-y:auto;">
       <div class="msg-preview">
@@ -3390,7 +3398,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
   <div class="modal">
     <div class="modal-header">
       <h3>문서 삭제</h3>
-      <button class="modal-close" onclick="closeDelModal()">✕</button>
+      <button class="modal-close" onclick="closeDelModal()"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <div class="modal-body">
       <p class="confirm-txt" id="delMsg"></p>
@@ -3414,7 +3422,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
   <div class="modal wide">
     <div class="modal-header">
       <h3>사인 / 도장 만들기</h3>
-      <button class="modal-close" onclick="closeSignMaker()">✕</button>
+      <button class="modal-close" onclick="closeSignMaker()"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <div class="modal-body" style="max-height:66vh;overflow-y:auto;">
       <div class="sig-tabs">
@@ -3499,7 +3507,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
   <div class="modal wide">
     <div class="modal-header">
       <h3><svg class="ico" aria-hidden="true"><use href="#i-mails"/></svg> 대량발송 완료</h3>
-      <button class="modal-close" onclick="closeBulkResult()">✕</button>
+      <button class="modal-close" onclick="closeBulkResult()"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <div class="modal-body" style="max-height:60vh;overflow-y:auto;">
       <div id="bulkResultSummary"></div>
@@ -3516,7 +3524,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
   <div class="modal wide">
     <div class="modal-header">
       <h3 id="tplModalTitle">문서 템플릿</h3>
-      <button class="modal-close" onclick="closeTpl()">✕</button>
+      <button class="modal-close" onclick="closeTpl()"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <div class="modal-body" style="max-height:68vh;overflow-y:auto;background:var(--bg);">
       <div style="background:var(--card);border-radius:8px;padding:28px 30px;box-shadow:var(--shadow-sm);">
@@ -3535,11 +3543,11 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
   <div class="modal wide">
     <div class="modal-header">
       <h3><svg class="ico" aria-hidden="true"><use href="#i-clipboard-list"/></svg> 감사추적인증서</h3>
-      <button class="modal-close" onclick="closeAuditModal()">✕</button>
+      <button class="modal-close" onclick="closeAuditModal()"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <div class="modal-body" style="max-height:70vh;overflow-y:auto;">
       <div style="text-align:center;margin-bottom:16px;">
-        <span class="legal-badge">✓ 법적 효력 인증</span>
+        <span class="legal-badge"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> 법적 효력 인증</span>
       </div>
       <div style="background:var(--bg);border-radius:8px;padding:16px;margin-bottom:16px;">
         <p style="font-size:14px;font-weight:600;margin-bottom:8px;" id="auditDocTitle">문서명</p>
@@ -4059,7 +4067,7 @@ async function sendRemindOne(i, btn) {
       });
       if (!rec?.ok) console.warn('remind record failed');
     }
-    btn.textContent = '✓ 보냄';
+    btn.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> 보냄';
     showToast(s.name + ' 님께 리마인드 알림톡을 보냈습니다.', true);
   } catch (e) {
     btn.disabled = false; btn.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-message-circle"/></svg> 알림톡';
@@ -4155,7 +4163,9 @@ function backToLogin() { showPage('loginPage'); }
 
 function setMsg(id, cls, txt) {
   const el = document.getElementById(id);
-  if (el) { el.className = 'fld-msg ' + cls; el.textContent = txt; }
+  if (!el) return;
+  el.className = 'fld-msg ' + cls; el.textContent = txt;
+  if (cls === 'ok' && txt) el.insertAdjacentHTML('afterbegin', ic('check') + ' ');   // 확인됨 표시
 }
 
 // ----- 아이디 중복 확인 -----
@@ -4172,7 +4182,7 @@ async function checkUsername() {
   if (data?.ok) {
     state.userOk = true;
     document.getElementById('suUserBtn').classList.add('done');
-    setMsg('suUserMsg','ok','✓ ' + data.message);
+    setMsg('suUserMsg','ok', data.message);
   } else {
     state.userOk = false;
     document.getElementById('suUserBtn').classList.remove('done');
@@ -4194,7 +4204,7 @@ async function checkEmail() {
   if (data?.ok) {
     state.emailOk = true;
     document.getElementById('suEmailBtn').classList.add('done');
-    setMsg('suEmailMsg','ok','✓ ' + data.message);
+    setMsg('suEmailMsg','ok', data.message);
   } else {
     state.emailOk = false;
     document.getElementById('suEmailBtn').classList.remove('done');
@@ -4225,10 +4235,10 @@ function onPwInput() {
   else if (p1.length < 8) setMsg('suPwMsg','err','8자 이상이어야 합니다.');
   else if (!(/[a-zA-Z]/.test(p1) && /[0-9]/.test(p1)))
     setMsg('suPwMsg','err','영문과 숫자를 함께 사용해주세요.');
-  else setMsg('suPwMsg','ok','✓ 사용 가능 (' + cfg[2] + ')');
+  else setMsg('suPwMsg','ok','사용 가능 (' + cfg[2] + ')');
 
   if (!p2) setMsg('suPw2Msg','hint','');
-  else if (p1 === p2) setMsg('suPw2Msg','ok','✓ 비밀번호가 일치합니다.');
+  else if (p1 === p2) setMsg('suPw2Msg','ok','비밀번호가 일치합니다.');
   else setMsg('suPw2Msg','err','비밀번호가 일치하지 않습니다.');
 }
 
@@ -5334,15 +5344,15 @@ function renderThemePicker() {
   box.innerHTML =
     '<div class="th-sec"><h4>밝기 (다크 모드)</h4><div class="th-opts">' +
       MODES.map(x => '<button type="button" class="th-opt' + (x.k === md ? ' on' : '') + '" onclick="setMode(\'' + x.k + '\')">' +
-        '<div class="th-sw">' + x.sw.map(c => '<i style="background-color:' + c + '"></i>').join('') + '</div>' + x.name + (x.k === md ? ' ✓' : '') + '</button>').join('') +
+        '<div class="th-sw">' + x.sw.map(c => '<i style="background-color:' + c + '"></i>').join('') + '</div>' + x.name + (x.k === md ? ' <svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>' : '') + '</button>').join('') +
     '</div><p class="th-note">「시스템 설정」은 컴퓨터 · 휴대폰의 밝게 / 어둡게 설정을 따라갑니다. 문서와 서명 칸은 종이처럼 밝게 보입니다.</p></div>' +
     '<div class="th-sec"><h4>화면 테마</h4><div class="th-opts">' +
       THEMES.map(x => '<button type="button" class="th-opt' + (x.k === t ? ' on' : '') + '" onclick="setTheme(\'' + x.k + '\')">' +
-        '<div class="th-sw">' + x.sw.map(c => '<i style="background-color:' + c + '"></i>').join('') + '</div>' + x.name + (x.k === t ? ' ✓' : '') + '</button>').join('') +
+        '<div class="th-sw">' + x.sw.map(c => '<i style="background-color:' + c + '"></i>').join('') + '</div>' + x.name + (x.k === t ? ' <svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>' : '') + '</button>').join('') +
     '</div><p class="th-note">머리말 · 버튼 · 강조 색이 바뀝니다. 이 브라우저에만 적용됩니다.</p></div>' +
     '<div class="th-sec"><h4>홈 화면 · 탭 아이콘</h4><div class="th-opts">' +
       THEMES.map(x => '<button type="button" class="th-opt' + (x.k === ic ? ' on' : '') + '" onclick="setIcon(\'' + x.k + '\')">' +
-        '<img src="icons/' + x.k + '/apple-touch-icon.png" alt="">' + x.name + (x.k === ic ? ' ✓' : '') + '</button>').join('') +
+        '<img src="icons/' + x.k + '/apple-touch-icon.png" alt="">' + x.name + (x.k === ic ? ' <svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>' : '') + '</button>').join('') +
     '</div><p class="th-note">브라우저 탭 아이콘은 바로 바뀝니다. <b>iPhone · iPad 홈 화면 아이콘</b>은 고른 뒤 홈 화면의 아이콘을 지우고 ' +
       'Safari 공유 버튼 → 「홈 화면에 추가」로 다시 추가해야 바뀝니다.</p>' +
       '<button type="button" class="btn-mini" style="margin-top:6px;" onclick="setIcon(curTheme())">테마와 같은 색으로 맞추기</button></div>';
@@ -9823,7 +9833,7 @@ async function loadRequests(badgeOnly) {
       '<div class="post-meta">' + (r.author || '-') +
         (r.author_org ? ' (' + esc(r.author_org) + ')' : '') + ' · ' + fmtLocal(r.created_at) + '</div>' +
       '<div class="post-body">' + esc(r.content) + '</div>' +
-      (r.reply ? '<div class="reply-box"><div class="rl">✓ 관리자 답변 · ' + fmtLocal(r.replied_at) +
+      (r.reply ? '<div class="reply-box"><div class="rl"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> 관리자 답변 · ' + fmtLocal(r.replied_at) +
         '</div><div class="rc">' + esc(r.reply) + '</div></div>' : '') +
       '<div class="post-actions">' +
         (state.isAdmin ? '<button class="btn-mini primary" onclick="openReply(\'' + r.id + '\')">' +
@@ -10374,7 +10384,7 @@ function knockoutBg(src) {
   return job;
 }
 
-// 체크 표시 (✓ 글꼴이 없는 기기에서도 같게 보이도록 선으로 그린다)
+// 체크 표시 (체크 기호 글꼴이 없는 기기에서도 같게 보이도록 선으로 그린다)
 function checkToPng(w, h) {
   const scale = 3;
   const c = document.createElement('canvas');
@@ -11912,10 +11922,10 @@ const SL = {
     consent_label: '위 내용을 확인하였으며, 본 문서에 전자서명 방식으로 서명하는 것에 동의합니다.',
     consent_note: '', consent_orig: '',
     btn_cancel: '취소', btn_sign: '서명하기',
-    signed_done: '✓ 서명이 완료된 문서입니다', dl_btn: '완료 문서 다운로드', open_btn: '크게 보기', pv_back: '뒤로', pv_dl: '내려받기',
+    signed_done: '{i:check} 서명이 완료된 문서입니다', dl_btn: '완료 문서 다운로드', open_btn: '크게 보기', pv_back: '뒤로', pv_dl: '내려받기',
     kakao_note: '카카오톡에서 열었다면 다운로드가 제한될 수 있습니다.<br>우측 상단 메뉴에서 <b>다른 브라우저로 열기</b>를 이용해주세요.',
     no_preview: '이 형식은 미리보기를 지원하지 않습니다.', doc_download: '문서 다운로드',
-    field_sign: '서명', field_date: '날짜', field_done: '✓ 서명 완료',
+    field_sign: '서명', field_date: '날짜', field_done: '서명 완료',
     modal_title: '서명 방법을 선택하세요', tab_draw: '직접 서명', tab_type: '이름 자동입력',
     tab_upload: '도장/사인 업로드', tab_vault: '보관함',
     vault_desc: '저장해 둔 사인 또는 도장을 선택하세요.', loading2: '불러오는 중...',
@@ -12099,7 +12109,7 @@ const SL = {
     cf_next: '다음',
     cf_done: '완료',
     cf_del: '지우기',
-    cf_as_check: '✓ 체크',
+    cf_as_check: '{i:check} 체크',
     cf_as_sign: '{i:signature} 서명',
     cf_move: '옆 칸으로 옮기기',
     cf_text_label: '직접 쓰기',
@@ -12132,10 +12142,10 @@ const SL = {
     consent_note: 'This translation is provided for your convenience. In case of any discrepancy, the Korean original prevails.',
     consent_orig: 'View the Korean original',
     btn_cancel: 'Cancel', btn_sign: 'Sign',
-    signed_done: '✓ You have signed this document', dl_btn: 'Download completed document', open_btn: 'View larger', pv_back: 'Back', pv_dl: 'Download',
+    signed_done: '{i:check} You have signed this document', dl_btn: 'Download completed document', open_btn: 'View larger', pv_back: 'Back', pv_dl: 'Download',
     kakao_note: 'If you opened this in KakaoTalk, downloads may be restricted.<br>Use <b>Open in another browser</b> from the top-right menu.',
     no_preview: 'Preview is not available for this file type.', doc_download: 'Download document',
-    field_sign: 'Sign', field_date: 'Date', field_done: '✓ Signed',
+    field_sign: 'Sign', field_date: 'Date', field_done: 'Signed',
     modal_title: 'Choose how to sign', tab_draw: 'Draw', tab_type: 'Type name',
     tab_upload: 'Upload stamp/signature', tab_vault: 'Saved',
     vault_desc: 'Select a saved signature or stamp.', loading2: 'Loading...',
@@ -12319,7 +12329,7 @@ const SL = {
     cf_next: 'Next',
     cf_done: 'Done',
     cf_del: 'Delete',
-    cf_as_check: '✓ Check',
+    cf_as_check: '{i:check} Check',
     cf_as_sign: '{i:signature} Sign',
     cf_move: 'Move to the next cell',
     cf_text_label: 'Your text',
@@ -12351,10 +12361,10 @@ const SL = {
     consent_label: '我已确认上述内容，同意以电子签名方式签署本文件。',
     consent_note: '本译文仅供参考。如有出入，以韩文原文为准。', consent_orig: '查看韩文原文',
     btn_cancel: '取消', btn_sign: '签名',
-    signed_done: '✓ 您已签署此文件', dl_btn: '下载已完成文件', open_btn: '放大查看', pv_back: '返回', pv_dl: '下载',
+    signed_done: '{i:check} 您已签署此文件', dl_btn: '下载已完成文件', open_btn: '放大查看', pv_back: '返回', pv_dl: '下载',
     kakao_note: '如在KakaoTalk中打开，下载可能会受限。<br>请使用右上角菜单中的<b>在其他浏览器中打开</b>。',
     no_preview: '此文件格式不支持预览。', doc_download: '下载文件',
-    field_sign: '签名', field_date: '日期', field_done: '✓ 已签名',
+    field_sign: '签名', field_date: '日期', field_done: '已签名',
     modal_title: '请选择签名方式', tab_draw: '手写签名', tab_type: '输入姓名',
     tab_upload: '上传印章/签名', tab_vault: '已保存',
     vault_desc: '请选择已保存的签名或印章。', loading2: '加载中...',
@@ -12538,7 +12548,7 @@ const SL = {
     cf_next: '下一个',
     cf_done: '完成',
     cf_del: '删除',
-    cf_as_check: '✓ 勾选',
+    cf_as_check: '{i:check} 勾选',
     cf_as_sign: '{i:signature} 签名',
     cf_move: '移到旁边的栏',
     cf_text_label: '自行填写',
@@ -12570,10 +12580,10 @@ const SL = {
     consent_label: '上記の内容を確認し、本文書に電子署名で署名することに同意します。',
     consent_note: 'この翻訳は参考用です。内容に相違がある場合は韓国語の原文が優先されます。', consent_orig: '韓国語の原文を見る',
     btn_cancel: 'キャンセル', btn_sign: '署名する',
-    signed_done: '✓ 署名済みの文書です', dl_btn: '完了文書をダウンロード', open_btn: '大きく表示', pv_back: '戻る', pv_dl: 'ダウンロード',
+    signed_done: '{i:check} 署名済みの文書です', dl_btn: '完了文書をダウンロード', open_btn: '大きく表示', pv_back: '戻る', pv_dl: 'ダウンロード',
     kakao_note: 'カカオトークで開いた場合、ダウンロードが制限されることがあります。<br>右上のメニューから<b>他のブラウザで開く</b>をご利用ください。',
     no_preview: 'このファイル形式はプレビューに対応していません。', doc_download: '文書をダウンロード',
-    field_sign: '署名', field_date: '日付', field_done: '✓ 署名済み',
+    field_sign: '署名', field_date: '日付', field_done: '署名済み',
     modal_title: '署名方法を選択してください', tab_draw: '手書き署名', tab_type: '名前を入力',
     tab_upload: '印鑑・サインをアップロード', tab_vault: '保管箱',
     vault_desc: '保存したサインまたは印鑑を選択してください。', loading2: '読み込み中...',
@@ -12757,7 +12767,7 @@ const SL = {
     cf_next: '次へ',
     cf_done: '完了',
     cf_del: '削除',
-    cf_as_check: '✓ チェック',
+    cf_as_check: '{i:check} チェック',
     cf_as_sign: '{i:signature} 署名',
     cf_move: '隣の欄へ移す',
     cf_text_label: '自由入力',
@@ -12789,10 +12799,10 @@ const SL = {
     consent_label: 'Tôi đã đọc nội dung trên và đồng ý ký tài liệu này bằng chữ ký điện tử.',
     consent_note: 'Bản dịch này chỉ để tham khảo. Nếu có khác biệt, bản gốc tiếng Hàn được ưu tiên áp dụng.', consent_orig: 'Xem bản gốc tiếng Hàn',
     btn_cancel: 'Hủy', btn_sign: 'Ký',
-    signed_done: '✓ Bạn đã ký tài liệu này', dl_btn: 'Tải tài liệu đã hoàn tất', open_btn: 'Xem lớn hơn', pv_back: 'Quay lại', pv_dl: 'Tải xuống',
+    signed_done: '{i:check} Bạn đã ký tài liệu này', dl_btn: 'Tải tài liệu đã hoàn tất', open_btn: 'Xem lớn hơn', pv_back: 'Quay lại', pv_dl: 'Tải xuống',
     kakao_note: 'Nếu bạn mở trong KakaoTalk, việc tải xuống có thể bị hạn chế.<br>Hãy dùng <b>Mở bằng trình duyệt khác</b> ở menu góc trên bên phải.',
     no_preview: 'Định dạng tệp này không hỗ trợ xem trước.', doc_download: 'Tải tài liệu',
-    field_sign: 'Ký', field_date: 'Ngày', field_done: '✓ Đã ký',
+    field_sign: 'Ký', field_date: 'Ngày', field_done: 'Đã ký',
     modal_title: 'Chọn cách ký', tab_draw: 'Ký tay', tab_type: 'Nhập tên',
     tab_upload: 'Tải con dấu/chữ ký', tab_vault: 'Đã lưu',
     vault_desc: 'Chọn chữ ký hoặc con dấu đã lưu.', loading2: 'Đang tải...',
@@ -12976,7 +12986,7 @@ const SL = {
     cf_next: 'Tiếp',
     cf_done: 'Xong',
     cf_del: 'Xóa',
-    cf_as_check: '✓ Đánh dấu',
+    cf_as_check: '{i:check} Đánh dấu',
     cf_as_sign: '{i:signature} Ký',
     cf_move: 'Chuyển sang ô bên cạnh',
     cf_text_label: 'Tự viết',
@@ -13006,6 +13016,9 @@ function pickSignLang() {
   return 'en';   // 지원하지 않는 언어의 브라우저는 영어로 (외국인 서명자가 한국어 화면을 보지 않도록)
 }
 state.signLang = pickSignLang();
+
+// 서명 칸에 보이는 글자 (서명 완료 칸은 체크 아이콘을 붙인다)
+function slFieldHtml(key) { return (key === 'field_done' ? ic('check') + ' ' : '') + esc(st(key)); }
 
 // 서명자 화면 문구. {n} · {date} 를 채운다
 function st(key, vars) {
@@ -13043,7 +13056,7 @@ function setSignLang(lang) {
   // 이미 그려진 문서 정보 · 서명란 글자도 다시 쓴다
   const d = state.signData?.document;
   if (d) document.getElementById('signDeadline').textContent = fmtSignDate(d.deadline);
-  document.querySelectorAll('#signPdfEditor .sign-field-label[data-sl-field]').forEach(el => { el.textContent = st(el.dataset.slField); });
+  document.querySelectorAll('#signPdfEditor .sign-field-label[data-sl-field]').forEach(el => { el.innerHTML = slFieldHtml(el.dataset.slField); });
   if (state.signMarksAllow) { renderSignMarksBox(); renderMyMarks(); }
   if (myInputs().length) {
     renderSignInputsBox();
@@ -13149,7 +13162,7 @@ async function openSignByToken(token) {
   if (prog) {
     prog.innerHTML = (data.all_signers||[]).map(x =>
       '<span class="sp-chip' + (x.status==='signed'?' done':'') + '">' +
-      (x.status==='signed'?'✓ ':'') + x.name + '</span>').join('');
+      (x.status==='signed'?'<svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> ':'') + esc(x.name) + '</span>').join('');
   }
 
   // 이미 서명 완료
@@ -13346,7 +13359,7 @@ function renderSignFields(fields, editorId, signedByMe) {
     // 서명자 화면 언어에 맞춘 서명란 글자 (언어를 바꾸면 setSignLang 이 다시 쓴다)
     el.classList.add('sign-field-label');
     el.dataset.slField = signedByMe ? 'field_done' : (f.field_type === 'date' ? 'field_date' : 'field_sign');
-    el.textContent = st(el.dataset.slField);
+    el.innerHTML = slFieldHtml(el.dataset.slField);
     // 서명란을 누르면 바로 서명 — 누르기는 onSignDocTap 이 맡는다 (동의 전이면 동의 창부터)
     pg.appendChild(el);
   });
@@ -13534,7 +13547,7 @@ async function openSignerProfile(opt = {}) {
 function spExtraRow(e) {
   return '<div class="sp-extra"><input placeholder="' + esc(st('sp_extra_label')) + '" maxlength="30" value="' + esc(e.label || '') + '">' +
     '<input placeholder="' + esc(st('sp_extra_value')) + '" maxlength="200" value="' + esc(e.value || '') + '">' +
-    '<button type="button" onclick="this.parentElement.remove()">✕</button></div>';
+    '<button type="button" onclick="this.parentElement.remove()"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>';
 }
 async function saveSignerProfile(home) {
   const ov = document.getElementById('spModal');
@@ -14074,7 +14087,7 @@ function flashMkAreas() {
   });
 }
 
-// 문서 위 내가 추가한 항목 — 글자는 칸에 맞춰 그대로(완료본과 같게), 체크는 ✓, 서명 자리는 「눌러서 서명」
+// 문서 위 내가 추가한 항목 — 글자는 칸에 맞춰 그대로(완료본과 같게), 체크는 체크 그림, 서명 자리는 「눌러서 서명」
 function renderMyMarks() {
   document.querySelectorAll('#signPdfEditor .smk-item, #signPdfEditor .smk-area, #signPdfEditor .cf-box.mark').forEach(el => el.remove());
   const ro = !state.signMarksAllow;
@@ -14103,11 +14116,11 @@ function renderMyMarks() {
     }
     el.className = 'smk-item ' + m.kind + (ro ? ' ro' : '');
     if (m.kind === 'check') {
-      el.innerHTML = '<img alt="✓" src="' + checkToPng(m.w * W, m.h * H) + '">';
+      el.innerHTML = '<img alt="" src="' + checkToPng(m.w * W, m.h * H) + '">';
     } else {
       const fs = Math.max(8, Math.min(14, m.h * H * 0.42));
       el.innerHTML = '<span class="mk-val" style="font-size:' + fs + 'px;">' + ic('signature') + ' ' + esc(st('mk_sign_ph')) + '</span>' +
-        (ro ? '' : '<span class="mk-x" onclick="removeMyMark(\'' + m.key + '\')" title="' + esc(st('cf_del')) + '">✕</span>');
+        (ro ? '' : '<span class="mk-x" onclick="removeMyMark(\'' + m.key + '\')" title="' + esc(st('cf_del')) + '">' + ic('x') + '</span>');
     }
     pg.appendChild(el);
   });
@@ -14486,7 +14499,7 @@ function cfBarEl() {
     '<div class="cf-in">' +
       '<div class="cf-head"><b class="cf-lab"></b><span class="cf-req"></span><span class="cf-step"></span>' +
         '<button type="button" class="cf-btn cf-go cf-hgo" data-a="done"></button>' +   // 직접 추가한 칸: 완료를 위로 (버튼 줄을 한 줄로)
-        '<button type="button" class="cf-x" data-a="close" aria-label="close">✕</button></div>' +
+        '<button type="button" class="cf-x" data-a="close" aria-label="close">' + ic('x') + '</button></div>' +
       '<canvas class="cf-zoom" aria-hidden="true"></canvas>' +
       '<input class="cf-inp" autocomplete="off">' +
       '<div class="cf-msg"></div>' +
@@ -14631,7 +14644,7 @@ function cfOpen(t, opt = {}) {
     inp.value = f.mode === 'phone' && v ? inputDisplay(f, v) : v;
     acts.innerHTML =
       '<button type="button" class="cf-btn" data-a="prev"' + (i <= 0 ? ' disabled' : '') + '>◀ ' + st('cf_prev') + '</button>' +
-      '<button type="button" class="cf-btn cf-go" data-a="next">' + (i < list.length - 1 ? st('cf_next') + ' ▶' : '✓ ' + st('cf_done')) + '</button>';
+      '<button type="button" class="cf-btn cf-go" data-a="next">' + (i < list.length - 1 ? st('cf_next') + ' ▶' : ic('check') + ' ' + st('cf_done')) + '</button>';
     cfMsg(opt.err ? st(opt.err) : esc(f.purpose || st('in_hint_' + f.mode)), !!opt.err);
     document.getElementById('sirow_' + f.id)?.classList.add('on');
   } else {
@@ -14650,7 +14663,7 @@ function cfOpen(t, opt = {}) {
       '<button type="button" class="cf-btn" data-a="check">' + st('cf_as_check') + '</button>' +
       '<button type="button" class="cf-btn" data-a="sign">' + st('cf_as_sign') + '</button>' +
       '<button type="button" class="cf-btn del" data-a="del" aria-label="' + esc(st('cf_del')) + '">' + ic('trash-2') + '</button>';
-    bar.querySelector('.cf-hgo').textContent = '✓ ' + st('cf_done');
+    bar.querySelector('.cf-hgo').innerHTML = ic('check') + ' ' + esc(st('cf_done'));
     cfMsg(esc(st('cf_mark_hint')), false);
   }
   bar.querySelector('.cf-msg').dataset.small = st('cf_small');
@@ -14918,7 +14931,7 @@ function openConsentModal() {
   const foreign = state.signLang !== 'ko';
   ov.innerHTML =
     '<div class="modal cs-modal"><div class="modal-header"><h3>' + ic('scale') + ' ' + st('consent_title') + '</h3>' +
-      '<button class="modal-close" onclick="document.getElementById(\'consentModal\').classList.remove(\'active\')">✕</button></div>' +
+      '<button class="modal-close" onclick="document.getElementById(\'consentModal\').classList.remove(\'active\')">' + ic('x') + '</button></div>' +
     '<div class="modal-body"><p>' + st('consent_p1') + '</p><p>' + st('consent_p2') + '</p>' +
       (foreign && st('consent_note') ? '<p class="consent-note">' + st('consent_note') + '</p>' +
         '<details><summary>' + st('consent_orig') + '</summary><p>' + SL.ko.consent_p1 + '</p><p>' + SL.ko.consent_p2 + '</p><p>' + SL.ko.consent_label + '</p></details>' : '') +
@@ -15053,7 +15066,7 @@ function renderMarkReviewOverlays() {
     el.style.cssText = 'left:' + (m.x * W) + 'px;top:' + (m.y * H) + 'px;width:' + w + 'px;height:' + h + 'px;';
     let inner = '';
     const s = sg[m.signer_id];
-    if (m.kind === 'check') inner = '<img alt="✓" src="' + checkToPng(w, h) + '">';
+    if (m.kind === 'check') inner = '<img alt="체크" src="' + checkToPng(w, h) + '">';
     else if (m.kind === 'text') inner = '<img alt="" src="' + fieldTextToPng(m.value || '', w, h, fitMaxFont(W, H)) + '">';
     else if (s?.status === 'signed' && s.sig_method === 'typed') {
       const t = parseTypedSig(s.sig_data, s.name);
@@ -15256,7 +15269,7 @@ function renderLabelInput(id) {
   if (!box) return;
   const arr = state.labelDrafts[id] || [];
   box.querySelector('.label-chips').innerHTML = arr.map((l, i) =>
-    '<span class="doc-label">' + esc(l) + '<button type="button" onclick="event.stopPropagation();removeLabel(\'' + id + '\',' + i + ')">✕</button></span>').join('');
+    '<span class="doc-label">' + esc(l) + '<button type="button" onclick="event.stopPropagation();removeLabel(\'' + id + '\',' + i + ')"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></span>').join('');
   const inp = box.querySelector('input');
   if (inp) inp.disabled = arr.length >= LABEL_MAX;
   if (inp) inp.placeholder = arr.length >= LABEL_MAX ? '최대 5개' : '입력 후 Enter (최대 5개)';
@@ -15728,7 +15741,7 @@ function openCcPicker(btn) {
     pop = document.createElement('div');
     pop.id = 'ccPop'; pop.className = 'cc-pop';
     pop.innerHTML = '<div class="ccp-head"><input type="search" id="ccpQ" autocomplete="off" placeholder="나라 검색 — 태국, Thailand, TH, 66" ' +
-        'oninput="renderCcList(this.value)" onkeydown="ccKey(event)"><button type="button" class="ccp-x" onclick="closeCcPicker()" aria-label="닫기">✕</button></div>' +
+        'oninput="renderCcList(this.value)" onkeydown="ccKey(event)"><button type="button" class="ccp-x" onclick="closeCcPicker()" aria-label="닫기"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>' +
       '<div class="ccp-list" id="ccpList"></div>' +
       '<div class="ccp-foot">목록에 없는 나라는 번호 칸에 <b>+국가번호</b>부터 직접 입력하세요.</div>';
     document.body.appendChild(pop);
@@ -15852,7 +15865,7 @@ function renderSignerList() {
     '<select class="signer-lang" title="알림톡 · 서명 화면 언어" onchange="state.signers['+i+'].lang=this.value">' +
       Object.keys(SIGN_LANGS).map(k => '<option value="'+k+'"'+((s.lang||'ko')===k?' selected':'')+'>'+(k==='ko'?'한국어':SIGN_LANGS[k])+'</option>').join('') +
     '</select>' +
-    (state.signers.length > 2 ? '<button class="btn-remove-signer" onclick="removeSigner('+i+')">✕</button>' : '<span></span>') +
+    (state.signers.length > 2 ? '<button class="btn-remove-signer" onclick="removeSigner('+i+')"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>' : '<span></span>') +
     '</div>'
   ).join('');
   const btn = document.getElementById('btnAddSigner');
@@ -16100,7 +16113,7 @@ function handleFileSelect(e) {
       <div class="file-preview">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/></svg>
         <div class="file-info"><div class="file-name">${esc(file.name)}</div><div class="file-size">${sizeStr}</div></div>
-        <button class="btn-remove" onclick="removeFile()">✕</button>
+        <button class="btn-remove" onclick="removeFile()" aria-label="파일 빼기"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
       </div>` + (state.convertedFrom ? '<div class="conv-done"><svg class="ico" aria-hidden="true"><use href="#i-circle-check"/></svg> <b>' + esc(state.convertedFrom.kind) + ' 문서 「' + esc(state.convertedFrom.name) + '」를 PDF ' +
         state.convertedFrom.pages + '쪽으로 바꿨습니다.</b> 이 PDF 가 서명 문서가 됩니다. 다음 단계 미리보기에서 <b>원본과 모양 · 쪽 나눔이 같은지</b> 꼭 확인해 주세요. ' +
         '다르면 한글 · Word 에서 「PDF로 저장」한 파일을 올려 주세요.</div>' : '');
@@ -16549,7 +16562,7 @@ function renderInputPalette() {
     customInputs().map((c, i) =>
       '<span class="ip-chip custom" role="button" tabindex="0" onclick="addCustomInputField(' + i + ')" title="' + esc(c.purpose || '') + '"><svg class="ico" aria-hidden="true"><use href="#i-puzzle"/></svg> ' +
       esc(c.label) + ' <small>' + (INPUT_MODES[c.mode] || '') + '</small>' +
-      '<span class="x" onclick="event.stopPropagation();deleteCustomInput(' + i + ')" title="목록에서 지우기">✕</span></span>').join('') +
+      '<span class="x" onclick="event.stopPropagation();deleteCustomInput(' + i + ')" title="목록에서 지우기"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></span></span>').join('') +
     '<button type="button" class="ip-chip add" onclick="openInputDef()">＋ 기입 방법 추가</button>';
 }
 
@@ -16697,7 +16710,7 @@ function renderField(f, pageEl) {
   el.style.cssText = `left:${f.x}px;top:${f.y}px;width:${f.w}px;height:${f.h}px;`;
   el.innerHTML = (isInput ? inputFieldLabel(f) : f.type === 'markarea' ? '<svg class="ico" aria-hidden="true"><use href="#i-square-plus"/></svg> ' + esc(f.label) : f.label) + '<div class="resize-handle"></div>' +
     (isInput ? `<div class="edit-field" onclick="openInputDef('${f.id}')" title="이름 · 필수 여부 고치기"><svg class="ico" aria-hidden="true"><use href="#i-pencil"/></svg></div>` : '') +
-    `<div class="remove-field" onclick="removeField('${f.id}')">✕</div>`;
+    `<div class="remove-field" onclick="removeField('${f.id}')"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></div>`;
   el.addEventListener('mousedown', startDrag);
   el.addEventListener('touchstart', startDrag, { passive: false });
   el.querySelector('.resize-handle').addEventListener('mousedown', startResize);
@@ -17649,7 +17662,7 @@ async function loadSignPromo(token) {
     '<div class="tx"><b>이 서명 요청도 인투오피스로 왔어요.</b><br>계약서 · 동의서, 우리도 카톡으로 보내 볼까요?</div>' +
     // 서명 중에는 새 창으로 열어 서명 화면을 잃지 않게 한다
     '<a class="go" href="' + PROMO_URL() + '" target="_blank" rel="noopener">무료 체험</a>' +
-    '<button class="x" aria-label="닫기" onclick="closePromoBar()">✕</button>';
+    '<button class="x" aria-label="닫기" onclick="closePromoBar()"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>';
   document.body.appendChild(bar);
   document.getElementById('signPage').style.paddingBottom = '72px';
 }
@@ -17667,7 +17680,7 @@ function promoCardHtml() {
     '<div class="lb">INTO OFFICE · 인투오피스 전자서명</div>' +
     '<div class="tt">방금처럼, 1분이면<br>서명 끝.</div>' +
     '<div class="sb">이번엔 보내는 쪽이 되어 보세요.<br>계약서 · 동의서를 카카오톡으로 보내고 서명까지 한 번에 받습니다.</div>' +
-    '<div class="ch"><span>✓ 30일 · 10건 무료</span><span>✓ 카드 등록 없음</span><span>✓ 양식 35종</span></div>' +
+    '<div class="ch"><span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> 30일 · 10건 무료</span><span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> 카드 등록 없음</span><span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> 양식 35종</span></div>' +
     '<a class="bt" href="' + PROMO_URL() + '">무료로 시작하기 →</a>' +
     '<div class="ft">개인은 월 3,900원부터 · 조직 · 팀 요금제도 있어요</div>' +
   '</div>';
