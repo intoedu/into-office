@@ -680,6 +680,72 @@ html[data-theme="white"] .btn-theme { color:var(--text-secondary); border-color:
 .si-err { font-size:12px; color:var(--danger); margin-top:3px; min-height:0; }
 .sig-field.in-field { border-style:dotted; justify-content:flex-start; padding:0 6px; overflow:hidden; white-space:nowrap; cursor:pointer !important; font-weight:600; }
 .sig-field.in-field.filled { background:rgba(255,255,255,.85); color:#0e2d4d; }
+/* 서명자 화면 — 문서를 바로 눌러 쓰기 (칸에 맞춘 글씨 · 아래 입력줄) */
+#signPdfEditor .sig-field, #signPdfEditor .cf-box, #signPdfEditor .smk-item { pointer-events:none; }
+#signPdfEditor .smk-item .mk-x { pointer-events:auto; }
+#signPdfEditor .pdf-page { cursor:pointer; -webkit-tap-highlight-color:transparent; }
+/* 휴대폰: 바깥 여백을 줄여 문서를 화면 폭 가득 (표 칸이 커져서 누르기 쉽다) */
+@media (max-width:640px) {
+  #signPage .app-body { padding:12px 10px; }
+  #signPage .sign-pdf-area { padding:4px; }
+  #signPage #signPdfEditor { padding:6px; }
+}
+.cf-box { position:absolute; z-index:4; border-radius:2px; }
+.cf-box canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
+.cf-box.empty { background:rgba(4,183,221,.16); box-shadow:inset 0 0 0 1px rgba(4,183,221,.55); }
+.cf-box.req.empty { background:rgba(4,183,221,.22); }
+.cf-box.mark.empty { background:rgba(124,58,237,.10); box-shadow:inset 0 0 0 1px rgba(124,58,237,.5); }
+.cf-box.filled { background:transparent; box-shadow:none; }
+.cf-box.active { box-shadow:0 0 0 2px #04b7dd, 0 0 0 5px rgba(4,183,221,.28); background:rgba(4,183,221,.07); z-index:6; }
+.cf-box.bad { box-shadow:inset 0 0 0 1.5px #ef4444; background:rgba(239,68,68,.10); }
+.cf-box.ro { background:transparent; box-shadow:none; }
+.smk-item.check { border:0; background:transparent; }
+.smk-item.check img { width:100%; height:100%; display:block; }
+.cf-bar { position:fixed; left:0; top:0; z-index:900; display:none; transform-origin:0 0; background:var(--card); border-top:1.5px solid #b6e6f2; box-shadow:0 -6px 24px rgba(15,23,42,.16); padding:8px 12px; padding-bottom:max(8px, env(safe-area-inset-bottom)); }
+.cf-bar.on { display:block; }
+.cf-bar.mark { border-top-color:#d8c7fb; }
+.cf-in { max-width:640px; margin:0 auto; }
+.cf-head { display:flex; align-items:center; gap:6px; min-height:26px; }
+.cf-lab { font-size:15px; font-weight:800; color:var(--navy); min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.cf-req em { color:var(--danger); font-style:normal; font-weight:800; }
+.cf-req small { color:var(--text-muted); font-size:12px; }
+.cf-step { margin-left:auto; font-size:12.5px; color:var(--text-muted); font-weight:700; white-space:nowrap; }
+.cf-x { margin-left:8px; width:30px; height:30px; border-radius:8px; border:1px solid var(--border); background:var(--card); color:var(--text-secondary); font-size:14px; cursor:pointer; flex:none; }
+.cf-step:empty + .cf-x { margin-left:auto; }
+.cf-zoom { display:block; width:100%; height:56px; margin:6px 0; border-radius:8px; border:1px solid var(--border); background:#fff; }
+.cf-inp { width:100%; padding:11px 12px; border:2px solid var(--cyan); border-radius:10px; font-size:16px; font-family:inherit; outline:none; background:#fff; color:#0e2d4d; }
+.cf-bar.mark .cf-inp { border-color:#7c3aed; }
+.cf-msg { font-size:12px; color:var(--text-muted); margin:4px 2px 0; min-height:16px; line-height:1.45; }
+.cf-msg.bad, .cf-msg.flash { color:var(--danger); font-weight:600; }
+.cf-bar.small .cf-msg::after { content:' · ' attr(data-small); }
+.cf-acts { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-top:6px; }
+.cf-btn { padding:9px 12px; border:1.5px solid var(--border); border-radius:9px; background:var(--card); color:var(--text); font-size:13.5px; font-weight:700; cursor:pointer; font-family:inherit; white-space:nowrap; }
+.cf-btn:disabled { opacity:.4; cursor:default; }
+.cf-btn.sq { width:34px; padding:9px 0; text-align:center; }
+.cf-btn.del { color:var(--danger); }
+.cf-btn.cf-go { margin-left:auto; background:var(--cyan); border-color:var(--cyan); color:#fff; padding:9px 16px; }
+.cf-bar.mark .cf-btn.cf-go { background:#7c3aed; border-color:#7c3aed; }
+.cf-nudge { display:inline-flex; gap:3px; }
+.cf-hgo { display:none; padding:6px 14px; }
+.cf-bar.mark .cf-hgo { display:inline-block; }
+.cf-bar.mark .cf-x { display:none; }
+@media (max-width:420px) { .cf-bar.mark .cf-btn { padding:8px 10px; } .cf-bar.mark .cf-btn.sq { width:31px; padding:8px 0; } .cf-bar.mark .cf-hgo { padding:6px 14px; } }
+.si-prog { float:right; font-size:12.5px; font-weight:800; color:#0369a1; background:#e0f2fe; border-radius:999px; padding:2px 10px; }
+.si-prog.all { color:#047857; background:#d1fae5; }
+.si-prog:empty { display:none; }
+.si-tap { font-size:12.5px; color:#0369a1; background:#f0f9ff; border-radius:8px; padding:7px 10px; margin:-4px 0 12px; line-height:1.55; }
+.si-lrow { display:flex; align-items:baseline; gap:8px; margin-bottom:4px; }
+.si-lrow > label { font-size:13.5px; font-weight:700; }
+.si-lrow > label em { color:var(--danger); font-style:normal; }
+.si-lrow > label small { font-weight:400; color:var(--text-muted); }
+.si-go { margin-left:auto; font-size:12px; color:#0369a1; background:none; border:0; cursor:pointer; font-family:inherit; font-weight:600; white-space:nowrap; padding:2px 0; }
+.si-row.on input, .si-row.on textarea { border-color:var(--cyan); }
+.mk-box h4 .mk-count { float:right; margin:2px 0 0; font-size:12.5px; }
+.mk-box .mk-tapnote { margin-top:4px; padding:8px 10px; border-radius:8px; background:#f5f3ff; color:#4c1d95; }
+.cs-modal .modal-body p { font-size:13.5px; color:var(--text-secondary); line-height:1.7; margin-bottom:10px; }
+.cs-modal details { font-size:12.5px; color:var(--text-muted); margin-bottom:10px; }
+.cs-check { display:flex; gap:10px; align-items:flex-start; padding:12px; border-radius:10px; background:var(--info-bg); border:1.5px solid #b6e6f2; font-size:14px; font-weight:700; color:var(--navy); line-height:1.55; cursor:pointer; }
+.cs-check input { width:20px; height:20px; margin-top:1px; flex:none; accent-color:var(--cyan); }
 
 /* Step 3: Signer info */
 .signer-form { display:flex; flex-direction:column; gap:16px; }
@@ -1343,6 +1409,7 @@ select.sel { width:100%; padding:12px 14px; border:1.5px solid var(--border); bo
 html[data-theme="white"] .sl-globe { color:var(--text-secondary); }
 #docSearch, #tplSearch { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238fa0b0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21 21-4.34-4.34'/%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:12px 50%; background-size:16px 16px; padding-left:36px; }
 
+
 /* ===== DARK MODE (generated) ===== */
 /* 다크 모드 — 바탕 · 글자 · 테두리 색 변수. 문서(PDF) · 서명 칸은 종이처럼 밝게 둔다 */
 html[data-mode="dark"] {
@@ -1362,6 +1429,9 @@ html[data-mode="dark"][data-theme="white"] .app-header .btn-secondary { color:va
 html[data-mode="dark"] input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),
 html[data-mode="dark"] select, html[data-mode="dark"] textarea { background-color:#121820; color:var(--text); border-color:var(--border); }
 html[data-mode="dark"] ::placeholder { color:#5f6f82; }
+/* 서명자 화면 입력줄 — 위 입력 칸 규칙보다 강하게 (칸 종류 색 테두리를 지킨다) */
+html[data-mode="dark"] #cfBar .cf-inp { border-color:var(--cyan); }
+html[data-mode="dark"] #cfBar.mark .cf-inp { border-color:#8b5cf6; }
 html[data-mode="dark"] .modal-overlay { background:rgba(0,0,0,.62); }
 html[data-mode="dark"] .pdf-page, html[data-mode="dark"] .pv-body .pdf-page { background:#fff; }
 html[data-mode="dark"] a { color:#7cc4ee; }
@@ -1467,6 +1537,16 @@ html[data-mode="dark"] .mr-mark { color:#b7b4e4; }
 html[data-mode="dark"] .sign-inputs { border:1.5px solid #2b5059; }
 html[data-mode="dark"] .sign-inputs h4 { color:var(--navy-text); }
 html[data-mode="dark"] .si-row input, html[data-mode="dark"] .si-row textarea { background:#171d25; }
+html[data-mode="dark"] .cf-bar { border-top:1.5px solid #2b5059; }
+html[data-mode="dark"] .cf-lab { color:var(--navy-text); }
+html[data-mode="dark"] .cf-zoom { background:#171d25; }
+html[data-mode="dark"] .cf-inp { background:#171d25; color:#a9cbef; }
+html[data-mode="dark"] .si-prog { color:#a6d7f2; background:#152a37; }
+html[data-mode="dark"] .si-prog.all { color:#a6f2dc; background:#153726; }
+html[data-mode="dark"] .si-tap { color:#a6d7f2; background:#152a37; }
+html[data-mode="dark"] .si-go { color:#a6d7f2; }
+html[data-mode="dark"] .mk-box .mk-tapnote { background:#1b1537; color:#c5aaee; }
+html[data-mode="dark"] .cs-check { border:1.5px solid #2b5059; color:var(--navy-text); }
 html[data-mode="dark"] .pw-link-box .pv { color:var(--navy-text); }
 html[data-mode="dark"] .temp-pw { color:var(--navy-text); }
 html[data-mode="dark"] .warn-box p { color:#f2c7a6; }
@@ -2882,7 +2962,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
       </div>
       <div class="sign-actions">
         <button class="btn-secondary" onclick="goDash()" data-sl="btn_cancel">취소</button>
-        <button class="btn-action" id="signBtn" style="padding:13px 40px;font-size:16px;" onclick="openSignPad()" disabled><svg class="ico" aria-hidden="true"><use href="#i-signature"/></svg> <span data-sl="btn_sign">서명하기</span></button>
+        <button class="btn-action" id="signBtn" style="padding:13px 40px;font-size:16px;" onclick="goSignFromField()"><svg class="ico" aria-hidden="true"><use href="#i-signature"/></svg> <span data-sl="btn_sign">서명하기</span></button>
       </div>
     </div>
   </div>
@@ -3578,7 +3658,7 @@ function addAuditLog(docId, action, details = {}) {
 function updateSignButton() {
   const cb = document.getElementById('consentCheckbox');
   const btn = document.getElementById('signBtn');
-  if (btn) btn.disabled = !cb.checked;
+  if (btn) { btn.disabled = false; btn.classList.toggle('ready', !!cb?.checked); }
 }
 
 async function showAuditTrail(docId) {
@@ -9956,7 +10036,7 @@ async function composeSignedPdf(doc, signers, fields, inputs, marks) {
     if (!page) continue;
     const { width: pw, height: ph } = page.getSize();
     const bw = Number(f.w) * pw, bh = Number(f.h) * ph;
-    const png = await pdfDoc.embedPng(fieldTextToPng(inputDisplay(f, f.value), bw, bh));
+    const png = await pdfDoc.embedPng(fieldTextToPng(inputDisplay(f, f.value), bw, bh, fitMaxFont(pw, ph)));
     page.drawImage(png, { x: Number(f.x) * pw, y: ph - Number(f.y) * ph - bh, width: bw, height: bh });
   }
 
@@ -9968,7 +10048,7 @@ async function composeSignedPdf(doc, signers, fields, inputs, marks) {
     if (!page) continue;
     const { width: pw, height: ph } = page.getSize();
     const bw = Number(m.w) * pw, bh = Number(m.h) * ph;
-    const png = await pdfDoc.embedPng(m.kind === 'check' ? checkToPng(bw, bh) : fieldTextToPng(m.value, bw, bh));
+    const png = await pdfDoc.embedPng(m.kind === 'check' ? checkToPng(bw, bh) : fieldTextToPng(m.value, bw, bh, fitMaxFont(pw, ph)));
     page.drawImage(png, { x: Number(m.x) * pw, y: ph - Number(m.y) * ph - bh, width: bw, height: bh });
   }
 
@@ -10158,21 +10238,89 @@ function typedSigToPng(name, w, h, key, text) {
 }
 
 // 기입 항목 값 — 서식처럼 왼쪽 정렬, 칸에 맞춰 글자 크기를 줄인다
-function fieldTextToPng(text, w, h) {
-  const scale = 3;
-  const c = document.createElement('canvas');
-  c.width = Math.max(40, w) * scale;
-  c.height = Math.max(16, h) * scale;
-  const ctx = c.getContext('2d');
-  ctx.fillStyle = '#0e2d4d';
+// ===== 칸에 맞춰 글씨 넣기 =====
+// 칸 크기에 맞춰 글씨 크기와 줄 나누기(최대 3줄)를 정한다. 화면 · 확대 미리보기 · 완료 PDF가 모두 이 계산을 쓰므로
+// 화면에서 본 모습 그대로 완료본에 들어간다 (모든 값이 칸 크기에 비례하므로 크기가 달라도 결과가 같다).
+// maxFont: 글씨 상한 — 페이지 짧은 변의 2% (A4 기준 약 12pt). 큰 칸에 글씨가 지나치게 커지지 않게 한다.
+const FIT_FONT = s => s + 'px "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+const FIT_MAX_RATIO = 0.02;
+const fitMaxFont = (pw, ph) => Math.min(pw, ph) * FIT_MAX_RATIO;
+let _fitCtx = null;
+function fitCtx() {
+  if (!_fitCtx) _fitCtx = document.createElement('canvas').getContext('2d');
+  return _fitCtx;
+}
+// 글자를 n줄 이하로 나눈다 — 띄어쓰기가 있으면 띄어쓰기에서만, 없으면 아무 글자에서나. 가장 긴 줄이 가장 짧게.
+function fitSplit(text, n, wOf) {
+  const chars = Array.from(text);
+  const pre = [0];
+  chars.forEach((ch, i) => pre.push(pre[i] + wOf(ch)));
+  const width = (a, b) => { while (b > a && chars[b - 1] === ' ') b--; return pre[b] - pre[a]; };
+  let brk = [];
+  chars.forEach((ch, i) => { if (ch === ' ' && i + 1 < chars.length && chars[i + 1] !== ' ') brk.push(i + 1); });
+  if (!brk.length) brk = chars.map((_, i) => i).filter(i => i > 0);
+  const pack = L => {
+    const lines = []; let start = 0;
+    while (start < chars.length) {
+      let end = chars.length;
+      if (width(start, end) > L) {
+        let best = -1;
+        for (const b of brk) { if (b <= start) continue; if (width(start, b) <= L) best = b; else break; }
+        if (best < 0) best = brk.find(b => b > start) ?? chars.length;   // 한 낱말이 줄보다 길면 그 낱말까지
+        end = best;
+      }
+      lines.push([start, end]);
+      start = end;
+      while (start < chars.length && chars[start] === ' ') start++;
+    }
+    return lines;
+  };
+  let lo = 0, hi = pre[chars.length];
+  for (let k = 0; k < 24; k++) { const mid = (lo + hi) / 2; if (pack(mid).length <= n) hi = mid; else lo = mid; }
+  return pack(hi).map(([a, b]) => chars.slice(a, b).join('').trim());
+}
+// { size, lines, lineH } — size 0 이면 쓸 글자가 없다
+function fitTextLayout(text, w, h, maxFont) {
+  text = String(text ?? '').replace(/\s+/g, ' ').trim();
+  if (!text || w <= 0 || h <= 0) return { size: 0, lines: [], lineH: 0 };
+  const ctx = fitCtx();
+  ctx.font = FIT_FONT(100);
+  const memo = {};
+  const wOf = s => (memo[s] ??= ctx.measureText(s).width / 100);   // 글씨 1px 당 너비
+  const cap = maxFont > 0 ? maxFont : Infinity;
+  let best = null;
+  for (let n = 1; n <= 3; n++) {
+    const lines = n === 1 ? [text] : fitSplit(text, n, wOf);
+    if (n > 1 && lines.length < 2) break;
+    const lineH = h / lines.length;
+    const hCap = lines.length === 1 ? h * 0.62 : lineH * 0.78;
+    const widest = Math.max(...lines.map(l => ctx.measureText(l).width / 100));
+    const size = Math.min(cap, hCap, w / (widest + 0.5));   // 좌우 여백 0.25em 씩
+    if (!best || size > best.size * 1.12) best = { size, lines, lineH: lines.length === 1 ? h : Math.min(lineH, size * 1.25) };
+    if (lines.length < n) break;
+  }
+  return best;
+}
+// (x, y, w, h) 칸 안에 왼쪽 정렬 · 세로 가운데로 쓴다. 배경은 그리지 않는다
+function drawFitText(ctx, text, x, y, w, h, maxFont, color) {
+  const L = fitTextLayout(text, w, h, maxFont);
+  if (!L.size) return L;
+  ctx.save();
+  ctx.fillStyle = color || '#0e2d4d';
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
-  let size = c.height * 0.62;
-  const font = s => `${s}px "Pretendard Variable", Pretendard, "Malgun Gothic", sans-serif`;
-  ctx.font = font(size);
-  const pad = Math.min(c.width * 0.04, 6 * scale);
-  while (ctx.measureText(text).width > c.width - pad * 2 && size > 8) { size -= 2; ctx.font = font(size); }
-  ctx.fillText(text, pad, c.height / 2);
+  ctx.font = FIT_FONT(L.size);
+  const n = L.lines.length, cy = y + h / 2;
+  L.lines.forEach((ln, i) => ctx.fillText(ln, x + L.size * 0.25, cy + (i - (n - 1) / 2) * L.lineH));
+  ctx.restore();
+  return L;
+}
+function fieldTextToPng(text, w, h, maxFont) {
+  const scale = 3;
+  const c = document.createElement('canvas');
+  c.width = Math.max(1, Math.round(w * scale));
+  c.height = Math.max(1, Math.round(h * scale));
+  drawFitText(c.getContext('2d'), text, 0, 0, c.width, c.height, maxFont ? maxFont * scale : 0);
   return c.toDataURL('image/png');
 }
 
@@ -11626,6 +11774,7 @@ function showPage(id) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   if (id !== 'signPage') hidePromoBar();
+  if (state.cf) cfClose();   // 서명 화면의 아래 입력줄
   // 서명 화면이 아니면 주소에서 토큰 제거
   if (id !== 'signPage' && location.search.includes('s=')) {
     history.replaceState(null, '', location.origin + location.pathname);
@@ -11813,10 +11962,10 @@ const SL = {
     mk_title: '직접 추가하기',
     mk_allowed: '요청자가 이 문서에 <b>체크 · 텍스트 · 서명란</b>을 <b>직접 추가</b>할 수 있도록 허락했습니다.',
     mk_how: '사용 방법',
-    mk_step1: '아래에서 <b>{i:square-check} 체크</b> · <b>{i:type} 텍스트</b> · <b>{i:signature} 서명란</b> 중 하나를 누릅니다.',
-    mk_step2: '문서에서 <b>넣고 싶은 곳을 누르면</b> 그 자리에 생깁니다. 텍스트는 바로 내용을 적습니다.',
-    mk_step3: '<b>끌어서 옮기고</b>, 모서리 <b>◢로 크기</b>를 바꾸고, <b>✕로 지웁니다</b>. 텍스트 상자를 다시 누르면 고칠 수 있습니다.',
-    mk_step4: '<b>서명란을 누르거나</b> 맨 아래 <b>「서명하기」</b>를 누르면 서명할 수 있고, 그 서명이 <b>모든 서명란에</b> 들어갑니다.',
+    mk_step1: '문서의 <b>빈 칸을 누르면</b> 아래에 입력줄이 뜨고, 쓰는 글자가 <b>그 칸 크기에 맞춰</b> 바로 들어갑니다.',
+    mk_step2: '<b>□ 네모</b>를 누르면 체크되고, 한 번 더 누르면 지워집니다.',
+    mk_step3: '<b>(인) · 서명 칸</b>을 누르면 바로 서명합니다. 다른 칸에 서명을 넣으려면 칸을 누른 뒤 <b>「{i:signature} 서명」</b>을 고르세요. 서명은 한 번만 하면 <b>모든 서명 자리</b>에 들어갑니다.',
+    mk_step4: '칸을 잘못 눌렀으면 입력줄의 <b>◀ ▲ ▼ ▶</b>로 옆 칸으로 옮깁니다. 쓴 글자는 다시 눌러 고치거나 <b>{i:trash-2}</b>로 지웁니다.',
     mk_notice: '추가한 내용은 서명 후 <b>요청자가 하나씩 확인</b>합니다.',
     mk_check: '{i:square-check} 체크',
     mk_text: '{i:type} 텍스트',
@@ -11829,7 +11978,7 @@ const SL = {
     mk_text_ph: '추가할 내용을 적어 주세요 (200자까지)',
     mk_ok: '확인',
     mk_delete: '삭제',
-    mk_empty: '비어 있는 텍스트 상자가 있습니다. 내용을 쓰거나 ✕로 지워 주세요.',
+    mk_empty: '비어 있는 글자 칸이 있습니다. 내용을 쓰거나 지워 주세요.',
     mk_save_fail: '추가한 내용을 저장하지 못했습니다: ',
     consent_first: '아래 「전자서명 동의」에 체크하면 바로 서명할 수 있습니다.',
     undo_btn: '서명 되돌리고 고치기',
@@ -11933,7 +12082,27 @@ const SL = {
     pvs_note: '내 서명과 입력한 내용이 이렇게 들어갑니다. 고칠 곳이 있으면 <b>「수정하기」</b>를 눌러 돌아가세요.',
     pvs_last: '마지막 서명자입니다. 제출하면 <b>모든 서명이 끝나 문서가 완료되고 되돌릴 수 없습니다.</b> 고칠 곳이 있으면 「수정하기」를 누르세요.',
     pvs_mine: '내가 서명한 문서',
-    pvs_mine_btn: '내가 서명한 문서 보기'
+    pvs_mine_btn: '내가 서명한 문서 보기',
+    mk_tapnote: '문서의 <b>빈 칸을 누르면</b> 그 칸에 바로 쓸 수 있습니다. <b>□</b>를 누르면 체크, <b>(인) · 서명 칸</b>을 누르면 서명합니다.',
+    cf_prev: '이전',
+    cf_next: '다음',
+    cf_done: '완료',
+    cf_del: '지우기',
+    cf_as_check: '✓ 체크',
+    cf_as_sign: '{i:signature} 서명',
+    cf_move: '옆 칸으로 옮기기',
+    cf_text_label: '직접 쓰기',
+    cf_text_ph: '여기에 쓰면 칸에 바로 들어갑니다',
+    cf_mark_hint: '다른 칸이면 ◀ ▲ ▼ ▶로 옮기세요.',
+    cf_no_cell: '그쪽으로는 옮길 칸이 없습니다.',
+    cf_all_done: '모두 작성했습니다. 서명 칸을 누르거나 아래 「서명하기」를 누르세요.',
+    cf_small: '칸이 좁아 글씨가 작게 들어갑니다',
+    cf_no_add: '이 문서는 요청자가 정한 칸만 쓸 수 있습니다. 아래 「작성할 항목」을 확인해 주세요.',
+    in_progress: '{n} / {m} 작성',
+    in_goto: '문서에서 쓰기',
+    in_tap: '문서의 칸을 눌러도 바로 쓸 수 있습니다. 쓰는 글자가 그 칸에 맞춰 들어갑니다.',
+    field_date_auto: '날짜는 서명하면 자동으로 들어갑니다.',
+    cs_go: '동의하고 서명하기',
   },
   en: {
     hdr: 'E-Signature', loading: 'Loading the document...',
@@ -12007,10 +12176,10 @@ const SL = {
     mk_title: 'Add your own',
     mk_allowed: 'The requester allows you to <b>add your own</b> <b>check marks, text boxes and signature boxes</b> to this document.',
     mk_how: 'How to use',
-    mk_step1: 'Tap one of <b>{i:square-check} Check</b>, <b>{i:type} Text</b> or <b>{i:signature} Signature box</b> below.',
-    mk_step2: '<b>Tap the spot</b> on the document where you want it. For text, type the content right away.',
-    mk_step3: '<b>Drag to move</b>, use the <b>◢ corner to resize</b>, and <b>✕ to delete</b>. Tap a text box again to edit it.',
-    mk_step4: '<b>Tap a signature box</b> or the <b>「Sign」</b> button at the bottom to sign. Your signature fills <b>every signature box</b>.',
+    mk_step1: '<b>Tap an empty cell</b> on the document. An input bar appears at the bottom and your text <b>fits the cell</b> as you type.',
+    mk_step2: 'Tap a <b>□ box</b> to check it. Tap it again to remove the check.',
+    mk_step3: 'Tap a <b>signature spot</b> (e.g. “(인)” or “Signature”) to sign right away. To sign in another cell, tap the cell and choose <b>「{i:signature} Sign」</b>. You sign once and it goes into <b>every signature spot</b>.',
+    mk_step4: 'Tapped the wrong cell? Use <b>◀ ▲ ▼ ▶</b> in the input bar to move to the next cell. Tap your text again to edit it, or <b>{i:trash-2}</b> to delete it.',
     mk_notice: 'After you sign, <b>the requester will review each item</b> you added.',
     mk_check: '{i:square-check} Check',
     mk_text: '{i:type} Text',
@@ -12023,7 +12192,7 @@ const SL = {
     mk_text_ph: 'Enter the text to add (up to 200 characters)',
     mk_ok: 'OK',
     mk_delete: 'Delete',
-    mk_empty: 'There is an empty text box. Please type in it or delete it with ✕.',
+    mk_empty: 'There is an empty text cell. Please type in it or delete it.',
     mk_save_fail: 'Could not save the items you added: ',
     consent_first: 'Check the e-signature consent below, then you can sign right away.',
     undo_btn: 'Undo signature and edit',
@@ -12127,7 +12296,27 @@ const SL = {
     pvs_note: 'This is how your signature and entries will appear. To change anything, tap <b>「Edit」</b> to go back.',
     pvs_last: 'You are the last signer. Once submitted, <b>the document is completed and cannot be undone.</b> Tap 「Edit」 to change anything.',
     pvs_mine: 'Document I signed',
-    pvs_mine_btn: 'View the document I signed'
+    pvs_mine_btn: 'View the document I signed',
+    mk_tapnote: '<b>Tap an empty cell</b> on the document to write in it right away. Tap a <b>□</b> to check it, or a <b>signature spot</b> to sign.',
+    cf_prev: 'Back',
+    cf_next: 'Next',
+    cf_done: 'Done',
+    cf_del: 'Delete',
+    cf_as_check: '✓ Check',
+    cf_as_sign: '{i:signature} Sign',
+    cf_move: 'Move to the next cell',
+    cf_text_label: 'Your text',
+    cf_text_ph: 'Type here — it goes straight into the cell',
+    cf_mark_hint: 'Wrong cell? Move it with ◀ ▲ ▼ ▶.',
+    cf_no_cell: 'There is no cell to move to in that direction.',
+    cf_all_done: 'All filled in. Tap a signature box or 「Sign」 below.',
+    cf_small: 'The cell is narrow, so the text will be small',
+    cf_no_add: 'In this document you can only fill in the fields set by the requester. See "Information to fill in" below.',
+    in_progress: '{n} / {m} done',
+    in_goto: 'Fill on document',
+    in_tap: 'You can also tap a cell on the document to fill it in. Your text fits the cell.',
+    field_date_auto: 'The date is filled in automatically when you sign.',
+    cs_go: 'Agree and sign',
   },
   zh: {
     hdr: '电子签名', loading: '正在加载文件...',
@@ -12200,10 +12389,10 @@ const SL = {
     mk_title: '自行添加',
     mk_allowed: '请求方允许您在本文件中<b>自行添加</b><b>勾选、文本框和签名栏</b>。',
     mk_how: '使用方法',
-    mk_step1: '在下方点击 <b>{i:square-check} 勾选</b>、<b>{i:type} 文本</b> 或 <b>{i:signature} 签名栏</b>。',
-    mk_step2: '<b>在文件中点击想放置的位置</b>即可添加。文本请直接输入内容。',
-    mk_step3: '<b>拖动可移动</b>，拖动<b>角落 ◢ 可调整大小</b>，<b>点击 ✕ 删除</b>。再次点击文本框可修改。',
-    mk_step4: '<b>点击签名栏</b>或页面底部的<b>「签名」</b>按钮即可签名，您的签名将填入<b>所有签名栏</b>。',
+    mk_step1: '<b>点击文件中的空白栏</b>，下方会出现输入栏，输入的文字会<b>按该栏大小</b>直接填入。',
+    mk_step2: '点击 <b>□ 方框</b>即可勾选，再次点击可取消。',
+    mk_step3: '点击<b>签名处</b>（如“(인)”“签名”）即可直接签名。若要在其他栏签名，请点击该栏后选择<b>「{i:signature} 签名」</b>。只需签名一次，即会填入<b>所有签名处</b>。',
+    mk_step4: '点错栏位时，可用输入栏中的 <b>◀ ▲ ▼ ▶</b> 移到旁边的栏。再次点击已填写的文字可修改，点击 <b>{i:trash-2}</b> 可删除。',
     mk_notice: '签名后，<b>请求方将逐项确认</b>您添加的内容。',
     mk_check: '{i:square-check} 勾选',
     mk_text: '{i:type} 文本',
@@ -12216,7 +12405,7 @@ const SL = {
     mk_text_ph: '请输入要添加的内容（最多200字）',
     mk_ok: '确定',
     mk_delete: '删除',
-    mk_empty: '有空的文本框。请填写内容或点击 ✕ 删除。',
+    mk_empty: '有空的文字栏。请填写内容或将其删除。',
     mk_save_fail: '无法保存添加的内容：',
     consent_first: '请先勾选下方的电子签名同意，即可立即签名。',
     undo_btn: '撤回签名并修改',
@@ -12320,7 +12509,27 @@ const SL = {
     pvs_note: '您的签名和填写内容将如此显示。如需修改，请点击<b>「修改」</b>返回。',
     pvs_last: '您是最后一位签名人。提交后<b>文件即完成，无法撤销。</b>如需修改，请点击「修改」。',
     pvs_mine: '我签署的文件',
-    pvs_mine_btn: '查看我签署的文件'
+    pvs_mine_btn: '查看我签署的文件',
+    mk_tapnote: '<b>点击文件中的空白栏</b>即可直接填写。点击 <b>□</b> 即可勾选，点击<b>签名处</b>即可签名。',
+    cf_prev: '上一个',
+    cf_next: '下一个',
+    cf_done: '完成',
+    cf_del: '删除',
+    cf_as_check: '✓ 勾选',
+    cf_as_sign: '{i:signature} 签名',
+    cf_move: '移到旁边的栏',
+    cf_text_label: '自行填写',
+    cf_text_ph: '在此输入，内容将直接填入该栏',
+    cf_mark_hint: '如果不是这一栏，请用 ◀ ▲ ▼ ▶ 移动。',
+    cf_no_cell: '该方向没有可移动的栏位。',
+    cf_all_done: '已全部填写。请点击签名栏或下方的「签名」。',
+    cf_small: '栏位较窄，文字会显示得较小',
+    cf_no_add: '此文件只能填写请求人指定的栏位。请查看下方的「需要填写的信息」。',
+    in_progress: '已填 {n} / {m}',
+    in_goto: '在文件中填写',
+    in_tap: '也可以直接点击文件中的栏位填写，文字会按栏位大小填入。',
+    field_date_auto: '签名后会自动填入日期。',
+    cs_go: '同意并签名',
   },
   ja: {
     hdr: '電子署名', loading: '文書を読み込んでいます...',
@@ -12393,10 +12602,10 @@ const SL = {
     mk_title: '自分で追加',
     mk_allowed: '依頼者が、この文書に<b>チェック・テキスト・署名欄</b>を<b>自分で追加</b>することを許可しています。',
     mk_how: '使い方',
-    mk_step1: '下の <b>{i:square-check} チェック</b>・<b>{i:type} テキスト</b>・<b>{i:signature} 署名欄</b> のいずれかを押します。',
-    mk_step2: '文書の<b>入れたい場所を押す</b>と、そこに追加されます。テキストはそのまま内容を入力します。',
-    mk_step3: '<b>ドラッグで移動</b>、角の <b>◢ で大きさ</b>を変え、<b>✕ で削除</b>します。テキストはもう一度押すと修正できます。',
-    mk_step4: '<b>署名欄</b>か、いちばん下の<b>「署名する」</b>を押すと署名できます。その署名が<b>すべての署名欄</b>に入ります。',
+    mk_step1: '文書の<b>空欄を押す</b>と下に入力欄が表示され、入力した文字が<b>その欄の大きさに合わせて</b>そのまま入ります。',
+    mk_step2: '<b>□</b> を押すとチェックが入り、もう一度押すと消えます。',
+    mk_step3: '<b>(印)・署名欄</b>を押すとすぐに署名します。ほかの欄に署名を入れるには、欄を押してから<b>「{i:signature} 署名」</b>を選んでください。署名は一度で<b>すべての署名箇所</b>に入ります。',
+    mk_step4: '違う欄を押したときは、入力欄の <b>◀ ▲ ▼ ▶</b> で隣の欄へ移せます。書いた文字はもう一度押すと修正でき、<b>{i:trash-2}</b> で削除できます。',
     mk_notice: '署名後、<b>依頼者が追加内容を一つずつ確認</b>します。',
     mk_check: '{i:square-check} チェック',
     mk_text: '{i:type} テキスト',
@@ -12409,7 +12618,7 @@ const SL = {
     mk_text_ph: '追加する内容を入力してください（200文字まで）',
     mk_ok: 'OK',
     mk_delete: '削除',
-    mk_empty: '空のテキストボックスがあります。内容を入力するか ✕ で削除してください。',
+    mk_empty: '空の文字欄があります。内容を入力するか削除してください。',
     mk_save_fail: '追加した内容を保存できませんでした：',
     consent_first: '下の電子署名の同意にチェックすると、すぐに署名できます。',
     undo_btn: '署名を取り消して修正',
@@ -12513,7 +12722,27 @@ const SL = {
     pvs_note: '署名と入力内容はこのように入ります。直す所があれば<b>「修正する」</b>で戻ってください。',
     pvs_last: '最後の署名者です。提出すると<b>文書が完了し、元に戻せません。</b>直す所があれば「修正する」を押してください。',
     pvs_mine: '署名した文書',
-    pvs_mine_btn: '署名した文書を見る'
+    pvs_mine_btn: '署名した文書を見る',
+    mk_tapnote: '文書の<b>空欄を押す</b>と、その欄にすぐ書き込めます。<b>□</b> を押すとチェック、<b>(印)・署名欄</b>を押すと署名します。',
+    cf_prev: '前へ',
+    cf_next: '次へ',
+    cf_done: '完了',
+    cf_del: '削除',
+    cf_as_check: '✓ チェック',
+    cf_as_sign: '{i:signature} 署名',
+    cf_move: '隣の欄へ移す',
+    cf_text_label: '自由入力',
+    cf_text_ph: 'ここに書くと欄にそのまま入ります',
+    cf_mark_hint: '違う欄なら ◀ ▲ ▼ ▶ で移してください。',
+    cf_no_cell: 'その方向には移せる欄がありません。',
+    cf_all_done: 'すべて入力しました。署名欄か、下の「署名する」を押してください。',
+    cf_small: '欄が狭いため文字が小さく入ります',
+    cf_no_add: 'この文書は依頼者が指定した欄のみ記入できます。下の「記入項目」をご確認ください。',
+    in_progress: '{n} / {m} 入力済み',
+    in_goto: '文書で入力',
+    in_tap: '文書の欄を押して直接入力することもできます。文字は欄に合わせて入ります。',
+    field_date_auto: '日付は署名すると自動で入ります。',
+    cs_go: '同意して署名する',
   },
   vi: {
     hdr: 'Chữ ký điện tử', loading: 'Đang tải tài liệu...',
@@ -12586,10 +12815,10 @@ const SL = {
     mk_title: 'Tự thêm nội dung',
     mk_allowed: 'Người yêu cầu cho phép bạn <b>tự thêm</b> <b>dấu tích, ô văn bản và ô chữ ký</b> vào tài liệu này.',
     mk_how: 'Cách sử dụng',
-    mk_step1: 'Nhấn một trong các nút <b>{i:square-check} Dấu tích</b>, <b>{i:type} Văn bản</b> hoặc <b>{i:signature} Ô chữ ký</b> bên dưới.',
-    mk_step2: '<b>Chạm vào vị trí muốn đặt</b> trên tài liệu. Với văn bản, hãy nhập nội dung ngay.',
-    mk_step3: '<b>Kéo để di chuyển</b>, dùng <b>góc ◢ để đổi kích thước</b>, nhấn <b>✕ để xóa</b>. Chạm lại ô văn bản để sửa.',
-    mk_step4: '<b>Chạm vào ô chữ ký</b> hoặc nút <b>「Ký」</b> ở cuối trang để ký. Chữ ký của bạn sẽ được điền vào <b>mọi ô chữ ký</b>.',
+    mk_step1: '<b>Chạm vào ô trống</b> trên tài liệu. Thanh nhập sẽ hiện ở dưới và chữ bạn gõ sẽ <b>vừa khít với ô</b> ngay lập tức.',
+    mk_step2: 'Chạm vào <b>ô □</b> để đánh dấu; chạm lần nữa để bỏ.',
+    mk_step3: 'Chạm vào <b>chỗ ký</b> (ví dụ “(인)” hoặc “Chữ ký”) để ký ngay. Muốn ký vào ô khác, hãy chạm vào ô đó rồi chọn <b>「{i:signature} Ký」</b>. Chỉ cần ký một lần, chữ ký sẽ được điền vào <b>mọi chỗ ký</b>.',
+    mk_step4: 'Chạm nhầm ô? Dùng <b>◀ ▲ ▼ ▶</b> trên thanh nhập để chuyển sang ô bên cạnh. Chạm lại chữ đã viết để sửa, hoặc <b>{i:trash-2}</b> để xóa.',
     mk_notice: 'Sau khi bạn ký, <b>người yêu cầu sẽ kiểm tra từng mục</b> bạn đã thêm.',
     mk_check: '{i:square-check} Dấu tích',
     mk_text: '{i:type} Văn bản',
@@ -12602,7 +12831,7 @@ const SL = {
     mk_text_ph: 'Nhập nội dung cần thêm (tối đa 200 ký tự)',
     mk_ok: 'Xác nhận',
     mk_delete: 'Xóa',
-    mk_empty: 'Có ô văn bản trống. Vui lòng nhập nội dung hoặc xóa bằng ✕.',
+    mk_empty: 'Có ô chữ còn trống. Vui lòng nhập nội dung hoặc xóa ô đó.',
     mk_save_fail: 'Không thể lưu các mục đã thêm: ',
     consent_first: 'Hãy đánh dấu đồng ý chữ ký điện tử bên dưới, sau đó bạn có thể ký ngay.',
     undo_btn: 'Hoàn tác chữ ký và sửa',
@@ -12706,7 +12935,27 @@ const SL = {
     pvs_note: 'Chữ ký và nội dung bạn nhập sẽ hiển thị như thế này. Nếu cần sửa, hãy nhấn <b>「Chỉnh sửa」</b> để quay lại.',
     pvs_last: 'Bạn là người ký cuối cùng. Sau khi gửi, <b>tài liệu sẽ hoàn tất và không thể hoàn tác.</b> Nhấn 「Chỉnh sửa」 nếu cần sửa.',
     pvs_mine: 'Tài liệu tôi đã ký',
-    pvs_mine_btn: 'Xem tài liệu tôi đã ký'
+    pvs_mine_btn: 'Xem tài liệu tôi đã ký',
+    mk_tapnote: '<b>Chạm vào ô trống</b> trên tài liệu để viết ngay vào ô đó. Chạm vào <b>□</b> để đánh dấu, chạm vào <b>chỗ ký</b> để ký.',
+    cf_prev: 'Trước',
+    cf_next: 'Tiếp',
+    cf_done: 'Xong',
+    cf_del: 'Xóa',
+    cf_as_check: '✓ Đánh dấu',
+    cf_as_sign: '{i:signature} Ký',
+    cf_move: 'Chuyển sang ô bên cạnh',
+    cf_text_label: 'Tự viết',
+    cf_text_ph: 'Gõ vào đây — chữ sẽ vào thẳng ô',
+    cf_mark_hint: 'Sai ô? Hãy chuyển bằng ◀ ▲ ▼ ▶.',
+    cf_no_cell: 'Không có ô nào ở hướng đó.',
+    cf_all_done: 'Đã điền xong. Hãy chạm vào ô chữ ký hoặc nút 「Ký」 bên dưới.',
+    cf_small: 'Ô hẹp nên chữ sẽ nhỏ',
+    cf_no_add: 'Tài liệu này chỉ cho phép điền vào các ô do người yêu cầu chỉ định. Vui lòng xem mục "Thông tin cần điền" bên dưới.',
+    in_progress: 'Đã điền {n} / {m}',
+    in_goto: 'Điền trên tài liệu',
+    in_tap: 'Bạn cũng có thể chạm vào ô trên tài liệu để điền. Chữ sẽ vừa với ô.',
+    field_date_auto: 'Ngày sẽ được điền tự động khi bạn ký.',
+    cs_go: 'Đồng ý và ký',
   }
 };
 
@@ -12763,11 +13012,9 @@ function setSignLang(lang) {
   if (state.signMarksAllow) { renderSignMarksBox(); renderMyMarks(); }
   if (myInputs().length) {
     renderSignInputsBox();
-    myInputs().forEach(f => {
-      const ov = document.getElementById('sio_' + f.id);
-      if (ov && !signInputVal(f)) ov.textContent = inputLabel(f);
-    });
+    myInputs().forEach(cfPaintInput);
   }
+  if (state.cf) cfOpen(state.cf);
   if (document.getElementById('typedFontGrid')) updateTypedPreview();
   if (lang !== 'ko') hidePromoBar();
 }
@@ -12775,6 +13022,7 @@ function setSignLang(lang) {
 async function openSignByToken(token) {
   state.signToken = token;
   state.signedPdf = null;
+  state.signTexts = {};
   showPage('signPage');
   // 서명 버튼 자리는 문서마다 다시 그린다 (완료 문서 · 미리보기가 바꿔 놓았을 수 있다)
   const sa0 = document.querySelector('.sign-actions');
@@ -12926,10 +13174,11 @@ async function openSignByToken(token) {
       renderSignFields(data.fields, 'signPdfEditor', s.status === 'signed');
       renderSignInputOverlays('signPdfEditor');
       renderMyMarks();
+      if (s.status !== 'signed') loadSignTexts(state.pdfDocs?.signPdfEditor);   // 칸 이름 · 서명 자리 찾기
     } else if (['jpg','jpeg','png'].includes(d.file_type)) {
       const docUrl = await fileUrl(d.file_path);
       editor.innerHTML = '<div class="pdf-page" data-page="1">' +
-        '<img src="'+docUrl+'" style="max-width:'+(editor.clientWidth-48)+'px;">' + '</div>';
+        '<img src="'+docUrl+'" style="max-width:'+pdfFitW(editor)+'px;">' + '</div>';
       const im = editor.querySelector('img');
       await new Promise(r => { im.onload = r; im.onerror = r; });
       if (completed) {
@@ -12940,6 +13189,9 @@ async function openSignByToken(token) {
         renderSignFields(data.fields, 'signPdfEditor', s.status === 'signed');
         renderSignInputOverlays('signPdfEditor');
         renderMyMarks();
+        state.signTexts = {};
+        const pg1 = editor.querySelector('.pdf-page');
+        if (pg1 && s.status !== 'signed' && state.signMarksAllow) cdPrefetch(pg1, docUrl);   // 칸 찾기용 그림
       }
     } else {
       editor.innerHTML = '<div class="sign-loading">' + st('no_preview') + '<br>' +
@@ -12976,13 +13228,22 @@ async function renderPdfPageSharp(page, svp, canvas, pageCount) {
 
 // PDF 전체 페이지 렌더링 — src 는 URL 문자열 또는 { data: Uint8Array }
 // (pdf.js 는 data 로 받은 버퍼를 넘겨받아 비우므로, 다시 쓸 버퍼는 복사본을 넘긴다)
+// 문서를 그릴 폭 — 편집 영역 안쪽 여백만큼 빼고, 마우스 화면은 세로 스크롤 막대 자리(16px)를 남긴다
+// (휴대폰은 스크롤 막대가 글 위에 겹쳐 떠서 자리가 필요 없다 — 그만큼 문서를 크게)
+function pdfFitW(editor) {
+  const cs = getComputedStyle(editor);
+  const pad = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+  const coarse = window.matchMedia && matchMedia('(pointer:coarse)').matches;
+  return Math.max(120, editor.clientWidth - pad - (coarse ? 0 : 16));
+}
 async function renderPdfFromUrl(url, editorId) {
   const editor = document.getElementById(editorId);
   editor.innerHTML = '';
   try {
     const pdfjsLib = await getPdfJs();
     const pdf = await pdfjsLib.getDocument(url).promise;
-    const maxW = editor.clientWidth - 48;
+    (state.pdfDocs ||= {})[editorId] = pdf;
+    const maxW = pdfFitW(editor);
 
     for (let i = 1; i <= pdf.numPages; i++) {
       const page = await pdf.getPage(i);
@@ -13035,8 +13296,7 @@ function renderSignFields(fields, editorId, signedByMe) {
     el.classList.add('sign-field-label');
     el.dataset.slField = signedByMe ? 'field_done' : (f.field_type === 'date' ? 'field_date' : 'field_sign');
     el.textContent = st(el.dataset.slField);
-    // 서명란을 누르면 바로 서명 (동의 전이면 동의 칸으로 안내)
-    if (!signedByMe && f.field_type !== 'date') { el.style.cursor = 'pointer'; el.onclick = goSignFromField; }
+    // 서명란을 누르면 바로 서명 — 누르기는 onSignDocTap 이 맡는다 (동의 전이면 동의 창부터)
     pg.appendChild(el);
   });
 }
@@ -13129,10 +13389,8 @@ async function renderSignerAcct() {
     '<div class="sa-links"><button type="button" onclick="openSignerProfile()">' + st('sa_manage') + '</button>' +
     '<button type="button" onclick="signerLogout()">' + st('sa_logout') + '</button></div></div>';
   renderSignInputsBox();
-  myInputs().forEach(f => {
-    const ov = document.getElementById('sio_' + f.id), v = signInputVal(f);
-    if (ov && v) { ov.textContent = inputDisplay(f, v); ov.classList.add('filled'); }
-  });
+  myInputs().forEach(cfPaintInput);   // 문서 위 칸에도 같은 글씨로 (칸이 아직 없으면 건너뛴다)
+  cfProgress();
 }
 function signerOAuth(provider) {
   try { localStorage.setItem('io_signer_return', JSON.stringify({ token: state.signToken, at: Date.now() })); } catch (e) {}
@@ -13279,7 +13537,9 @@ function signLangChosen() {
   if (new URLSearchParams(location.search).get('lang')) return true;
   try { return !!localStorage.getItem('io_sign_lang'); } catch (e) { return false; }
 }
-const myInputs = () => (state.signInputs || []).filter(f => f.mine);
+// 문서 순서(페이지 → 위 → 왼쪽)대로 — 「작성할 항목」 · 입력줄의 「다음」이 표의 위에서 아래로 간다
+const myInputs = () => (state.signInputs || []).filter(f => f.mine)
+  .sort((a, b) => ((+a.page || 1) - (+b.page || 1)) || (Math.abs(a.y - b.y) > 0.004 ? a.y - b.y : a.x - b.x));
 const signInputVal = f => String(state.signInputVals?.[f.id] ?? f.value ?? '');
 // 기본 기입 방법 이름은 서명자 언어로, 요청자가 바꾼 이름 · 직접 만든 항목은 그대로
 function inputLabel(f) {
@@ -13333,58 +13593,69 @@ function renderSignInputsBox() {
   };
   box.style.display = '';
   box.innerHTML =
-    '<h4><svg class="ico" aria-hidden="true"><use href="#i-file-pen-line"/></svg> ' + st('in_title') + '</h4><p class="si-desc">' + st('in_desc') + '</p>' +
+    '<h4>' + ic('file-pen-line') + ' ' + st('in_title') + '<span class="si-prog" id="siProg"></span></h4><p class="si-desc">' + st('in_desc') + '</p>' +
+    '<p class="si-tap">' + ic('pointer') + ' ' + st('in_tap') + '</p>' +
     (state.signerAcct?.complete ? '<label class="sa-save"><input type="checkbox" id="saSave" checked> ' + st('sa_save') + '</label>' : '') +
     mine.map(f =>
       '<div class="si-row' + (state.autoFilled?.has(f.id) ? ' auto' : '') + '" id="sirow_' + f.id + '">' +
-        '<label for="si_' + f.id + '">' + esc(inputLabel(f)) +
+        '<div class="si-lrow"><label for="si_' + f.id + '">' + esc(inputLabel(f)) +
           (f.required ? ' <em>*</em>' : ' <small>' + st('in_optional') + '</small>') + '</label>' +
+          '<button type="button" class="si-go" onclick="cfOpenInput(\'' + f.id + '\')">' + ic('pencil') + ' ' + st('in_goto') + '</button></div>' +
         (f.purpose ? '<div class="si-purpose">' + esc(f.purpose) + '</div>' : '') +
         ctl(f) +
         '<div class="si-hint" id="sihint_' + f.id + '">' + st('in_hint_' + f.mode) + '</div>' +
         '<div class="si-err" id="sierr_' + f.id + '"></div>' +
       '</div>').join('');
+  cfProgress();
 }
 
-// 입력 중: 숫자만 · 글자만 항목은 맞지 않는 글자를 바로 걸러 낸다
-function onSignInput(el) {
-  const f = myInputs().find(x => x.id === el.dataset.fid);
-  if (!f) return;
+// 입력 중: 숫자만 · 글자만 항목은 맞지 않는 글자를 바로 걸러 낸다 (onStrip: 걸러 냈을 때 안내를 깜빡인다)
+function signInputFilter(f, el, onStrip) {
   let v = el.value;
   const strip = re => {
     const c = v.replace(re, '');
-    if (c !== v) {
-      el.value = c; v = c;
-      const h = document.getElementById('sihint_' + f.id);
-      if (h) { h.classList.add('flash'); setTimeout(() => h.classList.remove('flash'), 1200); }
-    }
+    if (c !== v) { el.value = c; v = c; if (onStrip) onStrip(); }
   };
   if (f.mode === 'digits') strip(/[^0-9]/g);
   else if (f.mode === 'letters') strip(/[0-9０-９]/g);
   else if (f.mode === 'phone') v = phoneInput(el);
+  return v;
+}
+function onSignInput(el) {
+  const f = myInputs().find(x => x.id === el.dataset.fid);
+  if (!f) return;
+  const v = signInputFilter(f, el, () => {
+    const h = document.getElementById('sihint_' + f.id);
+    if (h) { h.classList.add('flash'); setTimeout(() => h.classList.remove('flash'), 1200); }
+  });
   state.signInputVals[f.id] = v;
   showSignInputErr(f, null);
-  const ov = document.getElementById('sio_' + f.id);
-  if (ov) { ov.textContent = v ? inputDisplay(f, v) : inputLabel(f); ov.classList.toggle('filled', !!v); }
+  cfPaintInput(f);
+  cfProgress();
+  if (state.cf?.type === 'input' && state.cf.f === f) {   // 입력줄이 같은 칸을 열고 있으면 함께
+    const bi = document.querySelector('#cfBar .cf-inp');
+    if (bi && bi !== el) bi.value = el.value;
+    cfZoom();
+  }
 }
 function showSignInputErr(f, key) {
   const row = document.getElementById('sirow_' + f.id);
   const box = document.getElementById('sierr_' + f.id);
   if (row) row.classList.toggle('bad', !!key);
   if (box) box.textContent = key ? st(key) : '';
+  document.getElementById('sio_' + f.id)?.classList.toggle('bad', !!key);
 }
-// 서명 전에 모두 맞는지. 틀린 첫 항목으로 이동한다
+// 서명 전에 모두 맞는지. 틀린 첫 칸을 문서에서 열어 준다
 function checkSignInputs() {
-  let first = null;
+  let first = null, firstErr = null;
   myInputs().forEach(f => {
     const err = signInputError(f, signInputVal(f));
     showSignInputErr(f, err);
-    if (err && !first) first = f;
+    if (err && !first) { first = f; firstErr = err; }
   });
   if (!first) return true;
-  const el = document.getElementById('si_' + first.id);
-  if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.focus({ preventScroll: true }); }
   showToast(st('in_fix'));
+  cfOpen({ type: 'input', f: first }, { err: firstErr });
   return false;
 }
 // 서명 직전에 값을 서버에 낸다. 서버도 같은 규칙으로 다시 검사한다
@@ -13417,24 +13688,19 @@ async function submitSignInputs() {
   return true;
 }
 
-// 문서 위 내 기입 칸 — 입력한 값이 바로 보이고, 누르면 입력 칸으로 이동
+// 문서 위 내 기입 칸 — 빈 칸은 옅게 칠해 「여기에 쓰세요」, 쓴 칸은 종이에 쓴 것처럼 글씨만 (완료본과 같은 크기)
 function renderSignInputOverlays(editorId) {
   const signed = state.signData?.signer?.status === 'signed';
   myInputs().forEach(f => {
     const pg = document.querySelector('#' + editorId + ' .pdf-page[data-page="' + (f.page || 1) + '"]');
     if (!pg) return;
-    const v = signInputVal(f);
     const el = document.createElement('div');
-    el.className = 'sig-field in-field' + (v ? ' filled' : '') + (signed ? ' sig-done' : '');
+    el.className = 'cf-box input' + (f.required ? ' req' : '') + (signed ? ' ro' : '');
     el.id = 'sio_' + f.id;
     el.style.cssText = 'left:' + (f.x * pg.offsetWidth) + 'px;top:' + (f.y * pg.offsetHeight) + 'px;' +
       'width:' + (f.w * pg.offsetWidth) + 'px;height:' + (f.h * pg.offsetHeight) + 'px;';
-    el.textContent = v ? inputDisplay(f, v) : inputLabel(f);
-    if (!signed) el.onclick = () => {
-      const i = document.getElementById('si_' + f.id);
-      if (i) { i.scrollIntoView({ behavior: 'smooth', block: 'center' }); i.focus({ preventScroll: true }); }
-    };
     pg.appendChild(el);
+    cfPaintInput(f);
   });
 }
 // 완료 문서(이미지 문서 · 합성 실패 시)에 기입 값을 그린다
@@ -13447,7 +13713,7 @@ function renderSignedInputs(inputs, signers, editorId) {
     if (!pg) return;
     const w = f.w * pg.offsetWidth, h = f.h * pg.offsetHeight;
     const im = document.createElement('img');
-    im.src = fieldTextToPng(inputDisplay(f, f.value), w, h);
+    im.src = fieldTextToPng(inputDisplay(f, f.value), w, h, fitMaxFont(pg.offsetWidth, pg.offsetHeight));
     im.alt = f.label;
     im.style.cssText = 'position:absolute;object-fit:contain;pointer-events:none;' +
       'left:' + (f.x * pg.offsetWidth) + 'px;top:' + (f.y * pg.offsetHeight) + 'px;width:' + w + 'px;height:' + h + 'px;';
@@ -13558,39 +13824,24 @@ async function loadSignMarks(token) {
     state.signMarksAllow = !!data.allow && state.signData?.signer?.status !== 'signed' &&
       !['complete', 'cancelled', 'expired'].includes(state.signData?.document?.status);
     state.myMarks = state.signMarks.filter(m => m.mine).map(m => ({ ...m, key: 'k' + Math.random().toString(36).slice(2) }));
-    state.mkGuideOpen = !state.myMarks.length;   // 처음 온 서명자에게는 사용 방법을 펼쳐 보여 준다
+    state.mkGuideOpen = false;   // 문서를 바로 누르면 되므로 사용 방법은 접어 둔다 (한 줄 안내만 보인다 · 문서가 위로 올라온다)
   } catch (e) { /* 기능이 없는 서버 */ }
 }
-const MK_SIZE = { check: [24, 24], text: [170, 26], signature: [130, 48] };
-
 function renderSignMarksBox() {
   const box = document.getElementById('signMarksBox'), bar = document.getElementById('signMarksBar');
   if (!box || !bar) return;
-  if (!state.signMarksAllow) { box.style.display = bar.style.display = 'none'; box.innerHTML = bar.innerHTML = ''; return; }
-  const t = state.markTool;
-  box.style.display = bar.style.display = '';
+  // 도구 줄은 쓰지 않는다 — 문서의 칸 · □ · 서명 자리를 바로 누른다
+  bar.style.display = 'none'; bar.innerHTML = '';
+  if (!state.signMarksAllow) { box.style.display = 'none'; box.innerHTML = ''; return; }
+  box.style.display = '';
   box.innerHTML =
-    '<h4><svg class="ico" aria-hidden="true"><use href="#i-square-plus"/></svg> ' + st('mk_title') + '</h4>' +
-    '<p class="mk-desc">' + st('mk_allowed') + '</p>' +
-    (mkAreas().length ? '<p class="mk-desc mk-area-note"><svg class="ico" aria-hidden="true"><use href="#i-square-dashed"/></svg> ' + st('mk_area_only') + '</p>' : '') +
-    // 안내는 서명자가 접거나 펼친 그대로 둔다 (항목을 놓을 때마다 접히면 문서 위치가 밀린다)
+    '<h4>' + ic('square-plus') + ' ' + st('mk_title') + '<span class="mk-count">' + st('mk_count', { n: (state.myMarks || []).length }) + '</span></h4>' +
+    '<p class="mk-desc mk-tapnote">' + ic('pointer') + ' ' + st('mk_tapnote') + '</p>' +
+    (mkAreas().length ? '<p class="mk-desc mk-area-note">' + ic('square-dashed') + ' ' + st('mk_area_only') + '</p>' : '') +
+    // 안내는 서명자가 접거나 펼친 그대로 둔다
     '<details' + (state.mkGuideOpen ? ' open' : '') + ' ontoggle="state.mkGuideOpen=this.open"><summary>' + st('mk_how') + '</summary><ol>' +
       '<li>' + st('mk_step1') + '</li><li>' + st('mk_step2') + '</li><li>' + st('mk_step3') + '</li><li>' + st('mk_step4') + '</li>' +
-    '</ol><p class="mk-desc mk-notice"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg> ' + st('mk_notice') + '</p></details>';
-  bar.innerHTML =
-    '<div class="mk-tools">' +
-      ['check', 'text', 'signature'].map(k =>
-        '<button type="button" class="mk-tool' + (t === k ? ' on' : '') + '" onclick="setMarkTool(\'' + k + '\')">' +
-        st(k === 'check' ? 'mk_check' : k === 'text' ? 'mk_text' : 'mk_sign') + '</button>').join('') +
-      '<span class="mk-count">' + st('mk_count', { n: (state.myMarks || []).length }) + '</span>' +
-    '</div>' +
-    '<div class="mk-hint' + (t ? ' on' : '') + '"><span><svg class="ico" aria-hidden="true"><use href="#i-pointer"/></svg> ' + st(mkAreas().length ? 'mk_tap_area' : 'mk_tap') + '</span>' +
-      '<button type="button" onclick="setMarkTool(null)">' + st('mk_cancel') + '</button></div>';
-  document.getElementById('signPdfEditor')?.classList.toggle('mk-placing', !!t);
-}
-function setMarkTool(k) {
-  state.markTool = state.markTool === k ? null : k;
-  renderSignMarksBox();
+    '</ol><p class="mk-desc">' + st('mk_allowed') + '</p><p class="mk-desc mk-notice">' + ic('info') + ' ' + st('mk_notice') + '</p></details>';
 }
 
 // 요청자가 정한 직접 추가 영역 (없으면 문서 어디에나)
@@ -13612,39 +13863,12 @@ function flashMkAreas() {
   });
 }
 
-// 문서를 누르면 고른 도구로 그 자리에 놓는다 (영역이 있으면 영역 안에만)
-function onMarkPlace(e) {
-  if (!state.markTool || !state.signMarksAllow) return;
-  if (e.target.closest('.smk-item, .si-row')) return;
-  const pg = e.target.closest('#signPdfEditor .pdf-page');
-  if (!pg) return;
-  const r = pg.getBoundingClientRect();
-  const page = parseInt(pg.dataset.page, 10) || 1;
-  let bx = 0, by = 0, bw = 1, bh = 1;
-  if (mkAreas().length) {
-    const a = mkAreaAt(page, (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
-    if (!a) { showToast(st('mk_outside')); flashMkAreas(); return; }
-    bx = a.x; by = a.y; bw = a.w; bh = a.h;
-  }
-  const [w0, h0] = MK_SIZE[state.markTool];
-  const w = Math.min(w0, bw * r.width), h = Math.min(h0, bh * r.height);
-  const px = Math.max(bx * r.width, Math.min((bx + bw) * r.width - w, e.clientX - r.left - w / 2));
-  const py = Math.max(by * r.height, Math.min((by + bh) * r.height - h, e.clientY - r.top - h / 2));
-  const m = { key: 'k' + Math.random().toString(36).slice(2), kind: state.markTool, page,
-    x: px / r.width, y: py / r.height, w: w / r.width, h: h / r.height, value: '' };
-  state.myMarks = (state.myMarks || []).concat(m);
-  state.markTool = null;
-  renderSignMarksBox();
-  renderMyMarks();
-  if (m.kind === 'text') openMarkText(m.key);
-}
-document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#signPdfEditor')) onMarkPlace(e); });
-
+// 문서 위 내가 추가한 항목 — 글자는 칸에 맞춰 그대로(완료본과 같게), 체크는 ✓, 서명 자리는 「눌러서 서명」
 function renderMyMarks() {
-  document.querySelectorAll('#signPdfEditor .smk-item, #signPdfEditor .smk-area').forEach(el => el.remove());
+  document.querySelectorAll('#signPdfEditor .smk-item, #signPdfEditor .smk-area, #signPdfEditor .cf-box.mark').forEach(el => el.remove());
   const ro = !state.signMarksAllow;
   if (!ro) mkAreas().forEach(a => {
-    const pg = document.querySelector('#signPdfEditor .pdf-page[data-page="' + a.page + '"]');
+    const pg = cfPage(a.page);
     if (!pg) return;
     const el = document.createElement('div');
     el.className = 'smk-area';
@@ -13654,98 +13878,844 @@ function renderMyMarks() {
     pg.appendChild(el);
   });
   (state.myMarks || []).forEach(m => {
-    const pg = document.querySelector('#signPdfEditor .pdf-page[data-page="' + (m.page || 1) + '"]');
+    const pg = cfPage(m.page || 1);
     if (!pg) return;
+    const W = pg.offsetWidth, H = pg.offsetHeight;
     const el = document.createElement('div');
-    el.className = 'smk-item ' + m.kind + (ro ? ' ro' : '');
     el.dataset.key = m.key;
-    el.style.cssText = 'left:' + (m.x * pg.offsetWidth) + 'px;top:' + (m.y * pg.offsetHeight) + 'px;' +
-      'width:' + (m.w * pg.offsetWidth) + 'px;height:' + (m.h * pg.offsetHeight) + 'px;';
-    const fs = Math.max(10, Math.min(18, m.h * pg.offsetHeight * 0.6));
-    el.innerHTML =
-      (m.kind === 'check' ? '<img alt="✓" style="width:100%;height:100%;pointer-events:none;" src="' + checkToPng(m.w * pg.offsetWidth, m.h * pg.offsetHeight) + '">'
-       : m.kind === 'text' ? '<span class="mk-val" style="font-size:' + fs + 'px;">' + esc(m.value || '…') + '</span>'
-       : '<span class="mk-val" style="text-align:center;font-size:' + fs + 'px;"><svg class="ico" aria-hidden="true"><use href="#i-signature"/></svg> ' + esc(st('mk_sign_ph')) + '</span>') +
-      '<span class="mk-x" data-act="x">✕</span>' + (m.kind === 'check' ? '' : '<span class="mk-rs" data-act="rs"></span>');
-    if (!ro) el.addEventListener('pointerdown', markPointerDown);
+    el.style.cssText = 'left:' + (m.x * W) + 'px;top:' + (m.y * H) + 'px;width:' + (m.w * W) + 'px;height:' + (m.h * H) + 'px;';
+    if (m.kind === 'text') {
+      el.className = 'cf-box mark' + (state.cf?.m === m ? ' active' : '') + (ro ? ' ro' : '');
+      pg.appendChild(el);
+      cfPaint(el, m.value, '');
+      return;
+    }
+    el.className = 'smk-item ' + m.kind + (ro ? ' ro' : '');
+    if (m.kind === 'check') {
+      el.innerHTML = '<img alt="✓" src="' + checkToPng(m.w * W, m.h * H) + '">';
+    } else {
+      const fs = Math.max(8, Math.min(14, m.h * H * 0.42));
+      el.innerHTML = '<span class="mk-val" style="font-size:' + fs + 'px;">' + ic('signature') + ' ' + esc(st('mk_sign_ph')) + '</span>' +
+        (ro ? '' : '<span class="mk-x" onclick="removeMyMark(\'' + m.key + '\')" title="' + esc(st('cf_del')) + '">✕</span>');
+    }
     pg.appendChild(el);
   });
 }
-// 끌어서 옮기기 · 모서리로 크기 바꾸기 · ✕ 지우기 · 텍스트는 눌러서 고치기
-function markPointerDown(e) {
-  const el = e.currentTarget, m = (state.myMarks || []).find(x => x.key === el.dataset.key);
-  if (!m) return;
-  e.preventDefault(); e.stopPropagation();
-  const act = e.target.dataset.act;
-  if (act === 'x') { state.myMarks = state.myMarks.filter(x => x !== m); el.remove(); renderSignMarksBox(); return; }
-  const pg = el.parentElement, W = pg.offsetWidth, H = pg.offsetHeight;
-  const sx = e.clientX, sy = e.clientY, ox = m.x * W, oy = m.y * H, ow = m.w * W, oh = m.h * H;
-  // 영역이 있으면 그 영역 밖으로 옮기거나 키울 수 없다
-  const ar = mkAreas().length ? mkAreaOf(m) : null;
-  const L = ar ? ar.x * W : 0, T = ar ? ar.y * H : 0, R = ar ? (ar.x + ar.w) * W : W, B = ar ? (ar.y + ar.h) * H : H;
-  let moved = false;
-  const mv = ev => {
-    const dx = ev.clientX - sx, dy = ev.clientY - sy;
-    if (Math.abs(dx) + Math.abs(dy) > 4) moved = true;
-    if (act === 'rs') {
-      const nw = Math.max(Math.min(40, R - ox), Math.min(R - ox, ow + dx)), nh = Math.max(Math.min(16, B - oy), Math.min(B - oy, oh + dy));
-      el.style.width = nw + 'px'; el.style.height = nh + 'px'; m.w = nw / W; m.h = nh / H;
-    } else {
-      const nx = Math.max(L, Math.min(R - ow, ox + dx)), ny = Math.max(T, Math.min(B - oh, oy + dy));
-      el.style.left = nx + 'px'; el.style.top = ny + 'px'; m.x = nx / W; m.y = ny / H;
-    }
-  };
-  const up = () => {
-    document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', up);
-    if (act === 'rs' || (moved && m.kind === 'check')) renderMyMarks();
-    if (!moved && act !== 'rs' && m.kind === 'text') openMarkText(m.key);
-    if (!moved && act !== 'rs' && m.kind === 'signature') goSignFromField();
-  };
-  document.addEventListener('pointermove', mv); document.addEventListener('pointerup', up);
-}
-// 텍스트 상자 내용 입력 (작은 칸에 바로 쓰기 어려운 휴대폰을 위해 창으로 받는다)
-function openMarkText(key) {
-  const m = (state.myMarks || []).find(x => x.key === key);
-  if (!m) return;
-  let ov = document.getElementById('mkTextModal');
-  if (!ov) {
-    ov = document.createElement('div');
-    ov.id = 'mkTextModal'; ov.className = 'modal-overlay';
-    document.body.appendChild(ov);
-  }
-  ov.innerHTML = '<div class="modal" style="max-width:440px;"><div class="modal-header"><h3>' + st('mk_text_title') + '</h3></div>' +
-    '<div class="modal-body"><textarea id="mkTextVal" rows="3" maxlength="200" placeholder="' + esc(st('mk_text_ph')) + '" ' +
-    'style="width:100%;padding:11px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:16px;font-family:inherit;outline:none;">' + esc(m.value || '') + '</textarea></div>' +
-    '<div class="modal-footer"><button class="btn-secondary" id="mkTextDel">' + st('mk_delete') + '</button>' +
-    '<button class="btn-primary" style="width:auto;padding:11px 20px;" id="mkTextOk">' + st('mk_ok') + '</button></div></div>';
-  ov.classList.add('active');
-  const ta = ov.querySelector('#mkTextVal');
-  setTimeout(() => ta.focus(), 50);
-  ov.querySelector('#mkTextOk').onclick = () => {
-    m.value = ta.value.replace(/\s+/g, ' ').trim().slice(0, 200);
-    ov.classList.remove('active');
-    if (!m.value) state.myMarks = state.myMarks.filter(x => x !== m);
-    renderMyMarks(); renderSignMarksBox();
-  };
-  ov.querySelector('#mkTextDel').onclick = () => {
-    ov.classList.remove('active');
-    state.myMarks = state.myMarks.filter(x => x !== m);
-    renderMyMarks(); renderSignMarksBox();
-  };
+function removeMyMark(key) {
+  state.myMarks = (state.myMarks || []).filter(x => x.key !== key);
+  if (state.cf?.m?.key === key) { state.cf = null; cfClose(); }
+  renderMyMarks(); renderSignMarksBox();
 }
 function checkSignMarks() {
   if (!state.signMarksAllow) return true;
+  // 비워 둔 글자 칸은 서명 전에 버린다
+  const before = (state.myMarks || []).length;
+  state.myMarks = (state.myMarks || []).filter(m => m.kind !== 'text' || String(m.value || '').trim() || state.cf?.m === m);
+  if (state.myMarks.length !== before) { renderMyMarks(); renderSignMarksBox(); }
   const out = (state.myMarks || []).find(m => !mkInArea(m));
   if (out) {
     showToast(st('mk_outside_fix')); flashMkAreas();
-    document.querySelector('#signPdfEditor .smk-item[data-key="' + out.key + '"]')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    cfElOf(out)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     return false;
   }
   const empty = (state.myMarks || []).find(m => m.kind === 'text' && !String(m.value || '').trim());
   if (!empty) return true;
   showToast(st('mk_empty'));
-  document.querySelector('#signPdfEditor .smk-item[data-key="' + empty.key + '"]')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  cfOpen({ type: 'mark', m: empty });
   return false;
+}
+
+// =====================================================================
+// 문서를 바로 눌러 쓰기 — 칸 자동 인식 · 아래 입력줄
+//   · 요청자가 놓은 기입 칸을 누르면 아래에 입력줄이 뜨고, 쓰는 글자가 그 칸에 바로 맞춰 들어간다.
+//   · 직접 추가를 허락받은 서명자는 빈 칸을 누르면 그 칸 크기로 글자 칸이 생기고(도구 고르기 없음),
+//     □ 를 누르면 체크, (인) · 서명 칸을 누르면 서명한다.
+//   · 칸은 문서 그림에서 찾는다(테두리 · 바탕색으로 막힌 영역). PDF · 한글/Word 변환본 · 사진 문서 모두 같은 방식.
+// =====================================================================
+const cfPage = n => document.querySelector('#signPdfEditor .pdf-page[data-page="' + (n || 1) + '"]');
+const cfElOf = m => document.querySelector('#signPdfEditor .smk-item[data-key="' + m.key + '"], #signPdfEditor .cf-box.mark[data-key="' + m.key + '"]');
+const cfEl = t => !t ? null : t.type === 'input' ? document.getElementById('sio_' + t.f.id) : cfElOf(t.m);
+
+// ---------- 칸 자동 인식 ----------
+const CD_CACHE = new WeakMap();
+const CD_TOL = 24;          // 같은 칸으로 보는 색 차이 (RGB 각 채널)
+const CD_LIGHT = 170;       // 이보다 밝으면 칸 바탕, 어두우면 글자 · 선
+function cdImage(pg) {
+  if (CD_CACHE.has(pg)) return CD_CACHE.get(pg);
+  let c = null;
+  const src = pg._cdSrc || pg.querySelector(':scope > canvas') || pg.querySelector(':scope > img');
+  const cssW = pg.offsetWidth, cssH = pg.offsetHeight;
+  try {
+    const nw = src && (src.naturalWidth || src.width), nh = src && (src.naturalHeight || src.height);
+    if (nw && nh && cssW && cssH) {
+      const k = Math.min(1, Math.sqrt(4_200_000 / (nw * nh)));
+      const W = Math.max(1, Math.round(nw * k)), H = Math.max(1, Math.round(nh * k));
+      let data;
+      if (src.tagName === 'CANVAS' && k === 1) data = src.getContext('2d').getImageData(0, 0, W, H).data;
+      else {
+        const cv = document.createElement('canvas');
+        cv.width = W; cv.height = H;
+        const cx = cv.getContext('2d', { willReadFrequently: true });
+        cx.fillStyle = '#fff'; cx.fillRect(0, 0, W, H);
+        cx.drawImage(src, 0, 0, W, H);
+        data = cx.getImageData(0, 0, W, H).data;
+      }
+      c = { W, H, data, sx: W / cssW, sy: H / cssH };
+    }
+  } catch (e) { c = null; }   // 읽을 수 없는 그림(다른 출처) → 누른 자리에 자유 배치
+  CD_CACHE.set(pg, c);
+  return c;
+}
+// 그림 문서는 화면용 <img> 를 읽을 수 없으므로 따로 받아 둔다 (실패하면 자유 배치)
+async function cdPrefetch(pg, url) {
+  try {
+    const b = await (await fetch(url)).blob();
+    pg._cdSrc = await createImageBitmap(b);
+    CD_CACHE.delete(pg);
+  } catch (e) { /* 자유 배치로 */ }
+}
+const cdLum = (d, p) => 0.299 * d[p * 4] + 0.587 * d[p * 4 + 1] + 0.114 * d[p * 4 + 2];
+// 누른 곳이 글자 · 선 위면 가장 가까운 밝은 점에서 시작한다
+function cdSeed(c, x, y, rad) {
+  const { W, H, data } = c;
+  x = Math.round(x); y = Math.round(y);
+  for (let r = 0; r <= rad; r++) {
+    for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
+      if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
+      const xx = x + dx, yy = y + dy;
+      if (xx < 0 || yy < 0 || xx >= W || yy >= H) continue;
+      if (cdLum(data, yy * W + xx) >= CD_LIGHT) return [xx, yy];
+    }
+  }
+  return null;
+}
+// 같은 색으로 이어진 영역을 채워 나간다. cap 을 넘으면 칸이 아니다(종이 바탕 등)
+function cdFlood(c, x, y, vis, tag, cap) {
+  const { W, H, data: d } = c;
+  const p0 = y * W + x, i0 = p0 * 4;
+  const r = d[i0], g = d[i0 + 1], b = d[i0 + 2];
+  const same = p => { const i = p * 4; return Math.abs(d[i] - r) <= CD_TOL && Math.abs(d[i + 1] - g) <= CD_TOL && Math.abs(d[i + 2] - b) <= CD_TOL; };
+  let minX = x, maxX = x, minY = y, maxY = y, count = 0;
+  const stack = [p0];
+  vis[p0] = tag;
+  while (stack.length) {
+    const p = stack.pop();
+    if (++count > cap) return { leak: true };
+    const px = p % W, py = (p - px) / W;
+    if (px < minX) minX = px; else if (px > maxX) maxX = px;
+    if (py < minY) minY = py; else if (py > maxY) maxY = py;
+    let q;
+    if (px > 0 && !vis[q = p - 1] && same(q)) { vis[q] = tag; stack.push(q); }
+    if (px < W - 1 && !vis[q = p + 1] && same(q)) { vis[q] = tag; stack.push(q); }
+    if (py > 0 && !vis[q = p - W] && same(q)) { vis[q] = tag; stack.push(q); }
+    if (py < H - 1 && !vis[q = p + W] && same(q)) { vis[q] = tag; stack.push(q); }
+  }
+  return { minX, maxX, minY, maxY, count };
+}
+// 체크 네모(□)인지 — 작고, 거의 정사각형이고, 속이 꽉 찬 영역 (ㅇ · ㅁ 같은 글자 속 구멍은 걸러진다)
+function cdIsBox(c, reg, cssW) {
+  const aw = reg.maxX - reg.minX + 1, ah = reg.maxY - reg.minY + 1;
+  const bw = aw / c.sx, bh = ah / c.sy, big = Math.max(bw, bh), small = Math.min(bw, bh);
+  return big <= cssW * 0.04 && small >= cssW * 0.0075 && small / big >= 0.7 && reg.count / (aw * ah) >= 0.8;
+}
+// 누른 곳 가까이(R)에 있는 체크 네모
+function cdBoxNear(c, cx, cy, vis, R, cssW) {
+  const { W, H } = c;
+  const cap = Math.ceil(Math.pow(cssW * 0.045 * c.sx, 2));
+  let best = null, bestD = Infinity;
+  const x0 = Math.max(0, Math.floor(cx - R)), x1 = Math.min(W - 1, Math.ceil(cx + R));
+  const y0 = Math.max(0, Math.floor(cy - R)), y1 = Math.min(H - 1, Math.ceil(cy + R));
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+    const p = y * W + x;
+    if (vis[p] || cdLum(c.data, p) < CD_LIGHT) continue;
+    const reg = cdFlood(c, x, y, vis, 2, cap);
+    if (reg.leak || !cdIsBox(c, reg, cssW)) continue;
+    const dx = Math.max(reg.minX - cx, 0, cx - reg.maxX), dy = Math.max(reg.minY - cy, 0, cy - reg.maxY);
+    const dd = Math.hypot(dx, dy);
+    if (dd <= R && dd < bestD) { bestD = dd; best = reg; }
+  }
+  return best;
+}
+// 칸 안에 이미 글자가 있으면, 누른 줄에서 글자 없는 구간을 쓴다 (예: 「번호:        」 의 빈 곳)
+function cdFreeRun(c, reg, vis, tx, ty) {
+  const { W } = c;
+  const e = 2;
+  const x0 = reg.minX + e, x1 = reg.maxX - e, y0 = reg.minY + e, y1 = reg.maxY - e;
+  if (x1 - x0 < 6 || y1 - y0 < 4) return null;
+  const ink = (x, y) => vis[y * W + x] !== 1;
+  const rows = [];
+  let total = 0;
+  for (let y = y0; y <= y1; y++) { let n = 0; for (let x = x0; x <= x1; x++) if (ink(x, y)) n++; rows.push(n); total += n; }
+  if (total <= (x1 - x0 + 1) * (y1 - y0 + 1) * 0.004) return null;   // 빈 칸 → 칸 전체
+  const bands = [];
+  let a = -1;
+  rows.forEach((n, i) => {
+    if (n > 1) { if (a < 0) a = i; }
+    else if (a >= 0) { bands.push([a, i - 1]); a = -1; }
+  });
+  if (a >= 0) bands.push([a, rows.length - 1]);
+  if (!bands.length) return null;
+  const ry = Math.round(ty) - y0;
+  const avgH = bands.reduce((s, b) => s + b[1] - b[0] + 1, 0) / bands.length;
+  let band = bands.find(b => ry >= b[0] - 2 && ry <= b[1] + 2);
+  if (!band) {
+    // 글줄 사이 빈 띠를 눌렀다 — 넉넉하면 그 띠 전체에 쓴다
+    let lo = 0, hi = rows.length - 1;
+    for (const b of bands) { if (b[1] < ry) lo = Math.max(lo, b[1] + 1); if (b[0] > ry) hi = Math.min(hi, b[0] - 1); }
+    if (hi - lo + 1 >= avgH * 1.3) {
+      const pad = Math.min(avgH * 0.15, 2);
+      return { minX: x0, maxX: x1, minY: y0 + lo + pad, maxY: y0 + hi - pad };
+    }
+    band = bands.reduce((p, b) => Math.abs((b[0] + b[1]) / 2 - ry) < Math.abs((p[0] + p[1]) / 2 - ry) ? b : p);
+  }
+  const by0 = y0 + band[0], by1 = y0 + band[1], bh = by1 - by0 + 1;
+  const runs = [];
+  let s = -1;
+  for (let x = x0; x <= x1 + 1; x++) {
+    let col = false;
+    if (x <= x1) for (let y = by0; y <= by1; y++) if (ink(x, y)) { col = true; break; }
+    if (x <= x1 && !col) { if (s < 0) s = x; }
+    else if (s >= 0) { runs.push([s, x - 1]); s = -1; }
+  }
+  const ok = runs.filter(r => r[1] - r[0] + 1 >= Math.max(bh * 1.2, 6));
+  if (!ok.length) return null;
+  const tx0 = Math.round(tx), dist = r => tx0 < r[0] ? r[0] - tx0 : tx0 > r[1] ? tx0 - r[1] : 0;
+  const run = ok.reduce((p, r) => dist(r) < dist(p) ? r : p);
+  const gap = bh * 0.25;
+  const rx0 = run[0] <= x0 ? reg.minX : run[0] + gap, rx1 = run[1] >= x1 ? reg.maxX : run[1] - gap;
+  const cy = (by0 + by1) / 2, hh = Math.min(bh * 0.85, (reg.maxY - reg.minY) / 2);
+  return { minX: rx0, maxX: rx1, minY: Math.max(reg.minY, cy - hh), maxY: Math.min(reg.maxY, cy + hh) };
+}
+// 누른 곳(px, py: 페이지 기준 화면 px)의 칸.
+//   { kind: 'box', x,y,w,h }   체크 네모
+//   { kind: 'cell', x,y,w,h, cell }   칸 (글자가 있는 칸이면 x..h 는 그 안의 빈 구간, cell 은 칸 전체)
+//   { kind: 'free', bound }   칸이 아님 (bound 안에서 누른 자리에 쓴다)
+function cdDetect(pg, px, py, opt = {}) {
+  const cssW = pg.offsetWidth, cssH = pg.offsetHeight;
+  const pageR = { x: 0, y: 0, w: cssW, h: cssH };
+  const c = cdImage(pg);
+  if (!c) return { kind: 'free', bound: pageR };
+  const { W, H, sx, sy } = c;
+  const ax = Math.max(0, Math.min(W - 1, px * sx)), ay = Math.max(0, Math.min(H - 1, py * sy));
+  const vis = new Uint8Array(W * H);
+  const seed = cdSeed(c, ax, ay, Math.ceil(2.5 * sx));
+  const main = seed ? cdFlood(c, seed[0], seed[1], vis, 1, Math.floor(W * H * 0.22)) : null;
+  const toCss = r => ({ x: r.minX / sx, y: r.minY / sy, w: (r.maxX - r.minX + 1) / sx, h: (r.maxY - r.minY + 1) / sy });
+  if (opt.boxes !== false) {
+    const box = (main && !main.leak && cdIsBox(c, main, cssW)) ? main : cdBoxNear(c, ax, ay, vis, 9 * sx, cssW);
+    if (box) return Object.assign({ kind: 'box' }, toCss(box));
+  }
+  if (!main || main.leak) return { kind: 'free', bound: pageR };
+  const cell = toCss(main);
+  if (cell.w < 6 || cell.h < 4) return { kind: 'free', bound: pageR };
+  // 아주 큰 빈 상자(특약 사항 등)는 상자 안에서 누른 자리에 쓴다
+  if (cell.h > fitMaxFont(cssW, cssH) * 6) return { kind: 'free', bound: cell };
+  const sub = cdFreeRun(c, main, vis, ax, ay);
+  return Object.assign({ kind: 'cell', cell }, sub ? toCss(sub) : cell);
+}
+// 옆 칸 (◀ ▲ ▼ ▶) — 지금 칸 끝에서 테두리를 지나 처음 나오는 밝은 곳의 칸
+function cdNeighbor(pg, r, dir) {
+  const c = cdImage(pg);
+  if (!c) return null;
+  const { W, H, sx, sy, data: d } = c;
+  const [ux, uy] = { L: [-1, 0], R: [1, 0], U: [0, -1], D: [0, 1] }[dir];
+  let x = (dir === 'L' ? r.x : dir === 'R' ? r.x + r.w : r.x + r.w / 2) * sx;
+  let y = (dir === 'U' ? r.y : dir === 'D' ? r.y + r.h : r.y + r.h / 2) * sy;
+  const i0 = (Math.round(Math.min(H - 1, Math.max(0, (r.y + r.h / 2) * sy))) * W + Math.round(Math.min(W - 1, Math.max(0, (r.x + r.w / 2) * sx)))) * 4;
+  const same = p => Math.abs(d[p * 4] - d[i0]) <= CD_TOL && Math.abs(d[p * 4 + 1] - d[i0 + 1]) <= CD_TOL && Math.abs(d[p * 4 + 2] - d[i0 + 2]) <= CD_TOL;
+  let crossed = false;
+  const lim = (ux ? W : H) * 0.6;
+  for (let i = 0; i < lim; i++) {
+    x += ux; y += uy;
+    if (x < 0 || y < 0 || x >= W || y >= H) return null;
+    const p = Math.round(y) * W + Math.round(x);
+    if (!crossed) { if (!same(p) || cdLum(d, p) < CD_LIGHT) crossed = true; continue; }
+    if (cdLum(d, p) < CD_LIGHT) continue;
+    const n = cdDetect(pg, x / sx, y / sy, { boxes: false });
+    if (n.kind !== 'cell') return null;
+    const cc = n.cell;
+    if (Math.abs(cc.x - r.x) + Math.abs(cc.y - r.y) + Math.abs(cc.w - r.w) + Math.abs(cc.h - r.h) > 3) return n;
+    // 같은 칸 안의 글자를 지났을 뿐 — 계속 간다
+    crossed = false;
+  }
+  return null;
+}
+
+// ---------- 문서 글자 정보 (PDF 글자 층) — 칸 이름 · 서명 자리 찾기 ----------
+async function loadSignTexts(pdf) {
+  state.signTexts = {};
+  if (!pdf) return;
+  try {
+    for (let i = 1; i <= pdf.numPages; i++) {
+      const page = await pdf.getPage(i);
+      const vp = page.getViewport({ scale: 1 });
+      const tc = await page.getTextContent();
+      state.signTexts[i] = tc.items.filter(it => it.str && it.str.trim()).map(it => {
+        const t = it.transform, fh = Math.hypot(t[2], t[3]) || Math.hypot(t[0], t[1]) || 10;
+        const [x, y] = vp.convertToViewportPoint(t[4], t[5]);
+        return { s: it.str, x: x / vp.width, y: (y - fh * 0.8) / vp.height, w: (it.width || 0) / vp.width, h: fh / vp.height };
+      });
+    }
+  } catch (e) { /* 글자 층이 없는 문서 (한글/Word 변환본 · 스캔본) */ }
+}
+// 비율 좌표 칸 r 의 같은 줄 왼쪽 글자들 (왼쪽부터)
+function txtRow(page, r) {
+  return (state.signTexts?.[page] || []).filter(it => {
+    const cy = it.y + it.h / 2;
+    return cy >= r.y && cy <= r.y + r.h && it.x + it.w <= r.x + 0.004;
+  }).sort((a, b) => a.x - b.x);
+}
+const txtIn = (page, r) => (state.signTexts?.[page] || []).filter(it => {
+  const cx = it.x + it.w / 2, cy = it.y + it.h / 2;
+  return cx >= r.x && cx <= r.x + r.w && cy >= r.y && cy <= r.y + r.h;
+});
+// 칸 이름 — 그 줄 맨 왼쪽 칸의 글자 (예: 「주소」 「연락처」)
+function cfRowLabel(page, r) {
+  const row = txtRow(page, r);
+  if (!row.length) return '';
+  const s = row.filter(it => it.x <= row[0].x + 0.1).map(it => it.s).join(' ').replace(/\s+/g, ' ').trim();
+  return s.length > 18 ? s.slice(0, 17) + '…' : s;
+}
+const SIG_RE = /서명|날인|\(\s*인\s*\)|signature|sign\s*here/i;
+const SIG_NOT = /서명\s*(일|일자|날짜|자\s*정보)|일자|날짜|date|signed\s*on/i;
+const sigWord = s => !!s && s.replace(/\s/g, '').length <= 14 && SIG_RE.test(s) && !SIG_NOT.test(s);
+// 서명 자리인지 — (인) 가까이를 눌렀거나, 「서명」 · 「(인)」 칸이거나, 줄 이름이 「서명」인 빈 칸. 맞으면 서명 자리(화면 px)
+// 글자 폭 비율 (한글 · 영문 · 빈칸 폭이 달라서 글자 수로 나누면 (인) 자리가 어긋난다)
+const cfTextW = (() => { let c; return s => { c ||= document.createElement('canvas').getContext('2d'); c.font = '100px sans-serif'; return c.measureText(s).width; }; })();
+function cfSigSpot(pg, page, det, px, py) {
+  const T = state.signTexts?.[page];
+  if (!T) return null;
+  const W = pg.offsetWidth, H = pg.offsetHeight;
+  // 가장 가까운 (인) — 위아래로 빗나간 것은 멀게 친다 (위 · 아래 줄의 다른 사람 (인)을 잡지 않게).
+  // 같은 줄이면 (인) 앞의 빈 밑줄 쪽을 눌러도 그 (인)에 서명한다.
+  let seal = null, sd = Infinity;
+  for (const it of T) {
+    const mt = it.s.match(/\(\s*인\s*\)/);
+    if (!mt) continue;
+    const all = cfTextW(it.s) || 1;
+    const x = (it.x + it.w * cfTextW(it.s.slice(0, mt.index)) / all) * W;
+    const w = Math.max(it.w * cfTextW(mt[0]) / all * W, 6), y = it.y * H, h = it.h * H;
+    const dx = Math.max(x - px, 0, px - (x + w)), dy = Math.max(y - py, 0, py - (y + h));
+    const sameLine = dy <= Math.max(4, h * 0.6);
+    const ok = sameLine ? dx <= Math.max(16, W * 0.12) : Math.hypot(dx, dy * 1.6) <= 16;
+    const d = Math.hypot(dx * 0.5, dy * 1.6);
+    if (ok && d < sd) { sd = d; seal = { x, y, w, h }; }
+  }
+  if (seal) {   // 도장 자리처럼 (인) 위에 겹쳐 서명
+    const sw = W * 0.15, sh = W * 0.06;
+    return { x: seal.x + seal.w / 2 - sw / 2, y: seal.y + seal.h / 2 - sh / 2, w: sw, h: sh };
+  }
+  if (det.kind !== 'cell') return null;
+  const cell = det.cell;
+  const cr = { x: cell.x / W, y: cell.y / H, w: cell.w / W, h: cell.h / H };
+  const inside = txtIn(page, cr).map(it => it.s).join(' ').trim();
+  const row = txtRow(page, cr);
+  const left = row.length ? row[row.length - 1].s : '', first = row.length ? row[0].s : '';
+  if (!(sigWord(inside) || (!inside && (sigWord(left) || sigWord(first))))) return null;
+  // 낮은 칸이면 위아래로 조금 넘쳐도 된다 (종이에 서명하듯)
+  const h = Math.max(cell.h, W * 0.05), w = Math.min(cell.w, W * 0.3);
+  return { x: Math.max(cell.x, Math.min(cell.x + cell.w - w, px - w / 2)), y: cell.y + cell.h / 2 - h / 2, w, h };
+}
+
+// ---------- 문서 위 칸 그리기 (완료본과 같은 글씨) ----------
+function cfPaint(el, text, ph) {
+  const pg = el.closest('.pdf-page');
+  if (!pg) return;
+  const w = parseFloat(el.style.width) || el.offsetWidth, h = parseFloat(el.style.height) || el.offsetHeight;
+  let cv = el.querySelector('canvas');
+  if (!cv) { cv = document.createElement('canvas'); el.appendChild(cv); }
+  const q = Math.min(4, (window.devicePixelRatio || 1) * 2);   // 두 손가락으로 확대해도 선명하게
+  cv.width = Math.max(1, Math.round(w * q)); cv.height = Math.max(1, Math.round(h * q));
+  const ctx = cv.getContext('2d');
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  const mf = fitMaxFont(pg.offsetWidth, pg.offsetHeight) * q;
+  const v = String(text ?? '').trim();
+  if (v) drawFitText(ctx, v, 0, 0, cv.width, cv.height, mf);
+  else if (ph) drawFitText(ctx, ph, 0, 0, cv.width, cv.height, mf, 'rgba(2,132,199,.85)');
+  el.classList.toggle('filled', !!v);
+  el.classList.toggle('empty', !v);
+}
+function cfPaintInput(f) {
+  const el = document.getElementById('sio_' + f.id);
+  if (!el) return;
+  const v = signInputVal(f);
+  cfPaint(el, v ? inputDisplay(f, v) : '', el.classList.contains('ro') ? '' : inputLabel(f));
+}
+function cfPaintMark(m) {
+  const el = cfElOf(m), pg = cfPage(m.page);
+  if (!el || !pg) return;
+  const W = pg.offsetWidth, H = pg.offsetHeight;
+  el.style.left = (m.x * W) + 'px'; el.style.top = (m.y * H) + 'px';
+  el.style.width = (m.w * W) + 'px'; el.style.height = (m.h * H) + 'px';
+  cfPaint(el, m.value, '');
+}
+// 칸이 아닌 곳에 쓴 글자는 쓰는 만큼 오른쪽으로 늘어난다
+function cfFitFree(m) {
+  if (!m.free) return;
+  const pg = cfPage(m.page);
+  if (!pg) return;
+  const W = pg.offsetWidth, H = pg.offsetHeight, mf = fitMaxFont(W, H);
+  const ctx = fitCtx();
+  ctx.font = FIT_FONT(mf);
+  const tw = ctx.measureText(String(m.value || '').replace(/\s+/g, ' ').trim()).width + mf * 0.6;
+  const right = m.bound ? (m.bound.x + m.bound.w) * W : W;
+  const w = Math.max(Math.min(mf * 4, right - m.x * W), Math.min(tw, right - m.x * W));
+  m.w = w / W;
+}
+
+// ---------- 아래 입력줄 ----------
+function cfBarEl() {
+  let bar = document.getElementById('cfBar');
+  if (bar) return bar;
+  bar = document.createElement('div');
+  bar.id = 'cfBar';
+  bar.className = 'cf-bar';
+  bar.innerHTML =
+    '<div class="cf-in">' +
+      '<div class="cf-head"><b class="cf-lab"></b><span class="cf-req"></span><span class="cf-step"></span>' +
+        '<button type="button" class="cf-btn cf-go cf-hgo" data-a="done"></button>' +   // 직접 추가한 칸: 완료를 위로 (버튼 줄을 한 줄로)
+        '<button type="button" class="cf-x" data-a="close" aria-label="close">✕</button></div>' +
+      '<canvas class="cf-zoom" aria-hidden="true"></canvas>' +
+      '<input class="cf-inp" autocomplete="off">' +
+      '<div class="cf-msg"></div>' +
+      '<div class="cf-acts"></div>' +
+    '</div>';
+  document.body.appendChild(bar);
+  const inp = bar.querySelector('.cf-inp');
+  inp.addEventListener('input', cfOnInput);
+  inp.addEventListener('change', cfOnInput);   // 날짜는 고를 때 change 만 오는 브라우저가 있다
+  inp.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); cfAct(state.cf?.type === 'input' ? 'next' : 'done'); }
+    else if (e.key === 'Escape') cfClose();
+  });
+  // 버튼을 눌러도 입력 칸의 키보드가 닫히지 않게
+  const keep = e => { if (e.target.closest('button')) e.preventDefault(); };
+  bar.addEventListener('pointerdown', keep);
+  bar.addEventListener('mousedown', keep);
+  bar.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled) cfAct(b.dataset.a); });
+  if (window.visualViewport) {
+    visualViewport.addEventListener('resize', cfOnViewport);
+    visualViewport.addEventListener('scroll', cfPlace);
+  }
+  window.addEventListener('resize', cfOnViewport);
+  return bar;
+}
+// 휴대폰 키보드 · 두 손가락 확대와 상관없이 보이는 화면 맨 아래에 붙인다
+function cfPlace() {
+  const bar = document.getElementById('cfBar');
+  if (!bar || !bar.classList.contains('on')) return;
+  const vv = window.visualViewport;
+  if (!vv) { bar.style.width = '100%'; bar.style.transform = 'translate(0,' + window.innerHeight + 'px) translateY(-100%)'; return; }
+  const s = vv.scale || 1;
+  bar.style.width = (vv.width * s) + 'px';
+  bar.style.transform = 'translate(' + vv.offsetLeft + 'px,' + (vv.offsetTop + vv.height) + 'px) scale(' + (1 / s) + ') translateY(-100%)';
+}
+let _cfVvT = null;
+function cfOnViewport() {
+  cfPlace();
+  const bar = document.getElementById('cfBar');
+  if (!state.cf || !bar) return;
+  document.body.style.paddingBottom = (bar.offsetHeight + 16) + 'px';
+  clearTimeout(_cfVvT);
+  _cfVvT = setTimeout(() => { cfReveal(); cfZoom(); }, 120);
+}
+// 고르고 있는 칸이 입력줄 위에 보이게
+function cfReveal() {
+  const el = cfEl(state.cf), bar = document.getElementById('cfBar');
+  if (!el || !bar) return;
+  const vv = window.visualViewport, s = vv?.scale || 1;
+  const top = vv ? vv.offsetTop : 0, vh = vv ? vv.height : window.innerHeight;
+  const want0 = top + 12, want1 = top + vh - bar.offsetHeight / s - 12;
+  let r = el.getBoundingClientRect();
+  const ed = document.getElementById('signPdfEditor');
+  if (ed) {   // 문서 상자 안에서 먼저 보이게
+    const er = ed.getBoundingClientRect();
+    if (r.top < er.top + 8 || r.bottom > er.bottom - 8) {
+      ed.scrollTop += (r.top + r.height / 2) - (er.top + er.height / 2);
+      r = el.getBoundingClientRect();
+    }
+  }
+  if (r.top < want0 || r.bottom > want1) window.scrollBy(0, (r.top + r.height / 2) - (want0 + want1) / 2);
+}
+function cfMsg(text, bad) {
+  const el = document.querySelector('#cfBar .cf-msg');
+  if (!el) return;
+  el.innerHTML = text || '';
+  el.classList.toggle('bad', !!bad);
+}
+function cfInputType(inp, f) {
+  const m = f ? f.mode : '';
+  inp.type = m === 'phone' ? 'tel' : m === 'email' ? 'email' : m === 'date' ? 'date' : 'text';
+  inp.inputMode = (m === 'phone' || m === 'digits') ? 'numeric' : m === 'email' ? 'email' : 'text';
+  inp.maxLength = m === 'phone' ? 20 : f ? (f.max_len || 100) : 200;
+  inp.placeholder = m === 'phone' ? '010-0000-0000' : m === 'email' ? 'name@example.com' : f ? '' : st('cf_text_ph');
+  inp.enterKeyHint = f ? 'next' : 'done';
+}
+// 확대 미리보기 — 고른 칸 둘레를 크게 보여 주고, 완료본과 똑같이 글자를 얹는다
+function cfZoom() {
+  const t = state.cf, bar = document.getElementById('cfBar');
+  if (!t || !bar) return;
+  const cv = bar.querySelector('.cf-zoom');
+  const pg = cfPage(t.type === 'input' ? t.f.page : t.m.page);
+  const src = pg && (pg.querySelector(':scope > canvas') || pg.querySelector(':scope > img'));
+  if (!src) { cv.style.display = 'none'; return; }
+  cv.style.display = '';
+  const cw = cv.clientWidth || 300, ch = cv.clientHeight || 56;
+  const q = Math.min(3, window.devicePixelRatio || 1);
+  cv.width = Math.round(cw * q); cv.height = Math.round(ch * q);
+  const ctx = cv.getContext('2d');
+  const W = pg.offsetWidth, H = pg.offsetHeight;
+  const o = t.type === 'input' ? t.f : t.m;
+  const r = { x: o.x * W, y: o.y * H, w: o.w * W, h: o.h * H };
+  const z = Math.max(1, Math.min(10, cw / (r.w * 1.25 + 16), ch / (r.h * 1.9)));
+  const vw = cw / z, vh = ch / z;
+  const vx = r.x + r.w / 2 - vw / 2, vy = r.y + r.h / 2 - vh / 2;
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(0, 0, cv.width, cv.height);
+  // 원본 밖을 가리키면 그리지 않는 브라우저가 있어, 원본 안쪽만 잘라 그린다
+  const kx = (src.naturalWidth || src.width) / W, ky = (src.naturalHeight || src.height) / H;
+  const sx0 = Math.max(0, vx), sy0 = Math.max(0, vy), sx1 = Math.min(W, vx + vw), sy1 = Math.min(H, vy + vh);
+  const s = z * q;
+  if (sx1 > sx0 && sy1 > sy0) {
+    try {
+      ctx.drawImage(src, sx0 * kx, sy0 * ky, (sx1 - sx0) * kx, (sy1 - sy0) * ky,
+        (sx0 - vx) * s, (sy0 - vy) * s, (sx1 - sx0) * s, (sy1 - sy0) * s);
+    } catch (e) { /* 그리지 못해도 글자는 보인다 */ }
+  }
+  const bx = (r.x - vx) * s, by = (r.y - vy) * s, bw = r.w * s, bh = r.h * s;
+  const val = t.type === 'input' ? (signInputVal(t.f) ? inputDisplay(t.f, signInputVal(t.f)) : '') : String(t.m.value || '').trim();
+  const L = val ? drawFitText(ctx, val, bx, by, bw, bh, fitMaxFont(W, H) * s) : null;
+  ctx.strokeStyle = '#04b7dd';
+  ctx.lineWidth = Math.max(1.5, q * 1.5);
+  ctx.strokeRect(bx - 1, by - 1, bw + 2, bh + 2);
+  // 칸이 좁아 글씨가 아주 작아지면 알려 준다 (그래도 완료본에는 그대로 들어간다)
+  const small = L && L.size / s < fitMaxFont(W, H) * 0.5;
+  bar.classList.toggle('small', !!small);
+}
+// 칸 열기 — t: { type: 'input', f } | { type: 'mark', m }
+function cfOpen(t, opt = {}) {
+  const prev = state.cf;
+  if (prev?.type === 'mark' && prev.m !== t.m) cfFinishMark(prev.m);
+  state.cf = t;
+  document.querySelectorAll('#signPdfEditor .cf-box.active, .si-row.on').forEach(el => el.classList.remove('active', 'on'));
+  const el = cfEl(t);
+  if (!el && t.type === 'input') {   // 문서에 그리지 못한 칸 — 아래 「작성할 항목」에서 입력
+    state.cf = null;
+    const i = document.getElementById('si_' + t.f.id);
+    if (i) { i.scrollIntoView({ behavior: 'smooth', block: 'center' }); i.focus({ preventScroll: true }); }
+    return;
+  }
+  el?.classList.add('active');
+  const bar = cfBarEl();
+  const inp = bar.querySelector('.cf-inp'), acts = bar.querySelector('.cf-acts');
+  if (t.type === 'input') {
+    const f = t.f, list = myInputs(), i = list.indexOf(f);
+    bar.classList.remove('mark');
+    bar.querySelector('.cf-lab').textContent = inputLabel(f);
+    bar.querySelector('.cf-req').innerHTML = f.required ? '<em>*</em>' : '<small>' + st('in_optional') + '</small>';
+    bar.querySelector('.cf-step').textContent = (i + 1) + ' / ' + list.length;
+    cfInputType(inp, f);
+    const v = signInputVal(f);
+    inp.value = f.mode === 'phone' && v ? inputDisplay(f, v) : v;
+    acts.innerHTML =
+      '<button type="button" class="cf-btn" data-a="prev"' + (i <= 0 ? ' disabled' : '') + '>◀ ' + st('cf_prev') + '</button>' +
+      '<button type="button" class="cf-btn cf-go" data-a="next">' + (i < list.length - 1 ? st('cf_next') + ' ▶' : '✓ ' + st('cf_done')) + '</button>';
+    cfMsg(opt.err ? st(opt.err) : esc(f.purpose || st('in_hint_' + f.mode)), !!opt.err);
+    document.getElementById('sirow_' + f.id)?.classList.add('on');
+  } else {
+    const m = t.m;
+    bar.classList.add('mark');
+    bar.querySelector('.cf-lab').textContent = m.label || st('cf_text_label');
+    bar.querySelector('.cf-req').innerHTML = '';
+    bar.querySelector('.cf-step').textContent = '';
+    cfInputType(inp, null);
+    inp.value = m.value || '';
+    acts.innerHTML =
+      '<span class="cf-nudge" title="' + esc(st('cf_move')) + '">' +
+        [['L', '◀'], ['U', '▲'], ['D', '▼'], ['R', '▶']].map(([d, s]) =>
+          '<button type="button" class="cf-btn sq" data-a="' + d + '" aria-label="' + esc(st('cf_move')) + '">' + s + '</button>').join('') +
+      '</span>' +
+      '<button type="button" class="cf-btn" data-a="check">' + st('cf_as_check') + '</button>' +
+      '<button type="button" class="cf-btn" data-a="sign">' + st('cf_as_sign') + '</button>' +
+      '<button type="button" class="cf-btn del" data-a="del" aria-label="' + esc(st('cf_del')) + '">' + ic('trash-2') + '</button>';
+    bar.querySelector('.cf-hgo').textContent = '✓ ' + st('cf_done');
+    cfMsg(esc(st('cf_mark_hint')), false);
+  }
+  bar.querySelector('.cf-msg').dataset.small = st('cf_small');
+  bar.classList.add('on');
+  cfPlace();
+  document.body.style.paddingBottom = (bar.offsetHeight + 16) + 'px';
+  if (inp.type !== 'date') { try { inp.focus({ preventScroll: true }); } catch (e) { inp.focus(); } }
+  cfZoom();
+  cfReveal();
+  setTimeout(() => { cfPlace(); cfReveal(); }, 350);   // 키보드가 올라온 뒤 한 번 더
+}
+function cfClose() {
+  const t = state.cf;
+  state.cf = null;
+  const bar = document.getElementById('cfBar');
+  if (bar) {
+    bar.classList.remove('on', 'small');
+    const i = bar.querySelector('.cf-inp');
+    if (document.activeElement === i) i.blur();
+  }
+  document.body.style.paddingBottom = '';
+  document.querySelectorAll('#signPdfEditor .cf-box.active, .si-row.on').forEach(el => el.classList.remove('active', 'on'));
+  if (t?.type === 'mark') cfFinishMark(t.m);
+}
+// 글자 칸을 떠날 때 — 비었으면 버린다
+function cfFinishMark(m) {
+  if (m.kind !== 'text') return;
+  m.value = String(m.value || '').replace(/\s+/g, ' ').trim().slice(0, 200);
+  if (!m.value) state.myMarks = (state.myMarks || []).filter(x => x !== m);
+  renderMyMarks();
+  renderSignMarksBox();
+}
+function cfOnInput() {
+  const t = state.cf, inp = document.querySelector('#cfBar .cf-inp');
+  if (!t || !inp) return;
+  if (t.type === 'input') {
+    const f = t.f;
+    const v = signInputFilter(f, inp, () => {
+      const el = document.querySelector('#cfBar .cf-msg');
+      if (el) { el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1200); }
+    });
+    state.signInputVals[f.id] = v;
+    const ci = document.getElementById('si_' + f.id);
+    if (ci) ci.value = inp.value;
+    showSignInputErr(f, null);
+    cfMsg(esc(f.purpose || st('in_hint_' + f.mode)), false);
+    cfPaintInput(f);
+    cfProgress();
+  } else {
+    t.m.value = inp.value.slice(0, 200);
+    cfFitFree(t.m);
+    cfPaintMark(t.m);
+  }
+  cfZoom();
+}
+function cfAct(a) {
+  const t = state.cf;
+  if (!t) return;
+  if (a === 'close') { cfClose(); return; }
+  if (t.type === 'input') {
+    const list = myInputs(), i = list.indexOf(t.f);
+    if (a === 'prev' && i > 0) { cfOpen({ type: 'input', f: list[i - 1] }); return; }
+    if (a === 'next') {
+      const v = signInputVal(t.f), err = v.trim() ? signInputError(t.f, v) : null;
+      if (err) { showSignInputErr(t.f, err); cfMsg(st(err), true); return; }
+      if (i < list.length - 1) { cfOpen({ type: 'input', f: list[i + 1] }); return; }
+      cfClose();
+      if (myInputs().every(f => !signInputError(f, signInputVal(f)))) showToast(st('cf_all_done'), true);
+    }
+    return;
+  }
+  const m = t.m;
+  if (a === 'done') { cfClose(); return; }
+  if (a === 'del') { state.cf = null; m.value = ''; cfClose(); cfFinishMark(m); return; }
+  if ('LURD'.includes(a)) { cfNudge(m, a); return; }
+  if (a === 'check' || a === 'sign') cfConvert(m, a);
+}
+// 화면 px 사각형을 직접 추가 영역(있으면) · 페이지 안으로
+function cfClip(pg, page, r) {
+  const W = pg.offsetWidth, H = pg.offsetHeight;
+  let L = 0, T = 0, R = W, B = H;
+  if (mkAreas().length) {
+    const a = mkAreaAt(page, (r.x + r.w / 2) / W, (r.y + r.h / 2) / H);
+    if (a) { L = a.x * W; T = a.y * H; R = (a.x + a.w) * W; B = (a.y + a.h) * H; }
+  }
+  const w = Math.min(r.w, R - L), h = Math.min(r.h, B - T);
+  return { x: Math.max(L, Math.min(R - w, r.x)), y: Math.max(T, Math.min(B - h, r.y)), w, h };
+}
+const cfRatio = (pg, r) => ({ x: r.x / pg.offsetWidth, y: r.y / pg.offsetHeight, w: r.w / pg.offsetWidth, h: r.h / pg.offsetHeight });
+// 잘못 누른 칸 → 옆 칸으로 (칸이 아닌 곳에 쓴 글자는 조금씩 옮긴다)
+function cfNudge(m, d) {
+  const pg = cfPage(m.page);
+  if (!pg) return;
+  const W = pg.offsetWidth, H = pg.offsetHeight;
+  if (m.free) {
+    const stp = W * 0.012, dx = d === 'L' ? -stp : d === 'R' ? stp : 0, dy = d === 'U' ? -stp : d === 'D' ? stp : 0;
+    const r = cfClip(pg, m.page, { x: m.x * W + dx, y: m.y * H + dy, w: m.w * W, h: m.h * H });
+    Object.assign(m, cfRatio(pg, r));
+  } else {
+    const cur = m.cell ? { x: m.cell.x * W, y: m.cell.y * H, w: m.cell.w * W, h: m.cell.h * H } : { x: m.x * W, y: m.y * H, w: m.w * W, h: m.h * H };
+    const n = cdNeighbor(pg, cur, d);
+    if (!n) { showToast(st('cf_no_cell')); return; }
+    if (mkAreas().length && !mkAreaAt(m.page, (n.x + n.w / 2) / W, (n.y + n.h / 2) / H)) { showToast(st('mk_outside')); flashMkAreas(); return; }
+    Object.assign(m, cfRatio(pg, cfClip(pg, m.page, n)), { cell: cfRatio(pg, n.cell) });
+    m.label = cfRowLabel(m.page, m.cell);
+    document.querySelector('#cfBar .cf-lab').textContent = m.label || st('cf_text_label');
+  }
+  cfPaintMark(m);
+  cfZoom();
+  cfReveal();
+}
+// 글자 칸 → 체크 · 서명 자리로 바꾸기
+function cfConvert(m, kind) {
+  const pg = cfPage(m.page);
+  if (!pg) return;
+  const W = pg.offsetWidth, H = pg.offsetHeight;
+  const c = m.cell ? { x: m.cell.x * W, y: m.cell.y * H, w: m.cell.w * W, h: m.cell.h * H } : { x: m.x * W, y: m.y * H, w: m.w * W, h: m.h * H };
+  let r;
+  if (kind === 'check') {
+    const s = Math.max(6, Math.min(c.h, c.w, W * 0.03));
+    r = { x: c.x + c.w / 2 - s / 2, y: c.y + c.h / 2 - s / 2, w: s, h: s };
+  } else {
+    const h = Math.max(c.h, W * 0.05), w = Math.min(Math.max(c.w, h * 2), W * 0.3);
+    r = { x: c.x + c.w / 2 - w / 2, y: c.y + c.h / 2 - h / 2, w, h };
+  }
+  Object.assign(m, cfRatio(pg, cfClip(pg, m.page, r)), { kind: kind === 'check' ? 'check' : 'signature', value: '', free: false });
+  state.cf = null;
+  cfClose();
+  renderMyMarks(); renderSignMarksBox();
+  if (kind === 'sign') goSignFromField();
+}
+// 빈 곳을 눌러 새로 추가 — □ 는 체크, 서명 자리는 서명, 칸은 그 칸 크기의 글자 칸, 칸이 아니면 누른 자리에
+function cfCreateAt(pg, page, px, py, det0) {
+  const W = pg.offsetWidth, H = pg.offsetHeight;
+  if (mkAreas().length && !mkAreaAt(page, px / W, py / H)) { showToast(st('mk_outside')); flashMkAreas(); return; }
+  if ((state.myMarks || []).length >= 50) { showToast(st('mk_save_fail') + 'MAX 50'); return; }
+  const det = det0 || cdDetect(pg, px, py);
+  const key = 'k' + Math.random().toString(36).slice(2);
+  if (det.kind === 'box') {
+    const s = Math.max(det.w, det.h) * 1.3;
+    const r = cfClip(pg, page, { x: det.x + det.w / 2 - s / 2, y: det.y + det.h / 2 - s / 2, w: s, h: s });
+    state.myMarks = (state.myMarks || []).concat({ key, kind: 'check', page, ...cfRatio(pg, r), value: '' });
+    if (state.cf) cfClose();
+    renderMyMarks(); renderSignMarksBox();
+    return;
+  }
+  const sig = cfSigSpot(pg, page, det, px, py);
+  if (sig) {
+    state.myMarks = (state.myMarks || []).concat({ key, kind: 'signature', page, ...cfRatio(pg, cfClip(pg, page, sig)), value: '' });
+    if (state.cf) cfClose();
+    renderMyMarks(); renderSignMarksBox();
+    goSignFromField();
+    return;
+  }
+  let m;
+  if (det.kind === 'cell') {
+    const cell = cfRatio(pg, det.cell);
+    m = { key, kind: 'text', page, ...cfRatio(pg, cfClip(pg, page, det)), value: '', cell, label: cfRowLabel(page, cell) };
+  } else {
+    const mf = fitMaxFont(W, H), h = mf * 1.7;
+    const b = det.bound;
+    const r = cfClip(pg, page, { x: Math.max(b.x, px - mf * 0.3), y: Math.max(b.y, Math.min(b.y + b.h - h, py - h / 2)), w: mf * 4, h });
+    m = { key, kind: 'text', page, ...cfRatio(pg, r), value: '', free: true, bound: cfRatio(pg, b) };
+  }
+  state.myMarks = (state.myMarks || []).concat(m);
+  renderMyMarks();
+  cfOpen({ type: 'mark', m });
+  renderSignMarksBox();
+}
+// 문서를 누르면 — 내 항목 · 기입 칸 · 서명란을 먼저 찾고, 없으면 (허락받았을 때) 새로 추가
+function onSignDocTap(e) {
+  const pg = e.target.closest && e.target.closest('#signPdfEditor .pdf-page');
+  if (!pg || e.target.closest('.mk-x')) return;
+  const sd = state.signData;
+  if (!sd || sd.signer?.status === 'signed' || ['complete', 'cancelled', 'expired'].includes(sd.document?.status)) return;
+  const page = parseInt(pg.dataset.page, 10) || 1;
+  const r = pg.getBoundingClientRect();
+  const W = pg.offsetWidth, H = pg.offsetHeight, k = W / (r.width || W);
+  const px = (e.clientX - r.left) * k, py = (e.clientY - r.top) * k;
+  const near = (o, tol) => {
+    const x = o.x * W, y = o.y * H, w = o.w * W, h = o.h * H;
+    if (px < x - tol || px > x + w + tol || py < y - tol || py > y + h + tol) return null;
+    return Math.hypot(Math.max(x - px, 0, px - x - w), Math.max(y - py, 0, py - y - h)) + Math.hypot(w, h) * 0.01;
+  };
+  let best = null, bestD = Infinity;
+  const consider = (kind, o, tol) => {
+    if ((o.page || 1) !== page) return;
+    const d = near(o, tol);
+    if (d != null && d < bestD) { bestD = d; best = { kind, o }; }
+  };
+  (state.myMarks || []).forEach(m => consider('mark', m, 4));
+  myInputs().forEach(f => consider('input', f, 6));
+  const me = sd.signer?.id;
+  (sd.fields || []).filter(f => !f.signer_id || f.signer_id === me).forEach(f => consider('field', f, 6));
+  if (best?.kind === 'input') { cfOpen({ type: 'input', f: best.o }); return; }
+  if (best?.kind === 'field') {
+    if (best.o.field_type === 'date') { showToast(st('field_date_auto')); return; }
+    goSignFromField();
+    return;
+  }
+  if (best?.kind === 'mark') {
+    const m = best.o;
+    if (m.kind === 'text') { cfOpen({ type: 'mark', m }); return; }
+    if (m.kind === 'check') {   // 다시 누르면 체크를 지운다
+      state.myMarks = state.myMarks.filter(x => x !== m);
+      renderMyMarks(); renderSignMarksBox();
+      return;
+    }
+    goSignFromField();
+    return;
+  }
+  // 요청자가 놓은 기입 칸이 든 표 칸을 누르면 — 칸의 어디를 눌러도 그 기입 칸을 연다 (같은 칸에 글이 두 번 들어가지 않게)
+  const mineHere = myInputs().filter(f => (f.page || 1) === page);
+  const det = (mineHere.length || state.signMarksAllow) ? cdDetect(pg, px, py) : null;
+  if (det?.kind === 'cell') {
+    const c = det.cell;
+    const f = mineHere.find(f => {
+      const cx = (f.x + f.w / 2) * W, cy = (f.y + f.h / 2) * H;
+      return cx >= c.x && cx <= c.x + c.w && cy >= c.y && cy <= c.y + c.h;
+    });
+    if (f) { cfOpen({ type: 'input', f }); return; }
+  }
+  if (state.signMarksAllow) { cfCreateAt(pg, page, px, py, det); return; }
+  // 직접 추가가 없는 문서 — 손가락이 조금 빗나가도 가까운 기입 칸을 연다
+  let nf = null, nd = Infinity;
+  myInputs().forEach(f => {
+    if ((f.page || 1) !== page) return;
+    const d = near(f, 28);
+    if (d != null && d < nd) { nd = d; nf = f; }
+  });
+  if (nf) cfOpen({ type: 'input', f: nf });
+  else if (state.cf) cfClose();
+  else if (myInputs().length && (det || cdDetect(pg, px, py)).kind === 'cell') showToast(st('cf_no_add'));   // 빈 칸을 눌렀는데 쓸 수 없는 문서
+}
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#signPdfEditor')) onSignDocTap(e); });
+// 「작성할 항목」 진행 표시
+function cfProgress() {
+  const mine = myInputs();
+  const el = document.getElementById('siProg');
+  if (!el || !mine.length) return;
+  const done = mine.filter(f => { const v = signInputVal(f).trim(); return v && !signInputError(f, v); }).length;
+  el.textContent = st('in_progress', { n: done, m: mine.length });
+  el.classList.toggle('all', done === mine.length);
+}
+function cfOpenInput(id) {
+  const f = myInputs().find(x => x.id === id);
+  if (f) cfOpen({ type: 'input', f });
+}
+// 서명 전 전자서명 동의 — 아직 동의하지 않았으면 서명 창보다 먼저 띄운다
+function openConsentModal() {
+  let ov = document.getElementById('consentModal');
+  if (!ov) {
+    ov = document.createElement('div');
+    ov.id = 'consentModal'; ov.className = 'modal-overlay';
+    ov.onclick = e => { if (e.target === ov) ov.classList.remove('active'); };
+    document.body.appendChild(ov);
+  }
+  const foreign = state.signLang !== 'ko';
+  ov.innerHTML =
+    '<div class="modal cs-modal"><div class="modal-header"><h3>' + ic('scale') + ' ' + st('consent_title') + '</h3>' +
+      '<button class="modal-close" onclick="document.getElementById(\'consentModal\').classList.remove(\'active\')">✕</button></div>' +
+    '<div class="modal-body"><p>' + st('consent_p1') + '</p><p>' + st('consent_p2') + '</p>' +
+      (foreign && st('consent_note') ? '<p class="consent-note">' + st('consent_note') + '</p>' +
+        '<details><summary>' + st('consent_orig') + '</summary><p>' + SL.ko.consent_p1 + '</p><p>' + SL.ko.consent_p2 + '</p><p>' + SL.ko.consent_label + '</p></details>' : '') +
+      '<label class="cs-check"><input type="checkbox" id="csAgree" onchange="document.getElementById(\'csGo\').disabled=!this.checked"> <span>' + st('consent_label') + '</span></label>' +
+    '</div><div class="modal-footer">' +
+      '<button class="btn-secondary" onclick="document.getElementById(\'consentModal\').classList.remove(\'active\')">' + st('btn_cancel') + '</button>' +
+      '<button class="btn-action" id="csGo" disabled onclick="agreeAndSign()">' + ic('signature') + ' ' + st('cs_go') + '</button>' +
+    '</div></div>';
+  ov.classList.add('active');
+}
+function agreeAndSign() {
+  if (!document.getElementById('csAgree')?.checked) return;
+  const cb = document.getElementById('consentCheckbox');
+  if (cb) { cb.checked = true; updateSignButton(); }
+  document.getElementById('consentModal')?.classList.remove('active');
+  openSignPad();
 }
 // 서명 직전에 추가한 항목을 낸다 (허락받지 않았으면 건너뜀)
 async function submitSignMarks() {
@@ -13772,7 +14742,7 @@ function renderSignedMarks(marks, signers, editorId) {
     if (!pg) return;
     const w = m.w * pg.offsetWidth, h = m.h * pg.offsetHeight;
     const im = document.createElement('img');
-    im.src = m.kind === 'check' ? checkToPng(w, h) : fieldTextToPng(m.value, w, h);
+    im.src = m.kind === 'check' ? checkToPng(w, h) : fieldTextToPng(m.value, w, h, fitMaxFont(pg.offsetWidth, pg.offsetHeight));
     im.style.cssText = 'position:absolute;pointer-events:none;left:' + (m.x * pg.offsetWidth) + 'px;top:' + (m.y * pg.offsetHeight) + 'px;width:' + w + 'px;height:' + h + 'px;';
     pg.appendChild(im);
   });
@@ -13823,7 +14793,7 @@ async function openMarkReview(docId) {
     if (d.file_type === 'pdf') {
       await renderPdfFromUrl(await fileUrl(d.file_path), 'mrEditor');
     } else if (['jpg', 'jpeg', 'png'].includes(d.file_type)) {
-      ed.innerHTML = '<div class="pdf-page" data-page="1"><img src="' + await fileUrl(d.file_path) + '" style="max-width:' + (ed.clientWidth - 48) + 'px;display:block;"></div>';
+      ed.innerHTML = '<div class="pdf-page" data-page="1"><img src="' + await fileUrl(d.file_path) + '" style="max-width:' + pdfFitW(ed) + 'px;display:block;"></div>';
       const im = ed.querySelector('img');
       await new Promise(r => { im.onload = r; im.onerror = r; });
     } else { ed.style.display = 'none'; return; }
@@ -13865,7 +14835,7 @@ function renderMarkReviewOverlays() {
     let inner = '';
     const s = sg[m.signer_id];
     if (m.kind === 'check') inner = '<img alt="✓" src="' + checkToPng(w, h) + '">';
-    else if (m.kind === 'text') inner = '<img alt="" src="' + fieldTextToPng(m.value || '', w, h) + '">';
+    else if (m.kind === 'text') inner = '<img alt="" src="' + fieldTextToPng(m.value || '', w, h, fitMaxFont(W, H)) + '">';
     else if (s?.status === 'signed' && s.sig_method === 'typed') {
       const t = parseTypedSig(s.sig_data, s.name);
       inner = '<img alt="" src="' + typedSigToPng(t.name, w, h, t.font, t.text) + '">';
@@ -16186,19 +17156,15 @@ function copyKakaoFallback(url, name, title) {
 // ===== SIGNATURE PAD =====
 // 서명란(요청자가 놓은 것 · 서명자가 직접 추가한 것)을 눌렀을 때
 // 동의에 체크하지 않았으면 동의 칸으로 데려가고, 체크했으면 서명 창을 연다
+// 서명란 · 서명 자리 · 「서명하기」 모두 여기로 — 작성할 항목부터 확인하고, 동의 전이면 전자서명 동의 창을 먼저 띄운다
 function goSignFromField() {
   if (state.signPreview) { showToast('미리보기에서는 서명할 수 없습니다.'); return; }
-  if (state.signData?.signer?.status === 'signed' || state.markTool) return;   // 도구를 고른 중이면 놓기가 우선
+  if (state.signData?.signer?.status === 'signed') return;
+  if (!checkSignInputs()) return;   // 빠진 칸을 문서에서 열어 준다
+  if (!checkSignMarks()) return;
+  if (state.cf) cfClose();
   const cb = document.getElementById('consentCheckbox');
-  if (cb && !cb.checked) {
-    const box = document.getElementById('consentBox');
-    if (box) {
-      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      box.classList.remove('attn'); void box.offsetWidth; box.classList.add('attn');
-    }
-    showToast(st('consent_first'));
-    return;
-  }
+  if (cb && !cb.checked) { openConsentModal(); return; }
   openSignPad();
 }
 
@@ -16409,6 +17375,7 @@ async function undoMySignature(btn) {
 }
 
 function showSignComplete(result) {
+  if (state.cf) cfClose();
   const c = document.querySelector('#signPage .sign-container');
   c.innerHTML =
     '<div style="background:var(--card);border-radius:var(--radius-lg);padding:48px 32px;' +
