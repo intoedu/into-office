@@ -16,6 +16,9 @@ html[data-mode="dark"][data-theme="white"] .app-header .btn-secondary { color:va
 html[data-mode="dark"] input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),
 html[data-mode="dark"] select, html[data-mode="dark"] textarea { background-color:#121820; color:var(--text); border-color:var(--border); }
 html[data-mode="dark"] ::placeholder { color:#5f6f82; }
+/* 서명자 화면 입력줄 — 위 입력 칸 규칙보다 강하게 (칸 종류 색 테두리를 지킨다) */
+html[data-mode="dark"] #cfBar .cf-inp { border-color:var(--cyan); }
+html[data-mode="dark"] #cfBar.mark .cf-inp { border-color:#8b5cf6; }
 html[data-mode="dark"] .modal-overlay { background:rgba(0,0,0,.62); }
 html[data-mode="dark"] .pdf-page, html[data-mode="dark"] .pv-body .pdf-page { background:#fff; }
 html[data-mode="dark"] a { color:#7cc4ee; }
