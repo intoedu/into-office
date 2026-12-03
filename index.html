@@ -179,7 +179,8 @@ input,select,textarea { font-family:inherit; }
 
 .lp-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(248px,1fr)); gap:18px; }
 .lp-card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius-lg); padding:26px 24px; }
-.lp-card .ic { font-size:26px; margin-bottom:14px; display:block; }
+.lp-card .ic { width:46px; height:46px; border-radius:12px; background:rgba(4,183,221,.1); color:var(--cyan); display:flex; align-items:center; justify-content:center; margin-bottom:16px; }
+.lp-card .ic .ico { width:24px; height:24px; stroke-width:1.8; }
 .lp-card h3 { font-size:16px; font-weight:650; margin-bottom:9px; }
 .lp-card p { font-size:13.5px; color:var(--text-secondary); line-height:1.72; }
 
@@ -191,7 +192,7 @@ input,select,textarea { font-family:inherit; }
 .lp-forms-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(268px,1fr)); gap:10px; }
 .lp-form-item { display:flex; gap:11px; align-items:flex-start; padding:13px 15px; background:var(--card);
   border:1px solid var(--border); border-radius:9px; }
-.lp-form-item .fi { font-size:16px; line-height:1.4; }
+.lp-form-item .fi { font-size:16px; line-height:1.4; color:var(--cyan); }
 .lp-form-item .ft { font-size:13.5px; font-weight:550; line-height:1.45; }
 .lp-form-item .fc { font-size:11.5px; color:var(--text-muted); margin-top:3px; }
 .lp-forms-count { text-align:center; margin-top:22px; font-size:13.5px; color:var(--text-muted); }
@@ -779,7 +780,7 @@ html[data-theme="white"] .btn-theme { color:var(--text-secondary); border-color:
 .rm-item:disabled { opacity:.35; cursor:not-allowed; }
 .rm-item.danger { color:var(--danger); }
 .rm-item.danger:hover { background:var(--danger-bg); }
-.rm-ico { width:17px; text-align:center; flex-shrink:0; }
+.rm-ico { width:17px; flex-shrink:0; display:inline-flex; justify-content:center; }
 .rm-sep { height:1px; background:var(--border); margin:5px 4px; }
 .rm-label { font-size:10.5px; font-weight:700; color:var(--text-muted); padding:6px 11px 3px; letter-spacing:.4px; }
 /* ===== MEMBERS ===== */
@@ -833,7 +834,8 @@ html[data-theme="white"] .btn-theme { color:var(--text-secondary); border-color:
 .agree-opt { color:var(--text-muted); }
 .agree-detail { font-size:11.5px; color:var(--text-muted); line-height:1.75; background:var(--bg); border-radius:8px; padding:11px 13px; margin-top:7px; max-height:110px; overflow-y:auto; }
 .pending-wrap { text-align:center; padding:48px 32px; }
-.pending-wrap .pi { font-size:52px; margin-bottom:14px; }
+.pending-wrap .pi { font-size:52px; margin-bottom:14px; color:var(--cyan); line-height:1; }
+.pending-wrap .pi .ico { stroke-width:1.6; }
 /* 결제 폼 (대기 화면 · 요금제 신청 창 공용) */
 #pendingPage .login-card:has(#pendPay .pf) { max-width:560px; }
 .pf { text-align:left; margin-top:24px; padding-top:22px; border-top:1px solid var(--border); }
@@ -947,7 +949,8 @@ html[data-theme="white"] .btn-theme { color:var(--text-secondary); border-color:
 .sec-check em { font-style:normal; font-size:11.5px; color:var(--text-muted); }
 .lock-wrap { display:flex; align-items:center; justify-content:center; min-height:60vh; padding:20px; }
 .lock-card { background:var(--card); border-radius:var(--radius-lg); padding:40px 34px; width:400px; max-width:100%; box-shadow:var(--shadow-lg); text-align:center; }
-.lock-icon { font-size:44px; margin-bottom:14px; }
+.lock-icon { font-size:44px; margin-bottom:14px; color:var(--cyan); line-height:1; }
+.lock-icon .ico { stroke-width:1.6; }
 .lock-card h3 { font-size:18px; font-weight:600; margin-bottom:8px; }
 .lock-card p { font-size:13px; color:var(--text-secondary); line-height:1.75; margin-bottom:20px; }
 .lock-card input { width:100%; padding:13px 16px; border:1.5px solid var(--border); border-radius:8px; font-size:15px; text-align:center; letter-spacing:3px; outline:none; margin-bottom:10px; }
@@ -965,8 +968,9 @@ html[data-theme="white"] .btn-theme { color:var(--text-secondary); border-color:
 .tpl-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:12px; }
 .tpl-card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:18px 20px; box-shadow:var(--shadow-sm); display:flex; flex-direction:column; gap:9px; transition:box-shadow .2s,border-color .2s; }
 .tpl-card:hover { box-shadow:var(--shadow-md); border-color:var(--border-hover); }
-.tpl-top { display:flex; align-items:flex-start; gap:9px; }
-.tpl-icon { font-size:20px; line-height:1.3; }
+.tpl-top { display:flex; align-items:center; gap:11px; }
+.tpl-icon { width:36px; height:36px; border-radius:10px; background:rgba(4,183,221,.1); color:var(--cyan); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.tpl-icon .ico { width:19px; height:19px; }
 .tpl-name { font-size:14.5px; font-weight:600; line-height:1.45; flex:1; }
 .tpl-desc { font-size:12.5px; color:var(--text-secondary); line-height:1.75; flex:1; }
 .tpl-tags { display:flex; gap:5px; flex-wrap:wrap; }
@@ -1330,6 +1334,19 @@ select.sel { width:100%; padding:12px 14px; border:1.5px solid var(--border); bo
 
 
 
+/* ===== 선 아이콘 (Lucide · ISC) — 글자색을 따라가므로 다크 모드 · 테마에 그대로 맞는다 ===== */
+.ico { display:inline-block; width:1.15em; height:1.15em; vertical-align:-.2em; flex-shrink:0; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.ico-star { fill:#f59e0b; stroke:#f59e0b; }
+.done-ic { color:var(--success); margin-bottom:16px; line-height:1; }
+.done-ic .ico { width:64px; height:64px; stroke-width:1.6; }
+.cm-ic { color:var(--cyan); margin-bottom:8px; line-height:1; }
+.cm-ic .ico { width:30px; height:30px; stroke-width:1.8; }
+.io-ad-bar .ic .ico { width:17px; height:17px; }
+.sl-globe { color:#fff; opacity:.8; margin-left:10px; width:17px; height:17px; vertical-align:middle; }
+.sl-globe + .sign-lang { margin-left:6px; }
+html[data-theme="white"] .sl-globe { color:var(--text-secondary); }
+#docSearch, #tplSearch { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238fa0b0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21 21-4.34-4.34'/%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:12px 50%; background-size:16px 16px; padding-left:36px; }
+
 /* ===== DARK MODE (generated) ===== */
 /* 다크 모드 — 바탕 · 글자 · 테두리 색 변수. 문서(PDF) · 서명 칸은 종이처럼 밝게 둔다 */
 html[data-mode="dark"] {
@@ -1517,6 +1534,8 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
 </style>
 </head>
 <body>
+<!-- 선 아이콘 스프라이트 — Lucide (https://lucide.dev) · ISC License · Copyright (c) Lucide Icons and Contributors. 쓸 때: <svg class="ico"><use href="#i-이름"/></svg> 또는 JS ic('이름') -->
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="i-alarm-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/><path d="M6.38 18.7 4 21"/><path d="M17.64 18.67 20 21"/></symbol><symbol id="i-baby" viewBox="0 0 24 24"><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M15 12h.01"/><path d="M19.38 6.813A9 9 0 0 1 20.8 10.2a2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/><path d="M9 12h.01"/></symbol><symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M4.929 4.929 19.07 19.071"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol><symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></symbol><symbol id="i-book-user" viewBox="0 0 24 24"><path d="M15 13a3 3 0 1 0-6 0"/><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/><circle cx="12" cy="8" r="2"/></symbol><symbol id="i-briefcase-business" viewBox="0 0 24 24"><path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol><symbol id="i-building-2" viewBox="0 0 24 24"><path d="M10 12h4"/><path d="M10 8h4"/><path d="M14 21v-3a2 2 0 0 0-4 0v3"/><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"/><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/></symbol><symbol id="i-bus" viewBox="0 0 24 24"><path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2s-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/></symbol><symbol id="i-bus-front" viewBox="0 0 24 24"><path d="M4 6 2 7"/><path d="M10 6h4"/><path d="m22 7-2-1"/><rect width="16" height="16" x="4" y="3" rx="2"/><path d="M4 11h16"/><path d="M8 15h.01"/><path d="M16 15h.01"/><path d="M6 19v2"/><path d="M18 21v-2"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></symbol><symbol id="i-car-front" viewBox="0 0 24 24"><path d="m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8"/><path d="M7 14h.01"/><path d="M17 14h.01"/><rect width="18" height="8" x="3" y="10" rx="2"/><path d="M5 18v2"/><path d="M19 18v2"/></symbol><symbol id="i-cctv" viewBox="0 0 24 24"><path d="M16.75 12h3.632a1 1 0 0 1 .894 1.447l-2.034 4.069a1 1 0 0 1-1.708.134l-2.124-2.97"/><path d="M17.106 9.053a1 1 0 0 1 .447 1.341l-3.106 6.211a1 1 0 0 1-1.342.447L3.61 12.3a2.92 2.92 0 0 1-1.3-3.91L3.69 5.6a2.92 2.92 0 0 1 3.92-1.3z"/><path d="M2 19h3.76a2 2 0 0 0 1.8-1.1L9 15"/><path d="M2 21v-4"/><path d="M7 9h.01"/></symbol><symbol id="i-chart-column" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></symbol><symbol id="i-circle-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol><symbol id="i-clipboard-list" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol><symbol id="i-clock-9" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6H8"/></symbol><symbol id="i-coins" viewBox="0 0 24 24"><path d="M13.744 17.736a6 6 0 1 1-7.48-7.48"/><path d="M15 6h1v4"/><path d="m6.134 14.768.866-.5 2 3.464"/><circle cx="16" cy="8" r="6"/></symbol><symbol id="i-credit-card" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/><path d="M6 14h2"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></symbol><symbol id="i-file-lock" viewBox="0 0 24 24"><path d="M4 9.8V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2h-3"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M9 17v-2a2 2 0 0 0-4 0v2"/><rect width="8" height="5" x="3" y="17" rx="1"/></symbol><symbol id="i-file-pen-line" viewBox="0 0 24 24"><path d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z"/><path d="M14.487 7.858A1 1 0 0 1 14 7V2"/><path d="M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516"/><path d="M8 18h1"/></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol><symbol id="i-folder-open" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol><symbol id="i-graduation-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol><symbol id="i-hand-coins" viewBox="0 0 24 24"><path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17"/><path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 16 6 6"/><circle cx="16" cy="9" r="2.9"/><circle cx="6" cy="5" r="3"/></symbol><symbol id="i-hand-heart" viewBox="0 0 24 24"><path d="M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m14.45 13.39 5.05-4.694C20.196 8 21 6.85 21 5.75a2.75 2.75 0 0 0-4.797-1.837.276.276 0 0 1-.406 0A2.75 2.75 0 0 0 11 5.75c0 1.2.802 2.248 1.5 2.946L16 11.95"/><path d="m2 15 6 6"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a1 1 0 0 0-2.75-2.91"/></symbol><symbol id="i-handshake" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></symbol><symbol id="i-hash" viewBox="0 0 24 24"><line x1="4" x2="20" y1="9" y2="9"/><line x1="4" x2="20" y1="15" y2="15"/><line x1="10" x2="8" y1="3" y2="21"/><line x1="16" x2="14" y1="3" y2="21"/></symbol><symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol><symbol id="i-import" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m8 11 4 4 4-4"/><path d="M8 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-4"/></symbol><symbol id="i-inbox" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol><symbol id="i-key-round" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></symbol><symbol id="i-landmark" viewBox="0 0 24 24"><path d="M10 18v-7"/><path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/></symbol><symbol id="i-laptop" viewBox="0 0 24 24"><path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z"/><path d="M20.054 15.987H3.946"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13"/><path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11"/><path d="m9 15 6-6"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol><symbol id="i-lock-keyhole" viewBox="0 0 24 24"><circle cx="12" cy="16" r="1"/><rect x="3" y="10" width="18" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></symbol><symbol id="i-mails" viewBox="0 0 24 24"><path d="M17 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 1-1.732"/><path d="m22 5.5-6.419 4.179a2 2 0 0 1-2.162 0L7 5.5"/><rect x="7" y="3" width="15" height="12" rx="2"/></symbol><symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14"/><path d="M8 6v8"/></symbol><symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></symbol><symbol id="i-monitor-down" viewBox="0 0 24 24"><path d="M12 13V7"/><path d="m15 10-3 3-3-3"/><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M12 17v4"/><path d="M8 21h8"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></symbol><symbol id="i-notepad-text" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M12 2v4"/><path d="M16 2v4"/><rect width="16" height="18" x="4" y="4" rx="2"/><path d="M8 10h6"/><path d="M8 14h8"/><path d="M8 18h5"/></symbol><symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></symbol><symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/></symbol><symbol id="i-party-popper" viewBox="0 0 24 24"><path d="M10 2.015a3 3 0 0 1 .836 3.216"/><path d="M14.53 8.849c0-.798.37-1.596 1.755-1.596 1.126 0 1.855-.515 1.855-1.684C18.153 2.948 20.6 2 22 2"/><path d="M15 2h.01"/><path d="M21 16h.01"/><path d="M22 11.764a3 3 0 0 0-4.246.247"/><path d="M22 7h.01"/><path d="M3.828 15.828 8.13 20.13"/><path d="m5.46 11.462 7.001 7"/><path d="M6 3h.01"/><path d="M6.591 8.465a1 1 0 0 1 1.585-.249l7.595 7.454a1 1 0 0 1-.341 1.646l-12.134 4.68A1 1 0 0 1 2 20.713L6.54 8.579z"/></symbol><symbol id="i-pen-tool" viewBox="0 0 24 24"><path d="m18 13-.654-4.736a4 4 0 0 0-2.756-3.266l-9.163-2.9a2 2 0 0 0-2.017.493l-.82.819a2 2 0 0 0-.492 2.017l2.9 9.163a4 4 0 0 0 3.266 2.756L13 18"/><path d="M18.648 12.352a1.205 1.205 0 0 1 1.704 0l1.296 1.296a1.205 1.205 0 0 1 0 1.704l-6.296 6.296a1.205 1.205 0 0 1-1.704 0l-1.296-1.296a1.205 1.205 0 0 1 0-1.704z"/><path d="m3 3 6.586 6.586"/><circle cx="11" cy="11" r="2"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></symbol><symbol id="i-pill" viewBox="0 0 24 24"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7"/><path d="m8.5 8.5 7 7"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></symbol><symbol id="i-plane" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2"/></symbol><symbol id="i-plane-takeoff" viewBox="0 0 24 24"><path d="M2 22h20"/><path d="M6.36 17.4 4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.4 2.4 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z"/></symbol><symbol id="i-pointer" viewBox="0 0 24 24"><path d="M22 14a8 8 0 0 1-8 8"/><path d="M18 11v-1a2 2 0 0 0-2-2 2 2 0 0 0-2 2"/><path d="M14 10V9a2 2 0 0 0-2-2 2 2 0 0 0-2 2v1"/><path d="M10 9.5V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v10"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></symbol><symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></symbol><symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/></symbol><symbol id="i-receipt" viewBox="0 0 24 24"><path d="M12 17V7"/><path d="M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8"/><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z"/></symbol><symbol id="i-rotate-cw" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"/><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M7 21h10"/></symbol><symbol id="i-scroll-text" viewBox="0 0 24 24"><path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"/><path d="M20.7 3.3 9.34 14.66"/></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-signature" viewBox="0 0 24 24"><path d="m21 17-2.156-1.868A.5.5 0 0 0 18 15.5v.5a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1c0-2.545-3.991-3.97-8.5-4a1 1 0 0 0 0 5c4.153 0 4.745-11.295 5.708-13.5a2.5 2.5 0 1 1 3.31 3.284"/><path d="M3 21h18"/></symbol><symbol id="i-smartphone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2" ry="2"/><path d="M12 18h.01"/></symbol><symbol id="i-square-check" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="m16 9-5.5 5.5L8 12"/></symbol><symbol id="i-square-dashed" viewBox="0 0 24 24"><path d="M5 3a2 2 0 0 0-2 2"/><path d="M19 3a2 2 0 0 1 2 2"/><path d="M21 19a2 2 0 0 1-2 2"/><path d="M5 21a2 2 0 0 1-2-2"/><path d="M9 3h1"/><path d="M9 21h1"/><path d="M14 3h1"/><path d="M14 21h1"/><path d="M3 9v1"/><path d="M21 9v1"/><path d="M3 14v1"/><path d="M21 14v1"/></symbol><symbol id="i-square-plus" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M8 12h8"/><path d="M12 8v8"/></symbol><symbol id="i-stamp" viewBox="0 0 24 24"><path d="M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-6 0c0 2 1 2 1 3.5V13"/><path d="M20 15.5a2.5 2.5 0 0 0-2.5-2.5h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1z"/><path d="M5 22h14"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></symbol><symbol id="i-tent" viewBox="0 0 24 24"><path d="M3.5 21 14 3"/><path d="M20.5 21 10 3"/><path d="M15.5 21 12 15l-3.5 6"/><path d="M2 21h20"/></symbol><symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol><symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol><symbol id="i-type" viewBox="0 0 24 24"><path d="M12 4v16"/><path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2"/><path d="M9 20h6"/></symbol><symbol id="i-undo-2" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></symbol></svg>
 
 <!-- ===== LANDING PAGE (비로그인 공개 영역) ===== -->
 <!-- 처음 여는 동안 (로그인 확인 전) — 소개 페이지가 잠깐 보였다 사라지지 않게 -->
@@ -1534,7 +1553,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
         <a href="#lpFaq">자주 묻는 질문</a>
       </div>
       <div class="lp-nav-cta">
-        <button class="lp-btn lp-btn-ghost lp-install" onclick="openInstallGuide()">💻 PC · 앱 설치</button>
+        <button class="lp-btn lp-btn-ghost lp-install" onclick="openInstallGuide()"><svg class="ico" aria-hidden="true"><use href="#i-monitor-down"/></svg> PC · 앱 설치</button>
         <button class="lp-btn lp-btn-ghost" onclick="goLogin()">로그인</button>
         <button class="lp-btn lp-btn-primary" onclick="goSignup()">무료로 시작하기</button>
       </div>
@@ -1565,32 +1584,32 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
     </div>
     <div class="lp-grid">
       <div class="lp-card">
-        <span class="ic">📨</span>
+        <span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-send"/></svg></span>
         <h3>한 번에 수백 명 발송</h3>
         <p>엑셀 명단을 올리면 전원에게 개별 서명 링크가 나갑니다. 신학기 재학생 동의서, 행사 참가 동의서처럼 한 번에 많은 사람에게 받아야 하는 문서에 맞춰 만들었습니다.</p>
       </div>
       <div class="lp-card">
-        <span class="ic">📋</span>
+        <span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-clipboard-list"/></svg></span>
         <h3>업종별 전문 양식 35종</h3>
         <p>빈 화면에서 시작하지 않습니다. 수강 환불 동의서, 해외 개인정보 이전 동의서, 만 14세 미만 법정대리인 동의서까지 법령 조문을 반영한 양식이 들어 있습니다.</p>
       </div>
       <div class="lp-card">
-        <span class="ic">🔎</span>
+        <span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></span>
         <h3>누가 안 했는지 바로 보임</h3>
         <p>열람 여부와 서명 여부가 실시간으로 표시됩니다. 미서명자에게만 리마인드를 보낼 수 있어, 일일이 전화 돌릴 필요가 없습니다.</p>
       </div>
       <div class="lp-card">
-        <span class="ic">🛡️</span>
+        <span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-shield-check"/></svg></span>
         <h3>감사추적인증서 자동 생성</h3>
         <p>서명 시각, 접속 기록, 문서 해시값이 인증서로 남습니다. 나중에 "그런 적 없다"는 다툼이 생겼을 때 근거가 됩니다.</p>
       </div>
       <div class="lp-card">
-        <span class="ic">🔐</span>
+        <span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-lock-keyhole"/></svg></span>
         <h3>문서 접근 암호</h3>
         <p>링크가 전달되어도 암호를 모르면 열 수 없습니다. 민감한 계약서는 암호를 걸어 발송하십시오.</p>
       </div>
       <div class="lp-card">
-        <span class="ic">✍️</span>
+        <span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-signature"/></svg></span>
         <h3>사인 · 도장 보관함</h3>
         <p>직접 그린 사인과 도장을 저장해 두고 매번 꺼내 씁니다. 반복 서명이 많은 담당자에게 특히 편합니다.</p>
       </div>
@@ -1619,8 +1638,8 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
     </div>
 
     <div class="lp-toggle lp-aud" style="margin-bottom:14px;">
-      <button id="lpAudPersonal" onclick="lpSetAud('personal')">👤 개인</button>
-      <button id="lpAudOrg" class="active" onclick="lpSetAud('org')">🏢 조직 · 팀</button>
+      <button id="lpAudPersonal" onclick="lpSetAud('personal')"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg> 개인</button>
+      <button id="lpAudOrg" class="active" onclick="lpSetAud('org')"><svg class="ico" aria-hidden="true"><use href="#i-building-2"/></svg> 조직 · 팀</button>
     </div>
     <p class="lp-aud-note" id="lpAudNote">조직장이 한 번 결제하면 팀원은 초대 링크로 가입해 별도 결제 없이 바로 이용합니다.</p>
 
@@ -1839,7 +1858,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
     <div style="max-width:760px;margin:0 auto;">
       <div class="lp-faq-item">
         <button class="lp-faq-q" onclick="lpFaq(this)">윈도우 PC에 프로그램처럼 설치할 수 있나요?<span class="mk">+</span></button>
-        <div class="lp-faq-a">네. 크롬이나 엣지에서 인투오피스를 연 뒤 「💻 PC · 앱 설치」를 누르면 시작 메뉴 · 바탕화면 · 작업 표시줄에 앱으로 설치됩니다. 따로 설치 파일을 내려받지 않아도 되고, 항상 최신 버전으로 열립니다. <a href="javascript:void(0)" onclick="openInstallGuide()">설치 방법 보기</a></div>
+        <div class="lp-faq-a">네. 크롬이나 엣지에서 인투오피스를 연 뒤 「PC · 앱 설치」를 누르면 시작 메뉴 · 바탕화면 · 작업 표시줄에 앱으로 설치됩니다. 따로 설치 파일을 내려받지 않아도 되고, 항상 최신 버전으로 열립니다. <a href="javascript:void(0)" onclick="openInstallGuide()">설치 방법 보기</a></div>
       </div>
       <div class="lp-faq-item">
         <button class="lp-faq-q" onclick="lpFaq(this)">서명받는 사람도 가입해야 하나요?<span class="mk">+</span></button>
@@ -1894,7 +1913,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
           <button onclick="goLogin()">로그인</button>
         </div>
       </div>
-      <!-- 🔴 사업자 정보 블록 — 카카오 비즈니스(비즈 앱) 심사에서 「운영 주체」 확인 근거입니다.
+      <!-- ※ 사업자 정보 블록 — 카카오 비즈니스(비즈 앱) 심사에서 「운영 주체」 확인 근거입니다.
            사업자등록증(306-24-53380, 인투마케팅) 기재 내용 기준. 지우거나 임의로 바꾸지 마세요. -->
       <div class="lp-biz">
         <b>운영 주체 : 인투마케팅</b> — 인투오피스는 인투마케팅이 직접 운영하는 전자계약 · 전자서명 서비스입니다.<br>
@@ -2018,7 +2037,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
 <div class="modal-overlay" id="trashModal">
   <div class="modal xwide">
     <div class="modal-header">
-      <h3>🗑 휴지통</h3>
+      <h3><svg class="ico" aria-hidden="true"><use href="#i-trash-2"/></svg> 휴지통</h3>
       <button class="modal-close" onclick="closeTrash()">✕</button>
     </div>
     <div class="modal-body" style="max-height:66vh;overflow-y:auto;">
@@ -2072,7 +2091,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
       <div class="pw-wrap">
         <input type="password" id="loginPassword" placeholder="비밀번호를 입력하세요" autocomplete="current-password"
                onkeydown="if(event.key==='Enter')doLogin()">
-        <button class="btn-eye" onclick="togglePw('loginPassword',this)">👁</button>
+        <button class="btn-eye" onclick="togglePw('loginPassword',this)"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg></button>
       </div>
     </div>
     <button class="btn-primary" onclick="doLogin()">로그인</button>
@@ -2176,7 +2195,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
       <label>비밀번호 *</label>
       <div class="pw-wrap">
         <input type="password" id="suPw1" placeholder="8자 이상" oninput="onPwInput()" autocomplete="new-password">
-        <button class="btn-eye" onclick="togglePw('suPw1',this)">👁</button>
+        <button class="btn-eye" onclick="togglePw('suPw1',this)"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg></button>
       </div>
       <div class="pw-meter"><i id="suPwBar"></i></div>
       <div class="fld-msg hint" id="suPwMsg">영문, 숫자를 포함해 8자 이상 입력해주세요.</div>
@@ -2186,7 +2205,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
       <label>비밀번호 확인 *</label>
       <div class="pw-wrap">
         <input type="password" id="suPw2" placeholder="다시 한 번 입력" oninput="onPwInput()" autocomplete="new-password">
-        <button class="btn-eye" onclick="togglePw('suPw2',this)">👁</button>
+        <button class="btn-eye" onclick="togglePw('suPw2',this)"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg></button>
       </div>
       <div class="fld-msg hint" id="suPw2Msg"></div>
     </div>
@@ -2274,7 +2293,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
 <div id="pendingPage" class="page">
   <div class="login-card">
     <div class="pending-wrap">
-      <div class="pi" id="pendIcon">⏳</div>
+      <div class="pi" id="pendIcon"><svg class="ico" aria-hidden="true"><use href="#i-hourglass"/></svg></div>
       <h2 style="font-size:19px;margin-bottom:10px;" id="pendTitle">승인 대기 중입니다</h2>
       <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;" id="pendMsg">
         가입 신청이 접수되었습니다.<br>관리자 승인 후 서비스를 이용하실 수 있습니다.
@@ -2301,23 +2320,23 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
     <img id="headerLogo" class="logo" alt="INTO OFFICE">
     <div class="app-header-right">
       <span class="app-header-user" id="headerUser"></span><span class="role-pill" id="rolePill" style="display:none;">관리자</span>
-      <button class="btn-theme btn-install" onclick="openInstallGuide()" title="PC · 휴대폰에 앱으로 설치">💻 앱 설치</button>
-      <button class="btn-theme" onclick="openThemePicker()" title="다크 모드 · 화면 테마 · 홈 화면 아이콘">🎨 테마</button>
+      <button class="btn-theme btn-install" onclick="openInstallGuide()" title="PC · 휴대폰에 앱으로 설치"><svg class="ico" aria-hidden="true"><use href="#i-monitor-down"/></svg> 앱 설치</button>
+      <button class="btn-theme" onclick="openThemePicker()" title="다크 모드 · 화면 테마 · 홈 화면 아이콘"><svg class="ico" aria-hidden="true"><use href="#i-palette"/></svg> 테마</button>
       <button class="btn-logout" onclick="doLogout()">로그아웃</button>
     </div>
   </header>
   <div class="app-body">
     <div class="tabs">
-      <button class="tab active" data-view="docs" onclick="switchView('docs')">📄 문서 관리</button>
-      <button class="tab" data-view="bulk" onclick="switchView('bulk')">📮 대량발송</button>
-      <button class="tab" data-view="templates" onclick="switchView('templates')">📋 템플릿</button>
-      <button class="tab" data-view="signs" onclick="switchView('signs')">✍️ 사인 · 도장</button>
-      <button class="tab" data-view="contacts" onclick="switchView('contacts')">📇 서명자 주소록</button>
-      <button class="tab" data-view="board" onclick="switchView('board')">📢 공지 · 문의<span class="tab-badge" id="reqBadge" style="display:none;">0</span></button>
-      <button class="tab" data-view="plan" onclick="switchView('plan')">💳 요금제</button>
-      <button class="tab" data-view="team" onclick="switchView('team')">🤝 팀원</button>
-      <button class="tab" data-view="members" id="tabMembers" style="display:none;" onclick="switchView('members')">👥 회원<span class="tab-badge" id="memBadge" style="display:none;">0</span></button>
-      <button class="tab" data-view="billing" id="tabBilling" style="display:none;" onclick="switchView('billing')">🏢 조직 · 입금</button>
+      <button class="tab active" data-view="docs" onclick="switchView('docs')"><svg class="ico" aria-hidden="true"><use href="#i-file-text"/></svg> 문서 관리</button>
+      <button class="tab" data-view="bulk" onclick="switchView('bulk')"><svg class="ico" aria-hidden="true"><use href="#i-mails"/></svg> 대량발송</button>
+      <button class="tab" data-view="templates" onclick="switchView('templates')"><svg class="ico" aria-hidden="true"><use href="#i-clipboard-list"/></svg> 템플릿</button>
+      <button class="tab" data-view="signs" onclick="switchView('signs')"><svg class="ico" aria-hidden="true"><use href="#i-signature"/></svg> 사인 · 도장</button>
+      <button class="tab" data-view="contacts" onclick="switchView('contacts')"><svg class="ico" aria-hidden="true"><use href="#i-book-user"/></svg> 서명자 주소록</button>
+      <button class="tab" data-view="board" onclick="switchView('board')"><svg class="ico" aria-hidden="true"><use href="#i-megaphone"/></svg> 공지 · 문의<span class="tab-badge" id="reqBadge" style="display:none;">0</span></button>
+      <button class="tab" data-view="plan" onclick="switchView('plan')"><svg class="ico" aria-hidden="true"><use href="#i-credit-card"/></svg> 요금제</button>
+      <button class="tab" data-view="team" onclick="switchView('team')"><svg class="ico" aria-hidden="true"><use href="#i-handshake"/></svg> 팀원</button>
+      <button class="tab" data-view="members" id="tabMembers" style="display:none;" onclick="switchView('members')"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg> 회원<span class="tab-badge" id="memBadge" style="display:none;">0</span></button>
+      <button class="tab" data-view="billing" id="tabBilling" style="display:none;" onclick="switchView('billing')"><svg class="ico" aria-hidden="true"><use href="#i-building-2"/></svg> 조직 · 입금</button>
     </div>
 
     <div class="view active" id="viewDocs">
@@ -2326,7 +2345,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
       <h2>문서 관리</h2>
       <div style="display:flex;gap:10px;align-items:center;">
       <button class="btn-mini" id="btnTrash" onclick="openTrash()" style="padding:10px 14px;font-size:13px;">
-        🗑 휴지통<span class="tab-badge" id="trashBadge" style="display:none;">0</span>
+        <svg class="ico" aria-hidden="true"><use href="#i-trash-2"/></svg> 휴지통<span class="tab-badge" id="trashBadge" style="display:none;">0</span>
       </button>
       <button class="btn-new-doc" onclick="goCreate()">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -2342,11 +2361,11 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
       <div class="stat-card"><div class="stat-label">만료</div><div class="stat-value" id="statExpired">0</div></div>
     </div>
     <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;">
-      <span class="legal-badge">⚖️ 전자서명법 제3조 적용</span>
+      <span class="legal-badge"><svg class="ico" aria-hidden="true"><use href="#i-scale"/></svg> 전자서명법 제3조 적용</span>
       <span style="font-size:12px;color:var(--text-muted);">모든 서명 문서는 감사추적인증서가 자동 생성됩니다</span>
     </div>
     <div class="doc-tools">
-      <input type="search" id="docSearch" placeholder="🔍 문서명 · 서명자 검색"
+      <input type="search" id="docSearch" placeholder="문서명 · 서명자 검색"
              oninput="state.docSearch=this.value.trim();renderDocList()">
       <div class="label-filter" id="labelFilter"></div>
     </div>
@@ -2378,8 +2397,8 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
           <div class="pa-box" id="paBox"></div>
           <h5 style="font-size:13.5px;margin:4px 0 8px;" id="bulkListTitle">을 — 명단 (한 줄마다 문서 1개)</h5>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
-            <button class="btn-mini" onclick="bulkDownloadTemplate()">⬇ 양식 내려받기 (CSV)</button>
-            <button class="btn-mini primary" onclick="document.getElementById('bulkFileInput').click()">📄 명단 파일 올리기</button>
+            <button class="btn-mini" onclick="bulkDownloadTemplate()"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg> 양식 내려받기 (CSV)</button>
+            <button class="btn-mini primary" onclick="document.getElementById('bulkFileInput').click()"><svg class="ico" aria-hidden="true"><use href="#i-file-text"/></svg> 명단 파일 올리기</button>
             <button class="btn-mini" onclick="bulkAddRow()">＋ 직접 추가</button>
           </div>
           <input type="file" id="bulkFileInput" accept=".csv,.xlsx,.xls" style="display:none" onchange="bulkParseFile(event)">
@@ -2396,7 +2415,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
             <p class="bulk-hint">각 문서는 「제목 - 서명자이름」 으로 저장됩니다.</p>
           </div>
           <div class="form-group label-field" style="margin-bottom:12px;">
-            <label>🏷 라벨 <span class="sec-tag">선택</span></label>
+            <label><svg class="ico" aria-hidden="true"><use href="#i-tag"/></svg> 라벨 <span class="sec-tag">선택</span></label>
             <div class="label-input" id="lblBulk" onclick="this.querySelector('input').focus()">
               <span class="label-chips"></span>
               <input type="text" list="labelSuggest" maxlength="20" placeholder="입력 후 Enter (최대 5개)"
@@ -2433,7 +2452,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
             <p class="dl-preview" id="dlBulkPrev"></p>
           </div>
           <div class="an-form">
-            <div class="sec-title">📌 서명 후 안내 <span class="sec-tag">선택</span></div>
+            <div class="sec-title"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg> 서명 후 안내 <span class="sec-tag">선택</span></div>
             <p class="bulk-hint" style="margin:-2px 0 10px;">서명을 <b>마친 서명자에게만</b> 서명 완료 화면에 보입니다. 서명과 별도로 더 받아야 할 것이 있을 때 쓰세요.
               예) 「추가 서류(통장 사본)는 아래 링크로 올려 주세요」 · 설문 · 업로드 · 안내 페이지 링크</p>
             <div class="form-group" style="margin-bottom:10px;">
@@ -2446,12 +2465,12 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
             </div>
           </div>
           <div class="sec-box">
-            <div class="sec-title">🔐 보안 설정 <span class="sec-tag">선택</span></div>
+            <div class="sec-title"><svg class="ico" aria-hidden="true"><use href="#i-lock-keyhole"/></svg> 보안 설정 <span class="sec-tag">선택</span></div>
             <div class="form-group" style="margin-bottom:10px;">
               <label>문서 접근 암호</label>
               <input type="text" id="bulkAccessCode" placeholder="4자 이상 (비워두면 암호 없이 열람)" maxlength="20">
               <p class="bulk-hint">암호를 걸면 서명자는 링크를 열 때 이 암호를 입력해야 합니다.</p>
-              <div class="code-warn">⚠️ <b>암호는 알림톡·문자에 담기지 않습니다.</b> 서명자에게 <b>전화나 별도 문자로 직접</b> 알려주세요.<br>
+              <div class="code-warn"><svg class="ico" aria-hidden="true"><use href="#i-triangle-alert"/></svg> <b>암호는 알림톡·문자에 담기지 않습니다.</b> 서명자에게 <b>전화나 별도 문자로 직접</b> 알려주세요.<br>
             링크와 암호를 같은 메시지로 보내면 암호를 건 의미가 없어집니다.</div>
             </div>
             <label class="sec-check">
@@ -2461,7 +2480,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
           </div>
           <div class="form-actions">
             <button class="btn-secondary" onclick="bulkReset(false)">취소</button>
-            <button class="btn-action navy" id="bulkSendBtn" onclick="bulkSend()">📮 대량발송</button>
+            <button class="btn-action navy" id="bulkSendBtn" onclick="bulkSend()"><svg class="ico" aria-hidden="true"><use href="#i-mails"/></svg> 대량발송</button>
           </div>
         </div>
       </div>
@@ -2479,9 +2498,9 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
         자주 쓰는 사인과 도장을 미리 만들어 보관해 두면, 서명할 때 보관함에서 바로 불러올 수 있습니다.
         종류별로 최대 12개까지 저장됩니다.
       </p>
-      <h4 class="vault-head">✍️ 내 사인 <span id="signCount">(0 / 12)</span></h4>
+      <h4 class="vault-head"><svg class="ico" aria-hidden="true"><use href="#i-signature"/></svg> 내 사인 <span id="signCount">(0 / 12)</span></h4>
       <div class="vault-grid" id="signList"></div>
-      <h4 class="vault-head" style="margin-top:26px;">🔴 내 도장 <span id="stampCount">(0 / 12)</span></h4>
+      <h4 class="vault-head" style="margin-top:26px;"><svg class="ico" aria-hidden="true"><use href="#i-stamp"/></svg> 내 도장 <span id="stampCount">(0 / 12)</span></h4>
       <div class="vault-grid" id="stampList"></div>
     </div><!-- /viewSigns -->
 
@@ -2489,26 +2508,26 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
     <div class="view" id="viewTemplates">
       <div class="board-head">
         <h2>문서 템플릿</h2>
-        <input type="text" class="tpl-search" id="tplSearch" placeholder="🔍 템플릿 검색 (예: 근로계약, 동의서)"
+        <input type="text" class="tpl-search" id="tplSearch" placeholder="템플릿 검색 (예: 근로계약, 동의서)"
                oninput="searchTpl(this.value)">
       </div>
 
       <div class="tpl-disclaimer">
-        ⚠️ <strong>참고용 표준 양식입니다.</strong> 내려받으신 후 사업 상황에 맞게 자유롭게 수정하여 사용하시면 됩니다.
+        <svg class="ico" aria-hidden="true"><use href="#i-triangle-alert"/></svg> <strong>참고용 표준 양식입니다.</strong> 내려받으신 후 사업 상황에 맞게 자유롭게 수정하여 사용하시면 됩니다.
         다만 계약서·동의서는 개별 사정에 따라 필요한 조항이 달라질 수 있으므로,
         금액이 크거나 분쟁 소지가 있는 중요한 계약은 반드시 전문가의 검토를 받으시기 바랍니다.
       </div>
 
       <div class="cat-filter" style="margin-bottom:16px;flex-wrap:wrap;">
         <button class="cat-btn active" onclick="filterTpl(null,this)">전체</button>
-        <button class="cat-btn" onclick="filterTpl('hr',this)">👔 인사 · 노무</button>
-        <button class="cat-btn" onclick="filterTpl('contract',this)">🤝 계약 · 거래</button>
-        <button class="cat-btn" onclick="filterTpl('edu',this)">🎓 교육 · 학원</button>
-        <button class="cat-btn" onclick="filterTpl('study',this)">✈️ 유학 · 해외</button>
-        <button class="cat-btn" onclick="filterTpl('group',this)">🏛️ 단체 · 비영리</button>
-        <button class="cat-btn" onclick="filterTpl('privacy',this)">🔐 개인정보 · 동의</button>
-        <button class="cat-btn" onclick="filterTpl('estate',this)">🏢 부동산 · 임대</button>
-        <button class="cat-btn" onclick="filterTpl('office',this)">📁 일반 사무</button>
+        <button class="cat-btn" onclick="filterTpl('hr',this)"><svg class="ico" aria-hidden="true"><use href="#i-briefcase-business"/></svg> 인사 · 노무</button>
+        <button class="cat-btn" onclick="filterTpl('contract',this)"><svg class="ico" aria-hidden="true"><use href="#i-handshake"/></svg> 계약 · 거래</button>
+        <button class="cat-btn" onclick="filterTpl('edu',this)"><svg class="ico" aria-hidden="true"><use href="#i-graduation-cap"/></svg> 교육 · 학원</button>
+        <button class="cat-btn" onclick="filterTpl('study',this)"><svg class="ico" aria-hidden="true"><use href="#i-plane"/></svg> 유학 · 해외</button>
+        <button class="cat-btn" onclick="filterTpl('group',this)"><svg class="ico" aria-hidden="true"><use href="#i-landmark"/></svg> 단체 · 비영리</button>
+        <button class="cat-btn" onclick="filterTpl('privacy',this)"><svg class="ico" aria-hidden="true"><use href="#i-lock-keyhole"/></svg> 개인정보 · 동의</button>
+        <button class="cat-btn" onclick="filterTpl('estate',this)"><svg class="ico" aria-hidden="true"><use href="#i-building-2"/></svg> 부동산 · 임대</button>
+        <button class="cat-btn" onclick="filterTpl('office',this)"><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg> 일반 사무</button>
       </div>
 
       <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:12px;">
@@ -2542,8 +2561,8 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
     <!-- ===== 공지 · 문의 (하나의 탭) ===== -->
     <div class="view" id="viewBoard">
       <div class="board-seg">
-        <button class="board-seg-btn active" id="segNotices" onclick="switchBoard('notices')">📢 공지 · 안내</button>
-        <button class="board-seg-btn" id="segRequests" onclick="switchBoard('requests')">💬 요청 · 문의<span class="tab-badge" id="reqBadge2" style="display:none;">0</span></button>
+        <button class="board-seg-btn active" id="segNotices" onclick="switchBoard('notices')"><svg class="ico" aria-hidden="true"><use href="#i-megaphone"/></svg> 공지 · 안내</button>
+        <button class="board-seg-btn" id="segRequests" onclick="switchBoard('requests')"><svg class="ico" aria-hidden="true"><use href="#i-message-circle"/></svg> 요청 · 문의<span class="tab-badge" id="reqBadge2" style="display:none;">0</span></button>
       </div>
 
     <div class="board-panel active" id="viewNotices">
@@ -2578,7 +2597,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
         <span class="mem-sub" id="contactCount"></span>
       </div>
       <p style="font-size:13px;color:var(--text-secondary);line-height:1.8;margin-bottom:16px;">
-        자주 서명을 받는 분을 저장해 두면, 서명 요청을 만들 때 <b>「📇 주소록에서 불러오기」</b>로 바로 넣을 수 있습니다.
+        자주 서명을 받는 분을 저장해 두면, 서명 요청을 만들 때 <b>「주소록에서 불러오기」</b>로 바로 넣을 수 있습니다.
         주소록은 <b>내 계정에만</b> 보이며 최대 500명까지 저장됩니다.
       </p>
       <div class="contact-add">
@@ -2589,7 +2608,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
         <button class="btn-action" onclick="addContact()">＋ 저장</button>
       </div>
       <div class="ct-import">
-        <button class="btn-secondary" onclick="document.getElementById('ctImportFile').click()">📥 엑셀로 한꺼번에 등록</button>
+        <button class="btn-secondary" onclick="document.getElementById('ctImportFile').click()"><svg class="ico" aria-hidden="true"><use href="#i-import"/></svg> 엑셀로 한꺼번에 등록</button>
         <button class="btn-mini" onclick="downloadPeopleTemplate()">양식 내려받기</button>
         <span>엑셀(.xlsx · .xls) · CSV — 이름 · 연락처 · 메모 열을 자동으로 찾습니다. 같은 이름 · 번호는 건너뜁니다.</span>
         <input type="file" id="ctImportFile" accept=".xlsx,.xls,.csv" style="display:none" onchange="importPeopleFile(event,'contacts')">
@@ -2663,15 +2682,15 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
         <div class="signer-head">
           <p style="font-size:13px;color:var(--text-muted);">기본 2명, 최대 5명까지 추가할 수 있습니다.</p>
           <div class="pick-btns">
-            <button class="btn-secondary btn-pick" onclick="openContactPicker()">📇 주소록에서 불러오기</button>
-            <button class="btn-secondary btn-pick" onclick="document.getElementById('sgImportFile').click()">📥 엑셀에서 불러오기</button>
+            <button class="btn-secondary btn-pick" onclick="openContactPicker()"><svg class="ico" aria-hidden="true"><use href="#i-book-user"/></svg> 주소록에서 불러오기</button>
+            <button class="btn-secondary btn-pick" onclick="document.getElementById('sgImportFile').click()"><svg class="ico" aria-hidden="true"><use href="#i-import"/></svg> 엑셀에서 불러오기</button>
             <input type="file" id="sgImportFile" accept=".xlsx,.xls,.csv" style="display:none" onchange="importPeopleFile(event,'signers')">
           </div>
         </div>
         <div id="signerList"></div>
         <button class="btn-add-signer" id="btnAddSigner" onclick="addSigner()">+ 서명자 추가</button>
-        <p class="fld-msg hint" style="margin:8px 2px 0;">🌐 외국인 서명자는 서명자마다 있는 <b>언어</b> 칸에서 고르세요. 서명 화면이 그 언어로 열리고, 외국어 알림톡이 준비된 언어는 알림톡도 그 언어로 갑니다 (준비 전에는 한국어로 발송). 고르지 않아도 서명 화면은 휴대폰 언어에 맞춰 자동 표시됩니다.</p>
-        <p class="fld-msg hint" style="margin:6px 2px 0;">📱 <b>해외 번호</b>는 번호 칸 앞의 <b>국가 버튼</b>을 눌러 나라를 <b>검색</b>해 고른 뒤 번호를 넣으세요 (예: 「태국」 · 「66」 검색 → +66 812345678). 해외 번호 알림톡은 <b>그 번호로 카카오톡에 가입한 사람</b>에게만 도착하고, 받지 못해도 <b>문자로 대신 가지 않습니다</b>. 서명자가 받지 못했다면 그 사람이 <b>카카오톡에 가입한 번호</b>로 고쳐 다시 보내 주세요.</p>
+        <p class="fld-msg hint" style="margin:8px 2px 0;"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg> 외국인 서명자는 서명자마다 있는 <b>언어</b> 칸에서 고르세요. 서명 화면이 그 언어로 열리고, 외국어 알림톡이 준비된 언어는 알림톡도 그 언어로 갑니다 (준비 전에는 한국어로 발송). 고르지 않아도 서명 화면은 휴대폰 언어에 맞춰 자동 표시됩니다.</p>
+        <p class="fld-msg hint" style="margin:6px 2px 0;"><svg class="ico" aria-hidden="true"><use href="#i-smartphone"/></svg> <b>해외 번호</b>는 번호 칸 앞의 <b>국가 버튼</b>을 눌러 나라를 <b>검색</b>해 고른 뒤 번호를 넣으세요 (예: 「태국」 · 「66」 검색 → +66 812345678). 해외 번호 알림톡은 <b>그 번호로 카카오톡에 가입한 사람</b>에게만 도착하고, 받지 못해도 <b>문자로 대신 가지 않습니다</b>. 서명자가 받지 못했다면 그 사람이 <b>카카오톡에 가입한 번호</b>로 고쳐 다시 보내 주세요.</p>
         <label class="save-signers">
           <input type="checkbox" id="saveSignersToggle">
           이번에 입력한 서명자를 주소록에 저장 <span>(이미 저장된 분은 건너뜁니다)</span>
@@ -2690,7 +2709,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
         <div class="sched-box">
           <div class="sched-head">
             <label><input type="checkbox" id="schedToggle" onchange="toggleSchedule()">
-            🕒 예약 발송 설정</label>
+            <svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg> 예약 발송 설정</label>
           </div>
           <div class="sched-body" id="schedBody">
             <div class="form-group" style="margin-bottom:0;">
@@ -2716,10 +2735,10 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
         <div id="createToolsSlot"><div id="fieldTools">
         <div class="req-mode" id="reqMode">
           <button type="button" class="rm-opt active" data-mode="sign" onclick="setReqMode('sign')">
-            <b>✍️ 서명만 요청</b><span>서명란 · 날짜란만 배치합니다</span>
+            <b><svg class="ico" aria-hidden="true"><use href="#i-signature"/></svg> 서명만 요청</b><span>서명란 · 날짜란만 배치합니다</span>
           </button>
           <button type="button" class="rm-opt" data-mode="fill" onclick="setReqMode('fill')">
-            <b>📝 서명 + 정보 기입 요청</b><span>연락처 · 주소 · 날짜 등도 서명자에게 함께 받습니다</span>
+            <b><svg class="ico" aria-hidden="true"><use href="#i-file-pen-line"/></svg> 서명 + 정보 기입 요청</b><span>연락처 · 주소 · 날짜 등도 서명자에게 함께 받습니다</span>
           </button>
         </div>
         <p id="fieldToolsHint" style="font-size:13px;color:var(--text-muted);margin-bottom:10px;">서명자를 선택한 후 서명란을 추가하세요. 서명자별로 색상이 구분됩니다.</p>
@@ -2735,15 +2754,15 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
           </button>
         </div>
         <div class="input-palette" id="inputPalette" style="display:none;">
-          <div class="ip-title">기입 항목<span id="ipHint">위에서 고른 서명자에게 받을 정보를 눌러 문서에 배치하세요 · ✎ 로 이름 · 필수 여부를 고칠 수 있습니다</span></div>
+          <div class="ip-title">기입 항목<span id="ipHint">위에서 고른 서명자에게 받을 정보를 눌러 문서에 배치하세요 · <svg class="ico" aria-hidden="true"><use href="#i-pencil"/></svg> 로 이름 · 필수 여부를 고칠 수 있습니다</span></div>
           <div class="ip-chips" id="ipChips"></div>
         </div>
         <div class="mk-perm" id="mkPerm">
-          <div class="ip-title">✚ 서명자 직접 추가 허용 <span class="sec-tag">선택</span>
+          <div class="ip-title"><svg class="ico" aria-hidden="true"><use href="#i-square-plus"/></svg> 서명자 직접 추가 허용 <span class="sec-tag">선택</span>
             <span>체크한 서명자는 <b>체크 · 텍스트 · 서명란</b>을 직접 넣을 수 있습니다. 서명자 화면에 <b>사용 방법이 함께 안내</b>되고, 서명이 끝나면 <b>추가한 내용을 하나씩 확인</b>할 수 있습니다.</span></div>
           <div class="mk-perm-list" id="mkPermList"></div>
           <div class="mk-area-tools">
-            <button type="button" class="btn-tool" onclick="addMarkArea()">▭ 직접 추가 영역 놓기</button>
+            <button type="button" class="btn-tool" onclick="addMarkArea()"><svg class="ico" aria-hidden="true"><use href="#i-square-dashed"/></svg> 직접 추가 영역 놓기</button>
             <span>위 선택 칸에서 고른 서명자의 <b>영역(점선 상자)</b>이 문서에 생깁니다. 끌어서 옮기고 모서리로 크기를 맞추세요.
               영역을 놓으면 그 서명자는 <b>영역 안에만</b> 추가할 수 있고, 놓지 않으면 <b>문서 어디에나</b> 추가할 수 있습니다. 여러 개 놓을 수 있습니다.</span>
           </div>
@@ -2753,7 +2772,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
         <div class="pdf-editor" id="pdfEditor"></div>
         <div style="margin-top:16px;">
           <div class="form-group label-field" style="margin-bottom:12px;">
-            <label>🏷 라벨 <span class="sec-tag">선택</span></label>
+            <label><svg class="ico" aria-hidden="true"><use href="#i-tag"/></svg> 라벨 <span class="sec-tag">선택</span></label>
             <div class="label-input" id="lblCreate" onclick="this.querySelector('input').focus()">
               <span class="label-chips"></span>
               <input type="text" list="labelSuggest" maxlength="20" placeholder="입력 후 Enter (최대 5개)"
@@ -2763,7 +2782,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
           </div>
           </div>
         <div class="an-form">
-            <div class="sec-title">📌 서명 후 안내 <span class="sec-tag">선택</span></div>
+            <div class="sec-title"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg> 서명 후 안내 <span class="sec-tag">선택</span></div>
             <p class="bulk-hint" style="margin:-2px 0 10px;">서명을 <b>마친 서명자에게만</b> 서명 완료 화면에 보입니다. 서명과 별도로 더 받아야 할 것이 있을 때 쓰세요.
               예) 「추가 서류(통장 사본)는 아래 링크로 올려 주세요」 · 설문 · 업로드 · 안내 페이지 링크</p>
             <div class="form-group" style="margin-bottom:10px;">
@@ -2776,12 +2795,12 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
             </div>
           </div>
           <div class="sec-box" style="margin-top:4px;">
-          <div class="sec-title">🔐 보안 설정 <span class="sec-tag">선택</span></div>
+          <div class="sec-title"><svg class="ico" aria-hidden="true"><use href="#i-lock-keyhole"/></svg> 보안 설정 <span class="sec-tag">선택</span></div>
           <div class="form-group" style="margin-bottom:10px;">
             <label>문서 접근 암호</label>
             <input type="text" id="docAccessCode" placeholder="4자 이상 (비워두면 암호 없이 열람)" maxlength="20">
             <p class="bulk-hint">암호를 걸면 서명자는 링크를 열 때 이 암호를 입력해야 합니다.</p>
-            <div class="code-warn">⚠️ <b>암호는 알림톡·문자에 담기지 않습니다.</b> 서명자에게 <b>전화나 별도 문자로 직접</b> 알려주세요.<br>
+            <div class="code-warn"><svg class="ico" aria-hidden="true"><use href="#i-triangle-alert"/></svg> <b>암호는 알림톡·문자에 담기지 않습니다.</b> 서명자에게 <b>전화나 별도 문자로 직접</b> 알려주세요.<br>
             링크와 암호를 같은 메시지로 보내면 암호를 건 의미가 없어집니다.</div>
           </div>
           <label class="sec-check">
@@ -2804,9 +2823,9 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
     <img class="logo headerLogoClone" alt="INTO OFFICE">
     <div class="app-header-right">
       <span class="app-header-user" data-sl="hdr">전자서명</span>
-      <select id="signLangSel" class="sign-lang" aria-label="Language" onchange="setSignLang(this.value)">
-        <option value="ko">🌐 한국어</option><option value="en">🌐 English</option><option value="zh">🌐 中文</option>
-        <option value="ja">🌐 日本語</option><option value="vi">🌐 Tiếng Việt</option>
+      <svg class="ico sl-globe" aria-hidden="true"><use href="#i-globe"/></svg><select id="signLangSel" class="sign-lang" aria-label="Language" onchange="setSignLang(this.value)">
+        <option value="ko">한국어</option><option value="en">English</option><option value="zh">中文</option>
+        <option value="ja">日本語</option><option value="vi">Tiếng Việt</option>
       </select>
     </div>
   </header>
@@ -2814,7 +2833,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
     <!-- 접근 암호 잠금 화면 -->
     <div class="lock-wrap" id="signLockBox" style="display:none;">
       <div class="lock-card">
-        <div class="lock-icon">🔐</div>
+        <div class="lock-icon"><svg class="ico" aria-hidden="true"><use href="#i-lock-keyhole"/></svg></div>
         <h3 data-sl="lock_title">보호된 문서입니다</h3>
         <p id="signLockDesc" data-sl="lock_desc">이 문서를 열람하려면 발송자가 알려드린 접근 암호가 필요합니다.</p>
         <input type="password" id="signAccessInput" placeholder="접근 암호" data-sl-ph="lock_ph" maxlength="20"
@@ -2826,15 +2845,15 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
 
     <div class="sign-container" id="signContainer">
       <div class="sign-preview-bar" id="signPreviewBar" style="display:none;">
-        <div class="t">👁 <b>서명 화면 미리보기</b> — 서명자에게 보이는 화면입니다. 여기서는 서명할 수 없고, 열람 기록도 남지 않습니다.</div>
+        <div class="t"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg> <b>서명 화면 미리보기</b> — 서명자에게 보이는 화면입니다. 여기서는 서명할 수 없고, 열람 기록도 남지 않습니다.</div>
         <button type="button" onclick="exitSignPreview()">← 문서 목록으로</button>
       </div>
       <div class="sign-header-info">
         <h3 id="signDocTitle">MOU 계약서</h3>
-        <div style="margin-bottom:8px;"><span class="legal-badge" data-sl="legal_badge">⚖️ 전자서명법 제3조 적용</span></div>
+        <div style="margin-bottom:8px;"><span class="legal-badge"><svg class="ico" aria-hidden="true"><use href="#i-scale"/></svg><span data-sl="legal_badge">전자서명법 제3조 적용</span></span></div>
         <div class="sign-meta">
-          <span><span data-sl="requester">📋 요청자:</span> <strong id="signRequester"></strong></span>
-          <span><span data-sl="deadline">📅 기한:</span> <strong id="signDeadline"></strong></span>
+          <span><svg class="ico" aria-hidden="true"><use href="#i-clipboard-list"/></svg> <span data-sl="requester">요청자:</span> <strong id="signRequester"></strong></span>
+          <span><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg> <span data-sl="deadline">기한:</span> <strong id="signDeadline"></strong></span>
         </div>
         <div class="signer-progress" id="signerProgress"></div>
       </div>
@@ -2850,7 +2869,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
       <div class="signer-acct" id="signerAcct" style="display:none;"></div>
       <div class="sign-inputs" id="signInputsBox" style="display:none;"></div>
       <div class="consent-box" id="consentBox">
-        <h4 data-sl="consent_title">⚖️ 전자서명 동의</h4>
+        <h4><svg class="ico" aria-hidden="true"><use href="#i-scale"/></svg><span data-sl="consent_title">전자서명 동의</span></h4>
         <p data-sl="consent_p1">「전자서명법」 제3조 및 「전자문서 및 전자거래 기본법」 제4조에 의거하여, 본 전자서명은 서명, 서명날인 또는 기명날인과 동일한 법적 효력을 가집니다.</p>
         <p data-sl="consent_p2">서명 시 귀하의 IP 주소, 서명 시각, 기기 정보가 감사 추적 기록으로 저장되며, 이는 서명의 진정성을 증명하는 법적 증거로 활용됩니다.</p>
         <div id="consentOrig" class="consent-orig" style="display:none;">
@@ -2868,7 +2887,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
       </div>
       <div class="sign-actions">
         <button class="btn-secondary" onclick="goDash()" data-sl="btn_cancel">취소</button>
-        <button class="btn-action" id="signBtn" style="padding:13px 40px;font-size:16px;" onclick="openSignPad()" disabled data-sl="btn_sign">✍️ 서명하기</button>
+        <button class="btn-action" id="signBtn" style="padding:13px 40px;font-size:16px;" onclick="openSignPad()" disabled><svg class="ico" aria-hidden="true"><use href="#i-signature"/></svg> <span data-sl="btn_sign">서명하기</span></button>
       </div>
     </div>
   </div>
@@ -2883,10 +2902,10 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
     </div>
     <div class="modal-body">
       <div class="sig-tabs">
-        <div class="sig-tab active" onclick="switchSigTab(0)" data-sl="tab_draw">✍️ 직접 서명</div>
-        <div class="sig-tab" onclick="switchSigTab(1)" data-sl="tab_type">📝 이름 자동입력</div>
-        <div class="sig-tab" onclick="switchSigTab(2)" data-sl="tab_upload">📤 도장/사인 업로드</div>
-        <div class="sig-tab" onclick="switchSigTab(3)" data-sl="tab_vault">📁 보관함</div>
+        <div class="sig-tab active" onclick="switchSigTab(0)"><svg class="ico" aria-hidden="true"><use href="#i-signature"/></svg> <span data-sl="tab_draw">직접 서명</span></div>
+        <div class="sig-tab" onclick="switchSigTab(1)"><svg class="ico" aria-hidden="true"><use href="#i-file-pen-line"/></svg> <span data-sl="tab_type">이름 자동입력</span></div>
+        <div class="sig-tab" onclick="switchSigTab(2)"><svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg> <span data-sl="tab_upload">도장/사인 업로드</span></div>
+        <div class="sig-tab" onclick="switchSigTab(3)"><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg> <span data-sl="tab_vault">보관함</span></div>
       </div>
       <!-- Tab 3: 보관함 -->
       <div class="sig-tab-content" id="sigTabVault">
@@ -2961,7 +2980,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
       <div id="schedNotice" style="display:none;background:#faf5ff;border:1.5px solid #e9d5ff;border-radius:8px;padding:12px;margin-bottom:14px;font-size:12.5px;color:#6d28d9;line-height:1.7;"></div>
       <p style="font-size:13px;color:var(--text-secondary);margin-bottom:8px;">받는 사람</p>
       <div id="signerLinks"></div>
-      <p class="no-link-note">🔒 서명 링크는 <b>서명자 본인에게 알림톡으로만</b> 전달됩니다. 다른 사람이 대신 서명하지 못하도록 요청자 화면에는 링크를 보여 주지 않습니다.</p>
+      <p class="no-link-note"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg> 서명 링크는 <b>서명자 본인에게 알림톡으로만</b> 전달됩니다. 다른 사람이 대신 서명하지 못하도록 요청자 화면에는 링크를 보여 주지 않습니다.</p>
     </div>
     <div class="modal-footer">
       <button class="btn-action navy" onclick="closeShareModal();goDash();">완료</button>
@@ -3020,7 +3039,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
 <div class="modal-overlay" id="remindModal">
   <div class="modal wide">
     <div class="modal-header">
-      <h3>🔔 서명 리마인드</h3>
+      <h3><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg> 서명 리마인드</h3>
       <button class="modal-close" onclick="closeRemind()">✕</button>
     </div>
     <div class="modal-body" style="max-height:68vh;overflow-y:auto;">
@@ -3040,7 +3059,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
         </p>
       </div>
       <details class="remind-copy">
-        <summary>✍️ 직접 쓴 메시지로 보내고 싶다면 (복사해서 문자 · 카톡으로)</summary>
+        <summary><svg class="ico" aria-hidden="true"><use href="#i-signature"/></svg> 직접 쓴 메시지로 보내고 싶다면 (복사해서 문자 · 카톡으로)</summary>
         <div class="form-group" style="margin-top:10px;">
           <textarea class="ta" id="remindMsg" oninput="updateRemindPreview()"></textarea>
           <div class="fld-msg hint">각 서명자 줄의 「복사」를 누르면 이 메시지와 서명 링크가 함께 복사됩니다.</div>
@@ -3049,7 +3068,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
     </div>
     <div class="modal-footer">
       <button class="btn-secondary" onclick="closeRemind()">닫기</button>
-      <button class="btn-action navy" id="remindAllBtn" onclick="confirmRemind()">💬 미서명자 모두에게 알림톡</button>
+      <button class="btn-action navy" id="remindAllBtn" onclick="confirmRemind()"><svg class="ico" aria-hidden="true"><use href="#i-message-circle"/></svg> 미서명자 모두에게 알림톡</button>
     </div>
   </div>
 </div>
@@ -3059,7 +3078,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
 <div class="modal-overlay" id="labelModal">
   <div class="modal">
     <div class="modal-header">
-      <h3>🏷 라벨 편집</h3>
+      <h3><svg class="ico" aria-hidden="true"><use href="#i-tag"/></svg> 라벨 편집</h3>
       <button class="modal-close" onclick="closeLabelEditor()">✕</button>
     </div>
     <div class="modal-body">
@@ -3082,7 +3101,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
 <div class="modal-overlay" id="contactPickModal">
   <div class="modal">
     <div class="modal-header">
-      <h3>📇 주소록에서 불러오기</h3>
+      <h3><svg class="ico" aria-hidden="true"><use href="#i-book-user"/></svg> 주소록에서 불러오기</h3>
       <button class="modal-close" onclick="closeContactPicker()">✕</button>
     </div>
     <div class="modal-body">
@@ -3102,7 +3121,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
 <div class="modal-overlay" id="installModal">
   <div class="modal" style="max-width:560px;">
     <div class="modal-header">
-      <h3>💻 인투오피스 앱 설치</h3>
+      <h3><svg class="ico" aria-hidden="true"><use href="#i-monitor-down"/></svg> 인투오피스 앱 설치</h3>
       <button class="modal-close" onclick="document.getElementById('installModal').classList.remove('active')">✕</button>
     </div>
     <div class="modal-body" id="installBody" style="max-height:70vh;overflow-y:auto;"></div>
@@ -3113,7 +3132,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
 <div class="modal-overlay" id="themeModal">
   <div class="modal" style="max-width:520px;">
     <div class="modal-header">
-      <h3>🎨 테마 · 아이콘</h3>
+      <h3><svg class="ico" aria-hidden="true"><use href="#i-palette"/></svg> 테마 · 아이콘</h3>
       <button class="modal-close" onclick="document.getElementById('themeModal').classList.remove('active')">✕</button>
     </div>
     <div class="modal-body" id="themeBody"></div>
@@ -3258,7 +3277,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
 <div class="modal-overlay" id="sendDoneModal">
   <div class="modal wide">
     <div class="modal-header">
-      <h3>🎉 완료 문서 전달</h3>
+      <h3><svg class="ico" aria-hidden="true"><use href="#i-party-popper"/></svg> 완료 문서 전달</h3>
       <button class="modal-close" onclick="closeSendDone()">✕</button>
     </div>
     <div class="modal-body" style="max-height:68vh;overflow-y:auto;">
@@ -3319,10 +3338,10 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
     </div>
     <div class="modal-body" style="max-height:66vh;overflow-y:auto;">
       <div class="sig-tabs">
-        <div class="sig-tab active" onclick="switchMakerTab(0)">✏️ 그리기</div>
-        <div class="sig-tab" onclick="switchMakerTab(1)">🖋 서명 만들기</div>
-        <div class="sig-tab" onclick="switchMakerTab(2)">🔴 도장 만들기</div>
-        <div class="sig-tab" onclick="switchMakerTab(3)">📤 업로드</div>
+        <div class="sig-tab active" onclick="switchMakerTab(0)"><svg class="ico" aria-hidden="true"><use href="#i-pencil"/></svg> 그리기</div>
+        <div class="sig-tab" onclick="switchMakerTab(1)"><svg class="ico" aria-hidden="true"><use href="#i-pen-tool"/></svg> 서명 만들기</div>
+        <div class="sig-tab" onclick="switchMakerTab(2)"><svg class="ico" aria-hidden="true"><use href="#i-stamp"/></svg> 도장 만들기</div>
+        <div class="sig-tab" onclick="switchMakerTab(3)"><svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg> 업로드</div>
       </div>
 
       <!-- 0. 그리기 -->
@@ -3399,7 +3418,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
 <div class="modal-overlay" id="bulkResultModal">
   <div class="modal wide">
     <div class="modal-header">
-      <h3>📮 대량발송 완료</h3>
+      <h3><svg class="ico" aria-hidden="true"><use href="#i-mails"/></svg> 대량발송 완료</h3>
       <button class="modal-close" onclick="closeBulkResult()">✕</button>
     </div>
     <div class="modal-body" style="max-height:60vh;overflow-y:auto;">
@@ -3425,9 +3444,9 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
       </div>
     </div>
     <div class="modal-footer" style="flex-wrap:wrap;">
-      <button class="btn-secondary" onclick="tplCopy(state.tplOpen)">📋 본문 복사</button>
-      <button class="btn-secondary" onclick="tplPrint(state.tplOpen)">🖨 인쇄 · PDF</button>
-      <button class="btn-action navy" onclick="tplDownload(state.tplOpen)">⬇ 워드 다운로드</button>
+      <button class="btn-secondary" onclick="tplCopy(state.tplOpen)"><svg class="ico" aria-hidden="true"><use href="#i-clipboard-list"/></svg> 본문 복사</button>
+      <button class="btn-secondary" onclick="tplPrint(state.tplOpen)"><svg class="ico" aria-hidden="true"><use href="#i-printer"/></svg> 인쇄 · PDF</button>
+      <button class="btn-action navy" onclick="tplDownload(state.tplOpen)"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg> 워드 다운로드</button>
     </div>
   </div>
 </div>
@@ -3435,7 +3454,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
 <div class="modal-overlay" id="auditModal">
   <div class="modal wide">
     <div class="modal-header">
-      <h3>📋 감사추적인증서</h3>
+      <h3><svg class="ico" aria-hidden="true"><use href="#i-clipboard-list"/></svg> 감사추적인증서</h3>
       <button class="modal-close" onclick="closeAuditModal()">✕</button>
     </div>
     <div class="modal-body" style="max-height:70vh;overflow-y:auto;">
@@ -3459,7 +3478,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
     </div>
     <div class="modal-footer">
       <button class="btn-secondary" onclick="closeAuditModal()">닫기</button>
-      <button class="btn-action navy" onclick="downloadAuditCert()">📄 인증서 다운로드</button>
+      <button class="btn-action navy" onclick="downloadAuditCert()"><svg class="ico" aria-hidden="true"><use href="#i-file-text"/></svg> 인증서 다운로드</button>
     </div>
   </div>
 </div>
@@ -3471,6 +3490,11 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
 <div class="toast" id="toast"></div>
 
 <script>
+// 선 아이콘 (Lucide · ISC 라이선스). 그림은 <body> 바로 아래 스프라이트(#i-이름)에 있다
+function ic(name, cls) {
+  return '<svg class="ico' + (cls ? ' ' + cls : '') + '" aria-hidden="true"><use href="#i-' + name + '"/></svg>';
+}
+
 // 공유 링크 기본 주소 (끝 슬래시 보정)
 function shareBase() {
   let p = window.location.pathname || '/';
@@ -3574,10 +3598,10 @@ async function showAuditTrail(docId) {
   document.getElementById('auditIssueDate').textContent = new Date(data.issued_at).toLocaleString('ko-KR');
 
   const labels = {
-    doc_created:'📄 문서 생성', sig_requested:'📨 서명 요청 발송',
-    doc_viewed:'👁️ 문서 열람', consent_given:'✅ 전자서명 동의',
-    sig_completed:'✍️ 서명 완료', cert_generated:'📋 인증서 생성',
-    doc_cancelled:'🚫 문서 취소', doc_expired:'⏰ 문서 만료'
+    doc_created:'<svg class="ico" aria-hidden="true"><use href="#i-file-text"/></svg> 문서 생성', sig_requested:'<svg class="ico" aria-hidden="true"><use href="#i-send"/></svg> 서명 요청 발송',
+    doc_viewed:'<svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg> 문서 열람', consent_given:'<svg class="ico" aria-hidden="true"><use href="#i-circle-check"/></svg> 전자서명 동의',
+    sig_completed:'<svg class="ico" aria-hidden="true"><use href="#i-signature"/></svg> 서명 완료', cert_generated:'<svg class="ico" aria-hidden="true"><use href="#i-clipboard-list"/></svg> 인증서 생성',
+    doc_cancelled:'<svg class="ico" aria-hidden="true"><use href="#i-ban"/></svg> 문서 취소', doc_expired:'<svg class="ico" aria-hidden="true"><use href="#i-alarm-clock"/></svg> 문서 만료'
   };
   document.getElementById('auditLogList').innerHTML = (data.audit_trail||[]).map(e => {
     const dev = [e.device_os, e.device_browser].filter(Boolean).join(' / ');
@@ -3655,7 +3679,7 @@ async function doDeleteDocument() {
 // ===== 서명자용 완료 문서 다운로드 (즉석 생성) =====
 async function downloadSignedForSigner() {
   const btn = document.getElementById('dlBtn');
-  const label = btn ? btn.textContent : '';
+  const label = btn ? btn.innerHTML : '';
   if (btn) { btn.disabled = true; btn.textContent = st('dl_making'); }
 
   try {
@@ -3685,7 +3709,7 @@ async function downloadSignedForSigner() {
     console.error('완료본 생성 오류:', e);
     showToast(e.message || st('dl_err'));
   } finally {
-    if (btn) { btn.disabled = false; btn.textContent = label; }
+    if (btn) { btn.disabled = false; btn.innerHTML = label; }
   }
 }
 
@@ -3716,11 +3740,11 @@ function openPdfOverlay({ title, bytes, imgUrl, back, dl, onDownload, actions, n
   }
   ov.innerHTML = '<div class="pv-head"><button type="button" class="pv-back" onclick="closePdfOverlay()">← ' + esc(back || '돌아가기') + '</button>' +
     '<div class="pv-title">' + esc(title || '') + '</div>' +
-    (onDownload ? '<button type="button" class="pv-dl" id="pvDl">⬇ ' + esc(dl || '내려받기') + '</button>' : '') + '</div>' +
+    (onDownload ? '<button type="button" class="pv-dl" id="pvDl"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg> ' + esc(dl || '내려받기') + '</button>' : '') + '</div>' +
     '<div class="pv-body" id="pvBody"><div class="sign-loading">…</div></div>' +
     (actions?.length || note ? '<div class="pv-foot">' + (note ? '<p class="pv-note2">' + note + '</p>' : '') +
       '<div class="pv-acts"><button type="button" class="pv-edit" onclick="closePdfOverlay()">← ' + esc(back || '돌아가기') + '</button>' +
-      (actions || []).map((a, i) => '<button type="button" class="' + (a.primary ? 'pv-go' : 'pv-edit') + '" data-act="' + i + '">' + esc(a.label) + '</button>').join('') +
+      (actions || []).map((a, i) => '<button type="button" class="' + (a.primary ? 'pv-go' : 'pv-edit') + '" data-act="' + i + '">' + (a.icon ? ic(a.icon) + ' ' : '') + esc(a.label) + '</button>').join('') +
       '</div></div>' : '');
   if (onDownload) ov.querySelector('#pvDl').onclick = () => onDownload();
   (actions || []).forEach((a, i) => { const b = ov.querySelector('[data-act="' + i + '"]'); if (b) b.onclick = () => a.onClick(b); });
@@ -3803,23 +3827,23 @@ function openDocMenu(ev, id) {
 
   showMenuAt(btn,
     '<div class="rm-label">문서</div>' +
-    it('audit','📋','상세 · 감사 기록', true) +
-    it('preview','👁','서명 화면 미리보기', true) +
-    it('inputs','📝','기입 내용 보기', true) +
-    it('marks','✚','서명자 추가 내용 확인', true) +
-    it('labels','🏷','라벨 편집', !!state.labelsReady) +
+    it('audit','<svg class="ico" aria-hidden="true"><use href="#i-clipboard-list"/></svg>','상세 · 감사 기록', true) +
+    it('preview','<svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg>','서명 화면 미리보기', true) +
+    it('inputs','<svg class="ico" aria-hidden="true"><use href="#i-file-pen-line"/></svg>','기입 내용 보기', true) +
+    it('marks','<svg class="ico" aria-hidden="true"><use href="#i-square-plus"/></svg>','서명자 추가 내용 확인', true) +
+    it('labels','<svg class="ico" aria-hidden="true"><use href="#i-tag"/></svg>','라벨 편집', !!state.labelsReady) +
     '<div class="rm-sep"></div><div class="rm-label">발송</div>' +
-    it('remind','🔔','서명 리마인드', canRemind) +
-    it('extend','⏰','서명 기한 연장', canExtend) +
-    it('rerequest','↻','재요청하기 (고칠 곳 알려 주기)', canRerequest) +
-    it('afternote','📌','서명 후 안내 (문구 · 링크)', true) +
-    it('send','🎉','완료 문서 전달', done) +
+    it('remind','<svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg>','서명 리마인드', canRemind) +
+    it('extend','<svg class="ico" aria-hidden="true"><use href="#i-alarm-clock"/></svg>','서명 기한 연장', canExtend) +
+    it('rerequest','<svg class="ico" aria-hidden="true"><use href="#i-rotate-cw"/></svg>','재요청하기 (고칠 곳 알려 주기)', canRerequest) +
+    it('afternote','<svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>','서명 후 안내 (문구 · 링크)', true) +
+    it('send','<svg class="ico" aria-hidden="true"><use href="#i-party-popper"/></svg>','완료 문서 전달', done) +
     '<div class="rm-sep"></div><div class="rm-label">다운로드</div>' +
-    it('signedview','🔍','서명본 미리보기', done) +
-    it('signed','📄','서명본 내려받기', done) +
-    it('cert','🏷','감사추적인증서', true) +
+    it('signedview','<svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>','서명본 미리보기', done) +
+    it('signed','<svg class="ico" aria-hidden="true"><use href="#i-file-text"/></svg>','서명본 내려받기', done) +
+    it('cert','<svg class="ico" aria-hidden="true"><use href="#i-tag"/></svg>','감사추적인증서', true) +
     '<div class="rm-sep"></div>' +
-    it('delete','🗑','문서 삭제', true, true)
+    it('delete','<svg class="ico" aria-hidden="true"><use href="#i-trash-2"/></svg>','문서 삭제', true, true)
   );
 }
 
@@ -3859,20 +3883,20 @@ function openMemberMenu(ev, uid) {
 
   showMenuAt(btn,
     '<div class="rm-label">승인</div>' +
-    it('active','✅','가입 승인', m.status !== 'active') +
-    it('rejected','❌','가입 거절', m.status !== 'rejected') +
-    it('suspended','🚫','이용 정지', m.status !== 'suspended') +
+    it('active','<svg class="ico" aria-hidden="true"><use href="#i-circle-check"/></svg>','가입 승인', m.status !== 'active') +
+    it('rejected','<svg class="ico" aria-hidden="true"><use href="#i-circle-x"/></svg>','가입 거절', m.status !== 'rejected') +
+    it('suspended','<svg class="ico" aria-hidden="true"><use href="#i-ban"/></svg>','이용 정지', m.status !== 'suspended') +
     '<div class="rm-sep"></div><div class="rm-label">비밀번호</div>' +
     '<button class="rm-item" onclick="pwHelp(\'' + uid + '\',\'link\')">' +
-      '<span class="rm-ico">🔗</span>재설정 링크 발급</button>' +
+      '<span class="rm-ico"><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg></span>재설정 링크 발급</button>' +
     '<button class="rm-item" onclick="pwHelp(\'' + uid + '\',\'temp\')">' +
-      '<span class="rm-ico">🔑</span>임시 비밀번호 발급</button>' +
+      '<span class="rm-ico"><svg class="ico" aria-hidden="true"><use href="#i-key-round"/></svg></span>임시 비밀번호 발급</button>' +
     '<div class="rm-sep"></div><div class="rm-label">권한</div>' +
     (m.role === 'admin'
-      ? it('role_user','👤','일반으로 변경', true)
-      : it('role_admin','🛡','관리자로 지정', true)) +
+      ? it('role_user','<svg class="ico" aria-hidden="true"><use href="#i-user"/></svg>','일반으로 변경', true)
+      : it('role_admin','<svg class="ico" aria-hidden="true"><use href="#i-shield-check"/></svg>','관리자로 지정', true)) +
     '<div class="rm-sep"></div>' +
-    it('delete','🗑','회원 삭제', true, true)
+    it('delete','<svg class="ico" aria-hidden="true"><use href="#i-trash-2"/></svg>','회원 삭제', true, true)
   );
 }
 
@@ -3901,9 +3925,9 @@ function openRemind(docId) {
       '<div class="signer-link-info"><div class="sl-name">' + esc(s.name) + '</div>' +
       '<div class="sl-phone" style="font-weight:700;color:var(--navy);">' + esc(fmtPhone(s.phone)) +
         ' <span style="font-weight:400;color:var(--text-muted);">· ' + (s.status === 'viewed' ? '열람함' : '미열람') + '</span></div></div>' +
-      '<button class="btn-alim" data-idx="' + i + '" onclick="sendRemindOne(' + i + ', this)">💬 알림톡</button>' +
+      '<button class="btn-alim" data-idx="' + i + '" onclick="sendRemindOne(' + i + ', this)"><svg class="ico" aria-hidden="true"><use href="#i-message-circle"/></svg> 알림톡</button>' +
     '</div>').join('');
-  document.getElementById('remindAllBtn').textContent = '💬 미서명자 모두에게 알림톡 (' + pending.length + '명)';
+  document.getElementById('remindAllBtn').innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-message-circle"/></svg> 미서명자 모두에게 알림톡 (' + pending.length + '명)';
 
   document.getElementById('remindModal').classList.add('active');
 }
@@ -3958,7 +3982,7 @@ async function sendRemindOne(i, btn) {
     btn.textContent = '✓ 보냄';
     showToast(s.name + ' 님께 리마인드 알림톡을 보냈습니다.', true);
   } catch (e) {
-    btn.disabled = false; btn.textContent = '💬 알림톡';
+    btn.disabled = false; btn.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-message-circle"/></svg> 알림톡';
     showToast(e.message);
   }
 }
@@ -4020,7 +4044,7 @@ function togglePw(id, btn) {
   const el = document.getElementById(id);
   const show = el.type === 'password';
   el.type = show ? 'text' : 'password';
-  btn.textContent = show ? '🙈' : '👁';
+  btn.innerHTML = show ? '<svg class="ico" aria-hidden="true"><use href="#i-eye-off"/></svg>' : '<svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg>';
   btn.style.opacity = show ? '1' : '.55';
 }
 
@@ -4266,9 +4290,9 @@ async function renderInviteNotice() {
   if (!code) { boxes.forEach(b => b.style.display = 'none'); return; }
   const { data } = await sb.rpc('esign_invite_peek', { p_code: code });
   const html = data?.ok
-    ? '🤝 <b>' + esc(data.org_name) + '</b> 팀에서 초대했습니다.<br>' +
+    ? '<svg class="ico" aria-hidden="true"><use href="#i-handshake"/></svg> <b>' + esc(data.org_name) + '</b> 팀에서 초대했습니다.<br>' +
       '가입(또는 로그인)하면 <b>승인 없이 바로</b> 팀에 합류합니다. <span style="color:var(--text-muted);">초대 코드 ' + esc(code) + '</span>'
-    : '⚠️ ' + (INVITE_ERR[data?.error] || '초대 코드를 확인할 수 없습니다.');
+    : '<svg class="ico" aria-hidden="true"><use href="#i-triangle-alert"/></svg> ' + (INVITE_ERR[data?.error] || '초대 코드를 확인할 수 없습니다.');
   boxes.forEach(b => { b.innerHTML = html; b.style.display = ''; });
 }
 
@@ -4328,11 +4352,11 @@ async function routeByProfile() {
   if (!data.approved) {
     const st = data.profile.status;
     const cfg = {
-      pending:   ['⏳','승인 대기 중입니다','가입 신청이 접수되었습니다.<br>관리자 승인 후 서비스를 이용하실 수 있습니다.'],
-      suspended: ['🚫','이용이 정지된 계정입니다','자세한 사항은 관리자에게 문의해주세요.'],
-      rejected:  ['❌','가입이 승인되지 않았습니다','자세한 사항은 관리자에게 문의해주세요.']
-    }[st] || ['⏳','승인 대기 중입니다',''];
-    document.getElementById('pendIcon').textContent = cfg[0];
+      pending:   ['<svg class="ico" aria-hidden="true"><use href="#i-hourglass"/></svg>','승인 대기 중입니다','가입 신청이 접수되었습니다.<br>관리자 승인 후 서비스를 이용하실 수 있습니다.'],
+      suspended: ['<svg class="ico" aria-hidden="true"><use href="#i-ban"/></svg>','이용이 정지된 계정입니다','자세한 사항은 관리자에게 문의해주세요.'],
+      rejected:  ['<svg class="ico" aria-hidden="true"><use href="#i-circle-x"/></svg>','가입이 승인되지 않았습니다','자세한 사항은 관리자에게 문의해주세요.']
+    }[st] || ['<svg class="ico" aria-hidden="true"><use href="#i-hourglass"/></svg>','승인 대기 중입니다',''];
+    document.getElementById('pendIcon').innerHTML = cfg[0];
     document.getElementById('pendTitle').textContent = cfg[1];
     document.getElementById('pendMsg').innerHTML = cfg[2] +
       (state.profile.reject_reason ? '<br><br><b>사유</b><br>' + esc(state.profile.reject_reason) : '');
@@ -4862,7 +4886,7 @@ function renderMembers() {
   if (bulk) {
     const show = pend.length > 1 && (!state.memFilter || state.memFilter === 'pending');
     bulk.style.display = show ? '' : 'none';
-    if (show) bulk.innerHTML = '<span>⏳ 승인 대기 <strong>' + pend.length + '명</strong>이 있습니다.</span>' +
+    if (show) bulk.innerHTML = '<span><svg class="ico" aria-hidden="true"><use href="#i-hourglass"/></svg> 승인 대기 <strong>' + pend.length + '명</strong>이 있습니다.</span>' +
       '<button class="btn-approve" onclick="approveAllPending(this)">대기 ' + pend.length + '명 모두 승인</button>';
   }
 
@@ -5144,8 +5168,8 @@ function renderInstallGuide() {
   box.innerHTML =
     '<div class="inst-hero"><img src="' + icon + '" alt=""><div><b>설치 파일 없이 앱으로 설치</b>' +
       '<span>윈도우 PC는 <b>시작 메뉴 · 바탕화면 · 작업 표시줄</b>에, 휴대폰은 <b>홈 화면</b>에 인투오피스가 생깁니다. 브라우저 주소창 없이 따로 열리고, 항상 최신 버전입니다.</span></div></div>' +
-    (isInstalledApp() ? '<div class="inst-ok">✅ 지금 설치된 앱으로 열려 있습니다.</div>'
-      : installEvt ? '<button type="button" class="inst-go" onclick="doInstall()">💻 지금 이 컴퓨터에 설치하기</button>' : '') +
+    (isInstalledApp() ? '<div class="inst-ok"><svg class="ico" aria-hidden="true"><use href="#i-circle-check"/></svg> 지금 설치된 앱으로 열려 있습니다.</div>'
+      : installEvt ? '<button type="button" class="inst-go" onclick="doInstall()"><svg class="ico" aria-hidden="true"><use href="#i-monitor-down"/></svg> 지금 이 컴퓨터에 설치하기</button>' : '') +
     sec(['chrome'], '윈도우 · 맥 — 크롬 (Chrome)', [
       '크롬에서 <b>intoedu.github.io/into-office</b> 를 엽니다.',
       '주소창 오른쪽 끝의 <b>설치 아이콘(모니터 모양 ⊕)</b>을 누르거나, 오른쪽 위 <b>⋮ 메뉴 → 전송, 저장, 공유 → 페이지를 앱으로 설치</b>를 누릅니다.',
@@ -5167,7 +5191,7 @@ function renderInstallGuide() {
     sec(['ios'], 'iPhone · iPad', [
       '<b>사파리</b>에서 인투오피스를 엽니다.',
       '아래(또는 위)의 <b>공유 버튼(□↑)</b>을 누릅니다.',
-      '<b>홈 화면에 추가</b>를 누릅니다. 아이콘 색은 「🎨 테마」에서 고를 수 있습니다.'
+      '<b>홈 화면에 추가</b>를 누릅니다. 아이콘 색은 「테마」에서 고를 수 있습니다.'
     ]) +
     sec(['android'], '안드로이드 휴대폰', [
       '<b>크롬</b>에서 인투오피스를 엽니다.',
@@ -5225,8 +5249,8 @@ function renderThemePicker() {
   const box = document.getElementById('themeBody');
   if (!box) return;
   const md = curMode();
-  const MODES = [{ k: 'light', name: '☀️ 밝게', sw: ['#ffffff', '#f4f6f9', '#e2e8f0'] }, { k: 'dark', name: '🌙 어둡게', sw: ['#0f141a', '#171d25', '#2a3441'] },
-                 { k: 'auto', name: '🖥 시스템 설정', sw: ['#ffffff', '#171d25', '#0f141a'] }];
+  const MODES = [{ k: 'light', name: '<svg class="ico" aria-hidden="true"><use href="#i-sun"/></svg> 밝게', sw: ['#ffffff', '#f4f6f9', '#e2e8f0'] }, { k: 'dark', name: '<svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg> 어둡게', sw: ['#0f141a', '#171d25', '#2a3441'] },
+                 { k: 'auto', name: '<svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg> 시스템 설정', sw: ['#ffffff', '#171d25', '#0f141a'] }];
   box.innerHTML =
     '<div class="th-sec"><h4>밝기 (다크 모드)</h4><div class="th-opts">' +
       MODES.map(x => '<button type="button" class="th-opt' + (x.k === md ? ' on' : '') + '" onclick="setMode(\'' + x.k + '\')">' +
@@ -5311,7 +5335,7 @@ async function importPeopleFile(e, mode) {
   state.piSel = piDefaultSel();
   const room = piRoom();
   document.getElementById('piAll').checked = true;
-  document.getElementById('piTitle').textContent = mode === 'contacts' ? '📥 엑셀로 주소록에 등록' : '📥 엑셀에서 서명자 불러오기';
+  document.getElementById('piTitle').innerHTML = mode === 'contacts' ? '<svg class="ico" aria-hidden="true"><use href="#i-import"/></svg> 엑셀로 주소록에 등록' : '<svg class="ico" aria-hidden="true"><use href="#i-import"/></svg> 엑셀에서 서명자 불러오기';
   document.getElementById('piSaveWrap').style.display = mode === 'signers' ? '' : 'none';
   document.getElementById('piAllLabel').textContent = mode === 'signers' ? '정상인 사람 앞에서부터 선택 (넣을 수 있는 자리 ' + room + '명)' : '정상인 사람 모두 선택';
   const cnt = st => state.piRows.filter(r => r.st === st).length;
@@ -5397,7 +5421,7 @@ async function openContactPicker() {
   document.getElementById('contactPickModal').classList.add('active');
   if (!items.length) {
     document.getElementById('ctPickList').innerHTML =
-      '<div class="empty-sm">저장된 서명자가 없습니다.<br>「📇 서명자 주소록」 탭에서 추가하거나,<br>이번에 입력한 서명자를 저장해 두세요.</div>';
+      '<div class="empty-sm">저장된 서명자가 없습니다.<br>「서명자 주소록」 탭에서 추가하거나,<br>이번에 입력한 서명자를 저장해 두세요.</div>';
   }
 }
 function closeContactPicker() { document.getElementById('contactPickModal').classList.remove('active'); }
@@ -5806,7 +5830,7 @@ function renderVaultInto(box, items, emptyMsg) {
   box.innerHTML = items.map(it =>
     '<div class="vault-card' + (it.is_default ? ' is-default' : '') + '">' +
       '<div class="vault-thumb"><img src="' + it.image_data + '" alt="' + esc(it.label || '사인') + '"></div>' +
-      '<div class="vault-label">' + esc(it.label || (it.kind === 'stamp' ? '도장' : '사인')) + (it.is_default ? ' ⭐' : '') + '</div>' +
+      '<div class="vault-label">' + esc(it.label || (it.kind === 'stamp' ? '도장' : '사인')) + (it.is_default ? ' <svg class="ico ico-star" aria-hidden="true"><use href="#i-star"/></svg>' : '') + '</div>' +
       '<div class="vault-date">' + fmtLocal(it.created_at) + '</div>' +
       '<div class="vault-acts">' +
         (it.is_default ? '' : '<button class="btn-mini" onclick="vaultSetDefault(\'' + it.id + '\')">기본</button>') +
@@ -6098,7 +6122,7 @@ function renderBulkPartyA() {
       '</div>' +
       '<div class="pa-sig"><span class="pa-label" style="font-size:13px;font-weight:700;color:var(--navy);">갑 서명</span>' +
         '<div class="pa-prev">' + sigPrev + '</div>' +
-        '<button type="button" class="btn-mini primary" onclick="openPartyASign()">✍️ ' + (a.sig ? '다시 서명하기' : '갑 서명하기') + '</button></div>' +
+        '<button type="button" class="btn-mini primary" onclick="openPartyASign()"><svg class="ico" aria-hidden="true"><use href="#i-signature"/></svg> ' + (a.sig ? '다시 서명하기' : '갑 서명하기') + '</button></div>' +
       '<p class="pa-hint">보내기 전에 <b>한 번만 서명</b>하면 <b>모든 문서에 같은 서명</b>이 들어갑니다. 알림톡은 <b>을에게만</b> 가고, 을이 서명하면 문서가 바로 완료됩니다. ' +
         '3단계에서 위쪽 선택 칸으로 <b>갑 서명란 · 을 서명란</b>을 따로 놓으세요.</p>'
       : '');
@@ -6143,8 +6167,8 @@ function openPartyASign() {
   state.paFont = state.paFont || 'sign-ko';
   const nm = bulkPartyAName();
   ov.innerHTML =
-    '<div class="modal" style="max-width:520px;"><div class="modal-header"><h3>✍️ 갑 서명 — ' + esc(nm || '이름을 먼저 정해 주세요') + '</h3></div><div class="modal-body">' +
-      '<div class="pa-tabs">' + [['draw', '✍️ 직접 그리기'], ['typed', '📝 이름 필기체'], ['vault', '📁 보관함 사인 · 도장']].map(([k, l]) =>
+    '<div class="modal" style="max-width:520px;"><div class="modal-header"><h3><svg class="ico" aria-hidden="true"><use href="#i-signature"/></svg> 갑 서명 — ' + esc(nm || '이름을 먼저 정해 주세요') + '</h3></div><div class="modal-body">' +
+      '<div class="pa-tabs">' + [['draw', '<svg class="ico" aria-hidden="true"><use href="#i-signature"/></svg> 직접 그리기'], ['typed', '<svg class="ico" aria-hidden="true"><use href="#i-file-pen-line"/></svg> 이름 필기체'], ['vault', '<svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg> 보관함 사인 · 도장']].map(([k, l]) =>
         '<button type="button" class="' + (state.paTab === k ? 'on' : '') + '" onclick="state.paTab=\'' + k + '\';openPartyASign()">' + l + '</button>').join('') + '</div>' +
       (state.paTab === 'draw' ? '<div class="pa-pad"><canvas id="paCanvas"></canvas></div><p class="pa-hint">아래 칸에 서명을 그려 주세요. <a href="javascript:void(0)" onclick="state.paPad&&state.paPad.clear()">지우기</a></p>'
        : state.paTab === 'typed' ? '<p class="pa-hint" style="margin-top:0;">갑 이름 <b>' + esc(nm) + '</b> 으로 만든 서명 중 하나를 고르세요.</p><div class="pa-fonts">' +
@@ -6222,7 +6246,7 @@ function moveFieldTools(toBulk) {
     : '서명자를 선택한 후 서명란을 추가하세요. 서명자별로 색상이 구분됩니다.';
   const ip = document.getElementById('ipHint');
   if (ip) ip.textContent = (toBulk ? '명단의 서명자마다 받을 정보를' : '위에서 고른 서명자에게 받을 정보를') +
-    ' 눌러 문서에 배치하세요 · ✎ 로 이름 · 필수 여부를 고칠 수 있습니다';
+    ' 눌러 문서에 배치하세요 · <svg class="ico" aria-hidden="true"><use href="#i-pencil"/></svg> 로 이름 · 필수 여부를 고칠 수 있습니다';
 }
 // fresh: 새 문서 — 빈 편집기에 마지막 장 서명란 1개를 미리 놓는다 / 아니면 놓아 둔 것을 다시 그린다
 async function bulkEnterEditor(fresh) {
@@ -6315,8 +6339,8 @@ async function bulkSend() {
       rows.length + '명에게 「' + title + '」 문서를 발송합니다.\n' +
       '서명란 ' + placed.filter(f => f.type === 'signature').length + '개 · 날짜란 ' + placed.filter(f => f.type === 'date').length + '개' +
       (inputs.length ? ' · 기입 항목 ' + inputs.length + '개' : '') + (allowMarks ? ' · 서명자 직접 추가 허용' + (markAreas.length ? ' (영역 ' + markAreas.length + '개 안에서만)' : '') : '') +
-      (afterNote.note || afterNote.link ? '\n📌 서명 후 안내: ' + (afterNote.note ? afterNote.note.slice(0, 40) + (afterNote.note.length > 40 ? '…' : '') : '') + (afterNote.link ? ' 🔗' : '') : '') +
-      '\n\n⏰ 서명 기한: ' + fmtDeadlineKo(deadlineFor('bulk')) + '까지 (보내는 시각부터 ' + dlOpt(state.dlChoice.bulk).label + ')' +
+      (afterNote.note || afterNote.link ? '\n서명 후 안내: ' + (afterNote.note ? afterNote.note.slice(0, 40) + (afterNote.note.length > 40 ? '…' : '') : '') + (afterNote.link ? ' (링크 포함)' : '') : '') +
+      '\n\n서명 기한: ' + fmtDeadlineKo(deadlineFor('bulk')) + '까지 (보내는 시각부터 ' + dlOpt(state.dlChoice.bulk).label + ')' +
       '\n\n계속하시겠습니까?')) return;
 
   const btn = document.getElementById('bulkSendBtn');
@@ -6373,7 +6397,7 @@ async function bulkSend() {
     if (ex.fail) warn += (warn ? '\n' : '') + '기입 항목 · 직접 추가 · 서명 후 안내 설정을 ' + ex.fail + '건에 적용하지 못했습니다.';
 
     showBulkResult(data, title, !!code);
-    if (!warn || confirm('⚠️ ' + warn + '\n\n[확인] 그래도 알림톡 보내기\n[취소] 보내지 않기 (서명 링크는 결과 창에서 직접 전달)')) {
+    if (!warn || confirm(warn + '\n\n[확인] 그래도 알림톡 보내기\n[취소] 보내지 않기 (서명 링크는 결과 창에서 직접 전달)')) {
       sendAlimtalk('request', items.map(i => i.document_id), { verbose: true });
     }
     bulkReset(false);
@@ -6381,7 +6405,7 @@ async function bulkSend() {
   } catch (e) {
     showToast('발송 중 오류: ' + e.message);
   } finally {
-    btn.disabled = false; btn.textContent = '📮 대량발송';
+    btn.disabled = false; btn.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-mails"/></svg> 대량발송';
   }
 }
 
@@ -6436,8 +6460,8 @@ function showBulkResult(data, title, hasCode) {
     '<strong style="color:#047857;">' + data.count + '건의 문서가 생성되었습니다.</strong>' +
     '<p style="font-size:12.5px;color:var(--text-secondary);margin-top:6px;line-height:1.7;">' +
     esc(title) + ' · 서명자마다 개별 문서와 링크가 발급되었습니다.' +
-    (hasCode ? '<br>🔐 접근 암호가 설정되어 있습니다. 알림톡에는 암호가 담기지 않으니 <strong>전화나 별도 문자로 직접</strong> 서명자에게 알려주세요.' : '') +
-    '<br>🔒 서명 링크는 <b>각 서명자 본인에게 알림톡으로만</b> 전달됩니다. 다른 사람이 대신 서명하지 못하도록 요청자 화면에는 링크를 보여 주지 않습니다.</p></div>';
+    (hasCode ? '<br><svg class="ico" aria-hidden="true"><use href="#i-lock-keyhole"/></svg> 접근 암호가 설정되어 있습니다. 알림톡에는 암호가 담기지 않으니 <strong>전화나 별도 문자로 직접</strong> 서명자에게 알려주세요.' : '') +
+    '<br><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg> 서명 링크는 <b>각 서명자 본인에게 알림톡으로만</b> 전달됩니다. 다른 사람이 대신 서명하지 못하도록 요청자 화면에는 링크를 보여 주지 않습니다.</p></div>';
 
   document.getElementById('bulkResultTable').innerHTML =
     '<thead><tr><th style="width:40px;">#</th><th>이름</th><th>연락처</th></tr></thead><tbody>' +
@@ -6478,7 +6502,7 @@ async function loadBulkBatches() {
     box.innerHTML = '<div class="empty-sm">아직 대량발송 기록이 없습니다.</div>';
     return;
   }
-  box.innerHTML = '<h4 class="vault-head" style="margin-top:24px;">📂 대량발송 문서함</h4>' +
+  box.innerHTML = '<h4 class="vault-head" style="margin-top:24px;"><svg class="ico" aria-hidden="true"><use href="#i-folder-open"/></svg> 대량발송 문서함</h4>' +
     batches.map(b =>
       '<div class="batch-card">' +
         '<div class="batch-top">' +
@@ -6505,7 +6529,7 @@ async function openBatch(id) {
   const items = data?.ok ? (data.items || []) : [];
   const base = signLinkBase();
   const st = { waiting: '대기', complete: '완료', cancelled: '취소', expired: '만료', scheduled: '예약' };
-  box.innerHTML = '<div style="margin-top:12px;"><button class="btn-mini" onclick="openExtend(null,\'' + id + '\')">⏰ 이 묶음의 서명 기한 연장</button></div>' +
+  box.innerHTML = '<div style="margin-top:12px;"><button class="btn-mini" onclick="openExtend(null,\'' + id + '\')"><svg class="ico" aria-hidden="true"><use href="#i-alarm-clock"/></svg> 이 묶음의 서명 기한 연장</button></div>' +
     '<div class="bulk-table-wrap" style="margin-top:10px;"><table class="bulk-table">' +
     '<thead><tr><th>이름</th><th>연락처</th><th>상태</th><th>서명일시</th></tr></thead><tbody>' +
     items.map(it =>
@@ -6543,21 +6567,21 @@ function submitAccessCode() {
 // 문서 템플릿
 // ============================================================
 const TPL_CAT = {
-  hr:      ['인사 · 노무',   'cat-hr',      '👔'],
-  contract:['계약 · 거래',   'cat-contract','🤝'],
-  edu:     ['교육 · 학원',   'cat-edu',     '🎓'],
-  study:   ['유학 · 해외',   'cat-study',   '✈️'],
-  group:   ['단체 · 비영리', 'cat-group',   '🏛️'],
-  privacy: ['개인정보 · 동의','cat-privacy', '🔐'],
-  estate:  ['부동산 · 임대', 'cat-estate',  '🏢'],
-  office:  ['일반 사무',     'cat-office',  '📁']
+  hr:      ['인사 · 노무',   'cat-hr',      'briefcase-business'],
+  contract:['계약 · 거래',   'cat-contract','handshake'],
+  edu:     ['교육 · 학원',   'cat-edu',     'graduation-cap'],
+  study:   ['유학 · 해외',   'cat-study',   'plane'],
+  group:   ['단체 · 비영리', 'cat-group',   'landmark'],
+  privacy: ['개인정보 · 동의','cat-privacy', 'lock-keyhole'],
+  estate:  ['부동산 · 임대', 'cat-estate',  'building-2'],
+  office:  ['일반 사무',     'cat-office',  'folder']
 };
 
 const TEMPLATES = [
 
 // ===== 인사 · 노무 =====
 {
-  id: 'hr-labor-regular', cat: 'hr', icon: '📄',
+  id: 'hr-labor-regular', cat: 'hr', icon: 'file-text',
   title: '표준 근로계약서 (정규직)',
   desc: '기간의 정함이 없는 근로자를 채용할 때 사용하는 기본 계약서입니다. 근로기준법 제17조 필수 명시사항을 모두 포함합니다.',
   tags: ['근로기준법', '정규직', '필수서류'],
@@ -6627,7 +6651,7 @@ const TEMPLATES = [
 },
 
 {
-  id: 'hr-labor-fixed', cat: 'hr', icon: '📄',
+  id: 'hr-labor-fixed', cat: 'hr', icon: 'file-text',
   title: '표준 근로계약서 (기간제 · 단시간)',
   desc: '계약직 또는 파트타임 근로자를 채용할 때 사용합니다. 계약기간과 요일별 근로시간을 명확히 정하는 양식입니다.',
   tags: ['계약직', '아르바이트', '단시간'],
@@ -6695,7 +6719,7 @@ const TEMPLATES = [
 },
 
 {
-  id: 'hr-nda', cat: 'hr', icon: '🔒',
+  id: 'hr-nda', cat: 'hr', icon: 'lock',
   title: '비밀유지 서약서 (NDA)',
   desc: '임직원이나 협력업체가 업무상 알게 된 정보를 외부에 유출하지 않도록 서약받는 문서입니다. 입사 시 함께 받아두는 것이 좋습니다.',
   tags: ['NDA', '보안', '입사서류'],
@@ -6747,7 +6771,7 @@ const TEMPLATES = [
 },
 
 {
-  id: 'hr-cert', cat: 'hr', icon: '🏷️',
+  id: 'hr-cert', cat: 'hr', icon: 'tag',
   title: '재직증명서',
   desc: '직원이 대출, 비자, 이직 등을 위해 요청할 때 발급하는 증명서입니다. 용도를 기재해 발급하면 오남용을 줄일 수 있습니다.',
   tags: ['증명서', '발급'],
@@ -6783,7 +6807,7 @@ const TEMPLATES = [
 },
 
 {
-  id: 'hr-resign', cat: 'hr', icon: '📤',
+  id: 'hr-resign', cat: 'hr', icon: 'upload',
   title: '사직서',
   desc: '근로자가 자발적으로 퇴사할 때 제출하는 문서입니다. 사직일과 사유를 명확히 남겨 분쟁을 예방합니다.',
   tags: ['퇴사', '인사'],
@@ -6816,7 +6840,7 @@ const TEMPLATES = [
 },
 
 {
-  id: 'hr-sexcrime', cat: 'hr', icon: '🛡️',
+  id: 'hr-sexcrime', cat: 'hr', icon: 'shield-check',
   title: '성범죄 경력 조회 동의서',
   desc: '학원·교습소·아동청소년 관련 기관은 종사자의 성범죄 경력 조회가 법적 의무입니다. 채용 전 반드시 받아야 하는 동의서입니다.',
   tags: ['법정필수', '성범죄경력', '채용'],
@@ -6870,7 +6894,7 @@ const TEMPLATES = [
 [                    ] 귀중`
 },
 {
-  id: 'hr-childabuse', cat: 'hr', icon: '🧒',
+  id: 'hr-childabuse', cat: 'hr', icon: 'baby',
   title: '아동학대 관련 범죄 전력 조회 동의서',
   desc: '아동 관련 기관 종사자에게 별도로 받아야 하는 조회 동의서입니다. 성범죄 경력 조회와 근거 법령이 다르므로 따로 받습니다.',
   tags: ['법정필수', '아동학대', '채용'],
@@ -6919,7 +6943,7 @@ const TEMPLATES = [
 [                    ] 귀중`
 },
 {
-  id: 'hr-applicant', cat: 'hr', icon: '📥',
+  id: 'hr-applicant', cat: 'hr', icon: 'inbox',
   title: '채용 지원자 개인정보 수집 · 이용 동의서',
   desc: '이력서를 받는 순간 개인정보 처리가 시작됩니다. 지원자에게 받아야 하는 동의서이며 불합격자 정보의 파기 기준을 함께 정합니다.',
   tags: ['채용', '개인정보', '지원자'],
@@ -6980,7 +7004,7 @@ const TEMPLATES = [
 [                    ] 귀중`
 },
 {
-  id: 'hr-security', cat: 'hr', icon: '🔏',
+  id: 'hr-security', cat: 'hr', icon: 'file-lock',
   title: '임직원 비밀유지 및 개인정보보호 서약서',
   desc: '재직 중 취급하는 고객·학생 정보의 보호 의무를 명확히 하는 서약서입니다. 개인정보 유출 사고 시 책임 소재의 근거가 됩니다.',
   tags: ['보안서약', '개인정보', '재직자'],
@@ -7030,7 +7054,7 @@ const TEMPLATES = [
 [                    ] 귀중`
 },
 {
-  id: 'hr-exit', cat: 'hr', icon: '📦',
+  id: 'hr-exit', cat: 'hr', icon: 'package',
   title: '퇴직자 보안 서약 및 자산 반납 확인서',
   desc: '퇴직 시 계정 회수와 물품 반납을 한 장으로 정리합니다. 반납 누락과 퇴직 후 정보 유출 분쟁을 예방합니다.',
   tags: ['퇴직', '보안', '자산반납'],
@@ -7094,7 +7118,7 @@ const TEMPLATES = [
 확 인 자: [              ]  (서명 또는 인)   직위 [            ]`
 },
 {
-  id: 'hr-overtime', cat: 'hr', icon: '🕘',
+  id: 'hr-overtime', cat: 'hr', icon: 'clock-9',
   title: '연장 · 야간 · 휴일근로 동의서',
   desc: '법정 근로시간을 넘겨 일하게 하려면 근로자의 동의가 필요합니다. 특히 야간과 휴일근로는 별도 동의가 요구됩니다.',
   tags: ['근로기준법', '연장근로', '야간근로'],
@@ -7148,7 +7172,7 @@ const TEMPLATES = [
 },
 // ===== 계약 · 거래 =====
 {
-  id: 'ct-service', cat: 'contract', icon: '🤝',
+  id: 'ct-service', cat: 'contract', icon: 'handshake',
   title: '용역 계약서',
   desc: '외부 업체나 개인에게 업무를 맡길 때 사용하는 기본 계약서입니다. 대금 지급 조건과 검수 절차를 명확히 규정합니다.',
   tags: ['용역', '외주', '표준계약'],
@@ -7234,7 +7258,7 @@ const TEMPLATES = [
 },
 
 {
-  id: 'ct-supply', cat: 'contract', icon: '📦',
+  id: 'ct-supply', cat: 'contract', icon: 'package',
   title: '물품 공급 계약서',
   desc: '제품이나 자재를 정기적으로 납품받을 때 사용합니다. 납품 조건, 검수, 반품 기준을 담고 있습니다.',
   tags: ['납품', '거래처', '공급'],
@@ -7307,7 +7331,7 @@ const TEMPLATES = [
 },
 
 {
-  id: 'ct-freelance', cat: 'contract', icon: '💻',
+  id: 'ct-freelance', cat: 'contract', icon: 'laptop',
   title: '프리랜서 계약서',
   desc: '개인 사업자나 프리랜서에게 일을 맡길 때 사용합니다. 근로자가 아님을 명확히 하여 분쟁을 예방하는 조항을 포함합니다.',
   tags: ['프리랜서', '외주', '3.3%'],
@@ -7379,7 +7403,7 @@ const TEMPLATES = [
 },
 
 {
-  id: 'ct-agency', cat: 'contract', icon: '🧾',
+  id: 'ct-agency', cat: 'contract', icon: 'receipt',
   title: '업무 위탁 계약서',
   desc: '회계, 마케팅, 시설관리 등 특정 업무를 지속적으로 위탁할 때 사용합니다. 월 정액 대금 구조에 맞춘 양식입니다.',
   tags: ['위탁', '아웃소싱', '월정액'],
@@ -7449,7 +7473,7 @@ const TEMPLATES = [
 
 // ===== 교육 · 학원 =====
 {
-  id: 'ed-enroll', cat: 'edu', icon: '📝',
+  id: 'ed-enroll', cat: 'edu', icon: 'file-pen-line',
   title: '수강 신청서 및 환불 동의서',
   desc: '학원·교습소에서 수강생을 등록할 때 사용합니다. 학원법 시행령에 따른 환불 기준을 함께 안내하는 양식입니다.',
   tags: ['학원', '수강등록', '환불규정'],
@@ -7511,7 +7535,7 @@ const TEMPLATES = [
 },
 
 {
-  id: 'ed-fieldtrip', cat: 'edu', icon: '🚌',
+  id: 'ed-fieldtrip', cat: 'edu', icon: 'bus',
   title: '현장학습 참가 동의서',
   desc: '교외 활동이나 캠프에 학생을 참여시킬 때 보호자 동의를 받는 문서입니다. 건강 정보와 비상연락망을 함께 확보합니다.',
   tags: ['현장학습', '보호자동의', '안전'],
@@ -7566,7 +7590,7 @@ const TEMPLATES = [
 },
 
 {
-  id: 'ed-portrait', cat: 'edu', icon: '📸',
+  id: 'ed-portrait', cat: 'edu', icon: 'camera',
   title: '초상권 활용 동의서',
   desc: '수업 사진, 후기 영상, 홍보물에 참가자의 얼굴을 사용할 때 반드시 받아야 하는 동의서입니다.',
   tags: ['초상권', '홍보', '사진'],
@@ -7619,7 +7643,7 @@ const TEMPLATES = [
 },
 
 {
-  id: 'ed-under14', cat: 'edu', icon: '🧒',
+  id: 'ed-under14', cat: 'edu', icon: 'baby',
   title: '만 14세 미만 법정대리인 동의서',
   desc: '만 14세 미만 아동의 개인정보를 처리하려면 법정대리인 동의가 반드시 필요합니다. 초·중등 대상 학원·기관의 필수 서류입니다.',
   tags: ['만14세미만', '법정대리인', '개인정보보호법'],
@@ -7691,7 +7715,7 @@ const TEMPLATES = [
 [                    ] 귀중`
 },
 {
-  id: 'ed-bus', cat: 'edu', icon: '🚐',
+  id: 'ed-bus', cat: 'edu', icon: 'bus-front',
   title: '통학 차량 운행 이용 동의서',
   desc: '학원 통학 차량을 이용하는 학생의 승하차 지점과 안전 수칙, 비상 연락 체계를 정리하는 문서입니다.',
   tags: ['통학차량', '어린이통학버스', '안전'],
@@ -7761,7 +7785,7 @@ const TEMPLATES = [
 [                    ] 귀중`
 },
 {
-  id: 'ed-safety', cat: 'edu', icon: '🛡️',
+  id: 'ed-safety', cat: 'edu', icon: 'shield-check',
   title: '학원 안전공제 가입 안내 및 동의서',
   desc: '학원 내 사고에 대비한 공제 가입 사실을 안내하고 보호자 확인을 받는 문서입니다. 보상 범위를 미리 알려 분쟁을 줄입니다.',
   tags: ['학원법', '안전공제', '보상'],
@@ -7825,7 +7849,7 @@ const TEMPLATES = [
 [                    ] 귀중`
 },
 {
-  id: 'ed-record', cat: 'edu', icon: '📊',
+  id: 'ed-record', cat: 'edu', icon: 'chart-column',
   title: '학습 데이터 · 성적 정보 활용 동의서',
   desc: '성적 게시, 상담 자료 활용, 학습 이력 분석 등 성적 정보를 어디까지 쓸지 정하는 동의서입니다.',
   tags: ['성적', '학습데이터', '개인정보'],
@@ -7890,7 +7914,7 @@ const TEMPLATES = [
 [                    ] 귀중`
 },
 {
-  id: 'ed-attend', cat: 'edu', icon: '📋',
+  id: 'ed-attend', cat: 'edu', icon: 'clipboard-list',
   title: '출결 확인서 (결석 · 조퇴)',
   desc: '학생의 결석·조퇴·지각 사유를 보호자가 확인하는 간단한 양식입니다. 반복되는 출결 분쟁을 기록으로 남깁니다.',
   tags: ['출결', '결석', '보호자확인'],
@@ -7947,7 +7971,7 @@ const TEMPLATES = [
 },
 // ===== 개인정보 · 동의 =====
 {
-  id: 'pv-collect', cat: 'privacy', icon: '🔐',
+  id: 'pv-collect', cat: 'privacy', icon: 'lock-keyhole',
   title: '개인정보 수집 · 이용 동의서',
   desc: '고객이나 회원의 정보를 받을 때 반드시 필요한 기본 동의서입니다. 개인정보 보호법 제15조 고지사항을 갖추고 있습니다.',
   tags: ['개인정보보호법', '필수', '동의'],
@@ -8008,7 +8032,7 @@ const TEMPLATES = [
 },
 
 {
-  id: 'pv-third', cat: 'privacy', icon: '🔗',
+  id: 'pv-third', cat: 'privacy', icon: 'link',
   title: '개인정보 제3자 제공 동의서',
   desc: '협력사나 제휴사에 고객 정보를 전달해야 할 때 별도로 받아야 하는 동의서입니다. 제공받는 자를 명시해야 합니다.',
   tags: ['제3자제공', '제휴', '동의'],
@@ -8053,7 +8077,7 @@ const TEMPLATES = [
 },
 
 {
-  id: 'pv-marketing', cat: 'privacy', icon: '📢',
+  id: 'pv-marketing', cat: 'privacy', icon: 'megaphone',
   title: '광고성 정보 수신 동의서',
   desc: '문자, 이메일, 카카오톡으로 홍보 메시지를 보내려면 반드시 받아야 하는 동의서입니다. 정보통신망법 기준을 반영했습니다.',
   tags: ['마케팅', '정보통신망법', '수신동의'],
@@ -8102,7 +8126,7 @@ const TEMPLATES = [
 },
 
 {
-  id: 'pv-cctv', cat: 'privacy', icon: '📹',
+  id: 'pv-cctv', cat: 'privacy', icon: 'cctv',
   title: 'CCTV 설치 · 운영 안내 및 동의서',
   desc: '학원·시설에 CCTV를 두면 안내판 게시와 운영 방침 공개가 필요합니다. 촬영 대상자에게 안내하는 문서입니다.',
   tags: ['CCTV', '영상정보', '개인정보'],
@@ -8163,7 +8187,7 @@ const TEMPLATES = [
 [                    ] 귀중`
 },
 {
-  id: 'pv-consign', cat: 'privacy', icon: '🤝',
+  id: 'pv-consign', cat: 'privacy', icon: 'handshake',
   title: '개인정보 처리 위탁 계약서',
   desc: '외부 업체에 학생·고객 정보를 넘겨 일을 맡길 때 법적으로 반드시 체결해야 하는 계약서입니다.',
   tags: ['법정필수', '위탁', '개인정보'],
@@ -8230,7 +8254,7 @@ const TEMPLATES = [
 },
 // ===== 부동산 · 임대 =====
 {
-  id: 'es-office', cat: 'estate', icon: '🏢',
+  id: 'es-office', cat: 'estate', icon: 'building-2',
   title: '사무실 임대차 계약서',
   desc: '사무실이나 상가를 임차할 때 사용하는 계약서입니다. 보증금, 월세, 관리비, 원상복구 조건을 담고 있습니다.',
   tags: ['임대차', '사무실', '상가'],
@@ -8310,7 +8334,7 @@ const TEMPLATES = [
 
 // ===== 일반 사무 =====
 {
-  id: 'of-quote', cat: 'office', icon: '💰',
+  id: 'of-quote', cat: 'office', icon: 'coins',
   title: '견적서',
   desc: '거래처에 금액을 제안할 때 사용하는 표준 양식입니다. 유효기간과 부가세 기준을 명시해 오해를 줄입니다.',
   tags: ['영업', '견적', '거래'],
@@ -8357,7 +8381,7 @@ const TEMPLATES = [
 },
 
 {
-  id: 'of-expense', cat: 'office', icon: '🧾',
+  id: 'of-expense', cat: 'office', icon: 'receipt',
   title: '지출결의서',
   desc: '회사 자금을 집행하기 전 결재를 받는 문서입니다. 증빙 첨부 항목을 체크하도록 구성했습니다.',
   tags: ['회계', '결재', '지출'],
@@ -8414,7 +8438,7 @@ const TEMPLATES = [
 },
 
 {
-  id: 'of-minutes', cat: 'office', icon: '🗒️',
+  id: 'of-minutes', cat: 'office', icon: 'notepad-text',
   title: '회의록',
   desc: '회의 결과와 담당자별 실행 항목을 정리하는 양식입니다. 결정사항과 후속조치를 분리해 기록합니다.',
   tags: ['회의', '기록', '업무'],
@@ -8476,7 +8500,7 @@ const TEMPLATES = [
 },
 
 {
-  id: 'of-pledge', cat: 'office', icon: '✍️',
+  id: 'of-pledge', cat: 'office', icon: 'signature',
   title: '각서 (확약서)',
   desc: '특정 사실을 확인하거나 이행을 약속받을 때 사용하는 문서입니다. 채무 변제, 손해 배상 약정 등에 활용합니다.',
   tags: ['각서', '확약', '합의'],
@@ -8528,7 +8552,7 @@ const TEMPLATES = [
 [                    ] 귀하`
 },
 {
-  id: 'ed-medicine', cat: 'edu', icon: '💊',
+  id: 'ed-medicine', cat: 'edu', icon: 'pill',
   title: '투약 의뢰서 및 응급처치 동의서',
   desc: '학원·캠프에서 학생에게 약을 먹이거나 응급 상황이 생겼을 때 필요한 문서입니다. 보호자 지시 없이 투약하면 분쟁이 됩니다.',
   tags: ['투약', '응급처치', '보호자동의'],
@@ -8598,7 +8622,7 @@ const TEMPLATES = [
 },
 // ===== 유학 · 해외 =====
 {
-  id: 'st-agency', cat: 'study', icon: '✈️',
+  id: 'st-agency', cat: 'study', icon: 'plane',
   title: '유학 상담 · 수속 대행 계약서',
   desc: '유학원이 학생·보호자와 수속 대행 범위와 수수료를 정할 때 사용합니다. 업무 범위와 환불 기준을 명확히 하여 분쟁을 예방합니다.',
   tags: ['유학원', '수속대행', '수수료'],
@@ -8686,7 +8710,7 @@ const TEMPLATES = [
 보 호 자: [              ]  (서명 또는 인)   관계: [        ]`
 },
 {
-  id: 'st-overseas', cat: 'study', icon: '🌐',
+  id: 'st-overseas', cat: 'study', icon: 'globe',
   title: '해외 개인정보 이전 동의서',
   desc: '학생 정보를 해외 학교·기관에 보내려면 반드시 별도로 받아야 하는 동의서입니다. 개인정보보호법상 국외 이전 고지사항을 갖추고 있습니다.',
   tags: ['국외이전', '개인정보보호법', '유학원필수'],
@@ -8763,7 +8787,7 @@ const TEMPLATES = [
 [                    ] 귀중`
 },
 {
-  id: 'st-minor', cat: 'study', icon: '🛫',
+  id: 'st-minor', cat: 'study', icon: 'plane-takeoff',
   title: '미성년자 단독 출국 보호자 동의서',
   desc: '미성년 학생이 보호자 없이 출국할 때 항공사와 출입국 심사에 제출하는 동의서입니다. 현지 보호자 지정 항목을 포함합니다.',
   tags: ['미성년자', '단독출국', '보호자동의'],
@@ -8838,7 +8862,7 @@ const TEMPLATES = [
 첨부: 가족관계증명서 1부, 법정대리인 신분증 사본 1부`
 },
 {
-  id: 'st-homestay', cat: 'study', icon: '🏠',
+  id: 'st-homestay', cat: 'study', icon: 'house',
   title: '홈스테이 · 기숙사 이용 동의서',
   desc: '해외 숙소 배정 시 생활 규칙과 사고 발생 시 연락 체계를 정리하는 문서입니다. 조기 퇴소 시 비용 처리 기준을 포함합니다.',
   tags: ['홈스테이', '기숙사', '유학생활'],
@@ -8903,7 +8927,7 @@ const TEMPLATES = [
 [                    ] 귀중`
 },
 {
-  id: 'st-payment', cat: 'study', icon: '💱',
+  id: 'st-payment', cat: 'study', icon: 'hand-coins',
   title: '유학 비용 납부 및 환불 동의서',
   desc: '학비·수수료의 납부 일정과 환율 변동, 중도 포기 시 처리 기준을 미리 정하는 문서입니다. 금전 분쟁 예방에 효과적입니다.',
   tags: ['유학비용', '환불', '환율'],
@@ -8970,7 +8994,7 @@ const TEMPLATES = [
 [                    ] 귀중`
 },
 {
-  id: 'st-proxy', cat: 'study', icon: '📜',
+  id: 'st-proxy', cat: 'study', icon: 'scroll-text',
   title: '서류 발급 및 대리 제출 위임장',
   desc: '재정보증서, 성적증명서 등을 대신 발급받거나 제출할 때 사용하는 위임장입니다. 위임 범위와 기간을 한정해 오남용을 막습니다.',
   tags: ['위임장', '서류발급', '대리제출'],
@@ -9035,7 +9059,7 @@ const TEMPLATES = [
 첨부: 위임인 신분증 사본 1부, 수임인 신분증 사본 1부`
 },
 {
-  id: 'of-lend', cat: 'office', icon: '📚',
+  id: 'of-lend', cat: 'office', icon: 'book-open',
   title: '물품 · 교재 대여 및 반납 확인서',
   desc: '태블릿, 교재, 장비를 빌려줄 때 사용합니다. 분실·파손 시 책임 기준을 미리 정해 분쟁을 막습니다.',
   tags: ['대여', '반납', '물품관리'],
@@ -9105,7 +9129,7 @@ const TEMPLATES = [
 },
 // ===== 단체 · 비영리 =====
 {
-  id: 'gr-event', cat: 'group', icon: '🎪',
+  id: 'gr-event', cat: 'group', icon: 'tent',
   title: '행사 참가 동의서 (건강정보 · 비상연락)',
   desc: '수련회, 캠프, 워크숍 등 숙박을 동반한 행사에 참가자를 받을 때 사용합니다. 건강 정보와 응급 조치 위임을 함께 확보합니다.',
   tags: ['행사', '수련회', '캠프', '비상연락'],
@@ -9191,7 +9215,7 @@ const TEMPLATES = [
 [                    ] 귀중`
 },
 {
-  id: 'gr-vehicle', cat: 'group', icon: '🚗',
+  id: 'gr-vehicle', cat: 'group', icon: 'car-front',
   title: '차량 운행 및 동승 동의서',
   desc: '단체 행사에서 자원봉사 운전자의 차량에 동승할 때 사용합니다. 보험 확인과 책임 범위를 미리 정리합니다.',
   tags: ['차량', '동승', '자원봉사'],
@@ -9266,7 +9290,7 @@ const TEMPLATES = [
 보 호 자: [              ]  (서명 또는 인)   관계: [        ]`
 },
 {
-  id: 'gr-volunteer', cat: 'group', icon: '🤲',
+  id: 'gr-volunteer', cat: 'group', icon: 'hand-heart',
   title: '봉사자 서약서 및 아동 · 청소년 보호 서약',
   desc: '미성년자를 대상으로 활동하는 봉사자·교사에게 받는 서약서입니다. 아동 보호 의무와 신고 의무를 명시합니다.',
   tags: ['봉사자', '아동보호', '서약서'],
@@ -9338,7 +9362,7 @@ const TEMPLATES = [
 [                    ] 귀중`
 },
 {
-  id: 'gr-venue', cat: 'group', icon: '🏛️',
+  id: 'gr-venue', cat: 'group', icon: 'landmark',
   title: '시설 대관 신청 및 이용 서약서',
   desc: '단체 공간을 외부에 빌려줄 때 사용합니다. 원상복구와 손해배상 기준을 명확히 하여 분쟁을 예방합니다.',
   tags: ['대관', '시설이용', '원상복구'],
@@ -9448,18 +9472,18 @@ function renderTemplates() {
     return;
   }
   grid.innerHTML = list.map(t => {
-    const c = TPL_CAT[t.cat] || ['기타', 'cat-etc', '📄'];
+    const c = TPL_CAT[t.cat] || ['기타', 'cat-etc', 'file-text'];
     return '<div class="tpl-card">' +
       '<div class="tpl-top">' +
-        '<span class="tpl-icon">' + t.icon + '</span>' +
+        '<span class="tpl-icon">' + ic(t.icon) + '</span>' +
         '<span class="tpl-name">' + esc(t.title) + '</span>' +
       '</div>' +
-      '<div><span class="post-cat ' + c[1] + '">' + c[2] + ' ' + esc(c[0]) + '</span></div>' +
+      '<div><span class="post-cat ' + c[1] + '">' + ic(c[2]) + ' ' + esc(c[0]) + '</span></div>' +
       '<div class="tpl-desc">' + esc(t.desc) + '</div>' +
       '<div class="tpl-tags">' + t.tags.map(g => '<span class="tpl-tag">#' + esc(g) + '</span>').join('') + '</div>' +
       '<div class="tpl-actions">' +
-        '<button class="btn-mini" onclick="openTpl(\'' + t.id + '\')">👁 미리보기</button>' +
-        '<button class="btn-mini primary" onclick="tplDownload(\'' + t.id + '\')">⬇ 워드 다운로드</button>' +
+        '<button class="btn-mini" onclick="openTpl(\'' + t.id + '\')"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg> 미리보기</button>' +
+        '<button class="btn-mini primary" onclick="tplDownload(\'' + t.id + '\')"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg> 워드 다운로드</button>' +
       '</div>' +
     '</div>';
   }).join('');
@@ -9623,7 +9647,7 @@ async function loadNotices() {
     const [cl, cc] = NOTICE_CAT[n.category] || ['기타','cat-etc'];
     return '<div class="post">' +
       '<div class="post-top">' +
-        (n.pinned ? '<span class="post-pin">📌</span>' : '') +
+        (n.pinned ? '<span class="post-pin"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg></span>' : '') +
         '<span class="post-cat ' + cc + '">' + cl + '</span>' +
         '<span class="post-title">' + esc(n.title) + '</span>' +
         (!n.published ? '<span class="post-cat cat-etc">비공개</span>' : '') +
@@ -10421,7 +10445,7 @@ function formatDate(d) {
 // ============================================================
 const LEGAL_EFFECTIVE = '2026년 9월 3일';
 
-// 🔴 카카오 비즈니스 심사가 「약관 · 개인정보처리방침에 사업자 정보 기재」를 요구합니다.
+// ※ 카카오 비즈니스 심사가 「약관 · 개인정보처리방침에 사업자 정보 기재」를 요구합니다.
 //    세 문서 끝에 모두 이 블록이 붙습니다. 사업자등록증 기재 내용 기준이니 지우지 마세요.
 const LEGAL_BIZ_INFO = `
 <h3>사업자 정보</h3>
@@ -10742,12 +10766,12 @@ function renderLandingForms(cat) {
     cats.map(c => {
       const n = TEMPLATES.filter(t => t.cat === c).length;
       return '<button class="lp-tab' + (cat === c ? ' active' : '') + '" onclick="renderLandingForms(\'' + c + '\')">' +
-             TPL_CAT[c][2] + ' ' + TPL_CAT[c][0] + ' ' + n + '</button>';
+             ic(TPL_CAT[c][2]) + ' ' + TPL_CAT[c][0] + ' ' + n + '</button>';
     }).join('');
 
   const rows = cat ? TEMPLATES.filter(t => t.cat === cat) : TEMPLATES;
   list.innerHTML = rows.map(t =>
-    '<div class="lp-form-item"><span class="fi">' + t.icon + '</span><div>' +
+    '<div class="lp-form-item"><span class="fi">' + ic(t.icon) + '</span><div>' +
     '<div class="ft">' + esc(t.title) + '</div>' +
     '<div class="fc">' + TPL_CAT[t.cat][0] + '</div></div></div>'
   ).join('');
@@ -10798,7 +10822,7 @@ function renderRetentionBanner() {
     const d = r.days_left;
     el.className = 'ret-banner ' + (d <= 7 ? 'danger' : 'warn');
     el.innerHTML =
-      '⚠️ 이용이 종료되어 <b>' + d + '일 후 모든 문서가 영구 삭제</b>됩니다. ' +
+      '<svg class="ico" aria-hidden="true"><use href="#i-triangle-alert"/></svg> 이용이 종료되어 <b>' + d + '일 후 모든 문서가 영구 삭제</b>됩니다. ' +
       '(삭제 예정 ' + new Date(r.purge_at).toLocaleDateString('ko-KR') + ')<br>' +
       '필요한 문서는 그 전에 내려받아 주세요. 다시 결제하시면 문서가 그대로 복구됩니다.' +
       '<div class="rb-act"><button class="btn-mini" onclick="switchView(\'plan\')">요금제 보기</button></div>';
@@ -10845,7 +10869,7 @@ async function loadPlan() {
   box.innerHTML =
     '<div class="usage-wrap">' +
       '<div class="usage-top">' +
-        '<div><div class="usage-plan">' + (org.kind === 'personal' ? '👤 ' : '🏢 ') + esc(p.name || '-') +
+        '<div><div class="usage-plan">' + (org.kind === 'personal' ? '<svg class="ico" aria-hidden="true"><use href="#i-user"/></svg> ' : '<svg class="ico" aria-hidden="true"><use href="#i-building-2"/></svg> ') + esc(p.name || '-') +
           '<span class="badge">' + (yearly ? '연 결제' : '월 결제') + '</span>' +
           '<span class="st-pill st-' + esc(org.status) + '" style="margin-left:6px;">' +
             (ORG_STATUS_KO[org.status] || org.status) + '</span></div>' +
@@ -11168,8 +11192,8 @@ function renderPayForm(boxId) {
   if (!box) return;
   const cfg = state.payCfg || {};
   const methods = [];
-  if (cfg.card) methods.push(['card', '💳 카드 결제', '결제가 끝나는 즉시 이용이 시작됩니다']);
-  if (cfg.transfer) methods.push(['transfer', '🏦 계좌이체', '입금이 확인되면 자동으로 시작되고 알림톡으로 알려드립니다']);
+  if (cfg.card) methods.push(['card', '<svg class="ico" aria-hidden="true"><use href="#i-credit-card"/></svg> 카드 결제', '결제가 끝나는 즉시 이용이 시작됩니다']);
+  if (cfg.transfer) methods.push(['transfer', '<svg class="ico" aria-hidden="true"><use href="#i-landmark"/></svg> 계좌이체', '입금이 확인되면 자동으로 시작되고 알림톡으로 알려드립니다']);
   if (!methods.length) {
     box.innerHTML = '<div class="pf"><p class="pf-sub">결제 수단이 아직 준비되지 않았습니다. 운영자에게 문의해 주세요.</p></div>';
     return;
@@ -11202,8 +11226,8 @@ function renderPayForm(boxId) {
     (payPlans('personal').length
       ? '<div class="pf-aud">' +
           '<button class="' + (PAY.aud === 'personal' ? 'sel' : '') + '" ' + (lockPersonal ? 'disabled title="팀원이 있는 조직은 개인 요금제로 바꿀 수 없습니다"' : '') +
-            ' onclick="paySetAud(\'personal\')">👤 개인<span class="d">혼자 사용 · 1명</span></button>' +
-          '<button class="' + (PAY.aud === 'org' ? 'sel' : '') + '" onclick="paySetAud(\'org\')">🏢 조직 · 팀<span class="d">조직장이 결제 · 팀원 초대</span></button>' +
+            ' onclick="paySetAud(\'personal\')"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg> 개인<span class="d">혼자 사용 · 1명</span></button>' +
+          '<button class="' + (PAY.aud === 'org' ? 'sel' : '') + '" onclick="paySetAud(\'org\')"><svg class="ico" aria-hidden="true"><use href="#i-building-2"/></svg> 조직 · 팀<span class="d">조직장이 결제 · 팀원 초대</span></button>' +
         '</div>' : '') +
     (PAY.aud === 'org'
       ? '<div class="pf-sub" style="margin:-4px 0 12px;">조직장이 한 번 결제하면, 팀원은 조직장이 보낸 <b>초대 링크 · 코드</b>로 가입해 별도 결제 없이 바로 이용합니다.</div>'
@@ -11235,7 +11259,7 @@ function renderPayForm(boxId) {
           '<option value="cash_receipt">현금영수증</option></select></div>'
       : '') +
     '<button class="btn-primary pf-go" id="pfGo" onclick="submitPay()">' +
-      (PAY.method === 'card' ? '💳 ' + won(amount) + ' 카드로 결제하기' : won(amount) + ' 계좌이체 신청하기') + '</button>' +
+      (PAY.method === 'card' ? '<svg class="ico" aria-hidden="true"><use href="#i-credit-card"/></svg> ' + won(amount) + ' 카드로 결제하기' : won(amount) + ' 계좌이체 신청하기') + '</button>' +
     (PAY.method === 'card'
       ? '<p class="pf-sub" style="margin:10px 0 0;">결제는 토스페이먼츠 결제창에서 안전하게 진행됩니다. 환불 기준은 ' +
         '<a href="?legal=refund" target="_blank" rel="noopener">환불 정책</a>을 따릅니다.</p>' : '') +
@@ -11340,7 +11364,7 @@ async function handlePayReturn() {
 
   const ov = document.createElement('div');
   ov.className = 'pay-overlay';
-  ov.innerHTML = '<div>💳 <b>결제를 확인하고 있습니다</b><br>잠시만 기다려 주세요. 창을 닫지 마세요.</div>';
+  ov.innerHTML = '<div><svg class="ico" aria-hidden="true"><use href="#i-credit-card"/></svg> <b>결제를 확인하고 있습니다</b><br>잠시만 기다려 주세요. 창을 닫지 마세요.</div>';
   document.body.appendChild(ov);
   try {
     const { data: sess } = await sb.auth.getSession();
@@ -11557,7 +11581,7 @@ async function showAlimStatus(promise, count) {
   const paint = (bg, bd, fg, html) => {
     el.style.display = ''; el.style.background = bg; el.style.border = '1.5px solid ' + bd; el.style.color = fg; el.innerHTML = html;
   };
-  paint('var(--bg)', 'var(--border)', 'var(--text-secondary)', '💬 카카오 알림톡을 보내는 중입니다…');
+  paint('var(--bg)', 'var(--border)', 'var(--text-secondary)', '<svg class="ico" aria-hidden="true"><use href="#i-message-circle"/></svg> 카카오 알림톡을 보내는 중입니다…');
   const r = await promise;
   // 솔라피는 일부 실패도 HTTP 200 으로 돌려주고 실패 건을 failedMessageList 에 담는다
   const failed = r?.result?.failedMessageList || [];
@@ -11570,17 +11594,17 @@ async function showAlimStatus(promise, count) {
   const code = r?.result?.errorCode || '';
   const why = ALIM_ERR[code] || r?.error || r?.result?.errorMessage || failed[0]?.statusMessage || failed[0]?.statusCode || '';
   if (r?.ok && r.sent > 0 && failed.length) {
-    paint('#fffbeb', '#fde68a', '#92400e', '⚠️ 알림톡 ' + (r.sent - failed.length) + '건 접수, <b>' + failed.length + '건 실패</b>했습니다. 실패한 서명자에게는 아래 링크를 직접 보내 주세요.' +
+    paint('#fffbeb', '#fde68a', '#92400e', '<svg class="ico" aria-hidden="true"><use href="#i-triangle-alert"/></svg> 알림톡 ' + (r.sent - failed.length) + '건 접수, <b>' + failed.length + '건 실패</b>했습니다. 실패한 서명자에게는 아래 링크를 직접 보내 주세요.' +
       (why ? '<br><span style="font-size:12px;">사유: ' + esc(String(why)) + '</span>' : ''));
   } else if (r?.ok && r.sent > 0) {
-    paint('#ecfdf5', '#a7f3d0', '#047857', '✅ <b>카카오 알림톡 ' + r.sent + '건을 보냈습니다.</b><br>' +
+    paint('#ecfdf5', '#a7f3d0', '#047857', '<svg class="ico" aria-hidden="true"><use href="#i-circle-check"/></svg> <b>카카오 알림톡 ' + r.sent + '건을 보냈습니다.</b><br>' +
       '아래 <b>서명자 이름과 전화번호가 맞는지</b> 한 번 더 확인해 주세요.<br>' +
       '<span style="font-size:12px;">번호가 틀렸다면 문서 메뉴(•••)에서 삭제한 뒤 올바른 번호로 다시 보내 주세요.</span>' +
       (r.sent < count ? '<br><span style="font-size:12px;">휴대폰 번호가 없는 서명자에게는 아래 링크를 직접 보내 주세요.</span>' : ''));
   } else if (r?.ok && r.skipped > 0) {
-    paint('#fffbeb', '#fde68a', '#92400e', '⚠️ 알림톡 설정이 아직 없어 보내지 않았습니다. 아래 링크를 직접 보내 주세요.');
+    paint('#fffbeb', '#fde68a', '#92400e', '<svg class="ico" aria-hidden="true"><use href="#i-triangle-alert"/></svg> 알림톡 설정이 아직 없어 보내지 않았습니다. 아래 링크를 직접 보내 주세요.');
   } else {
-    paint('#fef2f2', '#fecaca', '#b91c1c', '⚠️ 알림톡을 보내지 못했습니다. 아래 링크를 직접 보내 주세요.' +
+    paint('#fef2f2', '#fecaca', '#b91c1c', '<svg class="ico" aria-hidden="true"><use href="#i-triangle-alert"/></svg> 알림톡을 보내지 못했습니다. 아래 링크를 직접 보내 주세요.' +
       (why ? '<br><span style="font-size:12px;">사유: ' + esc(String(why)) + '</span>' : ''));
   }
 }
@@ -11732,19 +11756,19 @@ const SL = {
     err_INVALID_TOKEN: '유효하지 않은 서명 링크입니다.', err_DEADLINE_PASSED: '서명 기한이 지났습니다.',
     err_NOT_YET_ACTIVE: '아직 서명 기간이 시작되지 않았습니다.', err_NOT_YET_ACTIVE_AT: '{date} 부터<br>서명하실 수 있습니다.',
     err_DOC_CANCELLED: '취소된 문서입니다.', err_DOC_EXPIRED: '만료된 문서입니다.', err_default: '문서를 불러올 수 없습니다.',
-    legal_badge: '⚖️ 전자서명법 제3조 적용', requester: '📋 요청자:', deadline: '📅 기한:', deadline_none: '미지정',
-    consent_title: '⚖️ 전자서명 동의',
+    legal_badge: '전자서명법 제3조 적용', requester: '요청자:', deadline: '기한:', deadline_none: '미지정',
+    consent_title: '전자서명 동의',
     consent_p1: '「전자서명법」 제3조 및 「전자문서 및 전자거래 기본법」 제4조에 의거하여, 본 전자서명은 서명, 서명날인 또는 기명날인과 동일한 법적 효력을 가집니다.',
     consent_p2: '서명 시 귀하의 IP 주소, 서명 시각, 기기 정보가 감사 추적 기록으로 저장되며, 이는 서명의 진정성을 증명하는 법적 증거로 활용됩니다.',
     consent_label: '위 내용을 확인하였으며, 본 문서에 전자서명 방식으로 서명하는 것에 동의합니다.',
     consent_note: '', consent_orig: '',
-    btn_cancel: '취소', btn_sign: '✍️ 서명하기',
-    signed_done: '✓ 서명이 완료된 문서입니다', dl_btn: '📄 완료 문서 다운로드', open_btn: '🔍 크게 보기', pv_back: '뒤로', pv_dl: '내려받기',
+    btn_cancel: '취소', btn_sign: '서명하기',
+    signed_done: '✓ 서명이 완료된 문서입니다', dl_btn: '완료 문서 다운로드', open_btn: '크게 보기', pv_back: '뒤로', pv_dl: '내려받기',
     kakao_note: '카카오톡에서 열었다면 다운로드가 제한될 수 있습니다.<br>우측 상단 메뉴에서 <b>다른 브라우저로 열기</b>를 이용해주세요.',
     no_preview: '이 형식은 미리보기를 지원하지 않습니다.', doc_download: '문서 다운로드',
     field_sign: '서명', field_date: '날짜', field_done: '✓ 서명 완료',
-    modal_title: '서명 방법을 선택하세요', tab_draw: '✍️ 직접 서명', tab_type: '📝 이름 자동입력',
-    tab_upload: '📤 도장/사인 업로드', tab_vault: '📁 보관함',
+    modal_title: '서명 방법을 선택하세요', tab_draw: '직접 서명', tab_type: '이름 자동입력',
+    tab_upload: '도장/사인 업로드', tab_vault: '보관함',
     vault_desc: '저장해 둔 사인 또는 도장을 선택하세요.', loading2: '불러오는 중...',
     vault_empty: '저장된 사인이 없습니다.<br>로그인 후 「사인 · 도장」 메뉴에서 미리 만들어 두실 수 있습니다.',
     draw_desc: '아래 영역에 서명을 직접 그려주세요.', clear: '지우기',
@@ -11767,8 +11791,8 @@ const SL = {
     popup_blocked: '팝업이 차단되었습니다. 「완료 문서 다운로드」를 이용해주세요.', orig_missing: '원본 문서를 찾을 수 없습니다.',
     in_title: '작성할 항목',
     in_desc: '요청자가 서명과 함께 받으려는 정보입니다. 입력한 내용은 완료 문서에 함께 들어갑니다.',
-    sd_note: '💾 입력한 내용은 이 기기에만 24시간 동안 임시 저장되며, 서명을 마치면 바로 지워집니다.',
-    sd_restored: '💾 작성하던 내용을 불러왔습니다 ({at} 저장). 이어서 작성하시겠어요?',
+    sd_note: '입력한 내용은 이 기기에만 24시간 동안 임시 저장되며, 서명을 마치면 바로 지워집니다.',
+    sd_restored: '작성하던 내용을 불러왔습니다 ({at} 저장). 이어서 작성하시겠어요?',
     sd_continue: '이어서 작성',
     sd_reset: '처음부터 다시',
     sd_reset_confirm: '작성하던 내용을 지우고 처음부터 다시 작성할까요?',
@@ -11800,14 +11824,14 @@ const SL = {
     mk_title: '직접 추가하기',
     mk_allowed: '요청자가 이 문서에 <b>체크 · 텍스트 · 서명란</b>을 <b>직접 추가</b>할 수 있도록 허락했습니다.',
     mk_how: '사용 방법',
-    mk_step1: '아래에서 <b>☑ 체크</b> · <b>T 텍스트</b> · <b>✍ 서명란</b> 중 하나를 누릅니다.',
+    mk_step1: '아래에서 <b>{i:square-check} 체크</b> · <b>{i:type} 텍스트</b> · <b>{i:signature} 서명란</b> 중 하나를 누릅니다.',
     mk_step2: '문서에서 <b>넣고 싶은 곳을 누르면</b> 그 자리에 생깁니다. 텍스트는 바로 내용을 적습니다.',
     mk_step3: '<b>끌어서 옮기고</b>, 모서리 <b>◢로 크기</b>를 바꾸고, <b>✕로 지웁니다</b>. 텍스트 상자를 다시 누르면 고칠 수 있습니다.',
     mk_step4: '<b>서명란을 누르거나</b> 맨 아래 <b>「서명하기」</b>를 누르면 서명할 수 있고, 그 서명이 <b>모든 서명란에</b> 들어갑니다.',
     mk_notice: '추가한 내용은 서명 후 <b>요청자가 하나씩 확인</b>합니다.',
-    mk_check: '☑ 체크',
-    mk_text: 'T 텍스트',
-    mk_sign: '✍ 서명란',
+    mk_check: '{i:square-check} 체크',
+    mk_text: '{i:type} 텍스트',
+    mk_sign: '{i:signature} 서명란',
     mk_tap: '문서에서 넣을 곳을 누르세요',
     mk_cancel: '취소',
     mk_count: '내가 추가한 항목 {n}개',
@@ -11819,7 +11843,7 @@ const SL = {
     mk_empty: '비어 있는 텍스트 상자가 있습니다. 내용을 쓰거나 ✕로 지워 주세요.',
     mk_save_fail: '추가한 내용을 저장하지 못했습니다: ',
     consent_first: '아래 「전자서명 동의」에 체크하면 바로 서명할 수 있습니다.',
-    undo_btn: '↩ 서명 되돌리고 고치기',
+    undo_btn: '서명 되돌리고 고치기',
     undo_note: '빠뜨린 것이 있으면 되돌려 고친 뒤 다시 서명할 수 있습니다. <b>서명 후 30분 안</b>, 다른 분이 모두 서명하기 전까지만 가능하며 입력한 내용 · 추가한 항목은 그대로 남습니다.',
     undo_confirm: '서명을 되돌릴까요?\n입력한 내용과 추가한 항목은 그대로 남고, 고친 뒤 다시 서명하면 됩니다.',
     undo_ok: '서명을 되돌렸습니다. 고친 뒤 다시 서명해 주세요.',
@@ -11916,7 +11940,7 @@ const SL = {
     an_warn: '요청자가 남긴 외부 링크입니다. 주소를 확인한 뒤 여세요.',
     pvs_title: '제출 전 미리보기',
     pvs_edit: '수정하기',
-    pvs_submit: '✔ 이대로 서명 제출',
+    pvs_submit: '이대로 서명 제출',
     pvs_note: '내 서명과 입력한 내용이 이렇게 들어갑니다. 고칠 곳이 있으면 <b>「수정하기」</b>를 눌러 돌아가세요.',
     pvs_last: '마지막 서명자입니다. 제출하면 <b>모든 서명이 끝나 문서가 완료되고 되돌릴 수 없습니다.</b> 고칠 곳이 있으면 「수정하기」를 누르세요.',
     pvs_mine: '내가 서명한 문서',
@@ -11931,20 +11955,20 @@ const SL = {
     err_INVALID_TOKEN: 'This signing link is invalid.', err_DEADLINE_PASSED: 'The signing deadline has passed.',
     err_NOT_YET_ACTIVE: 'The signing period has not started yet.', err_NOT_YET_ACTIVE_AT: 'You can sign from<br>{date}.',
     err_DOC_CANCELLED: 'This document has been cancelled.', err_DOC_EXPIRED: 'This document has expired.', err_default: 'The document could not be loaded.',
-    legal_badge: '⚖️ Korean Digital Signature Act, Article 3', requester: '📋 Requested by:', deadline: '📅 Deadline:', deadline_none: 'None',
-    consent_title: '⚖️ Consent to Electronic Signature',
+    legal_badge: 'Korean Digital Signature Act, Article 3', requester: 'Requested by:', deadline: 'Deadline:', deadline_none: 'None',
+    consent_title: 'Consent to Electronic Signature',
     consent_p1: 'Under Article 3 of the Digital Signature Act and Article 4 of the Framework Act on Electronic Documents and Transactions of the Republic of Korea, this electronic signature has the same legal effect as a handwritten signature, a signature and seal, or a name and seal.',
     consent_p2: 'When you sign, your IP address, signing time and device information are stored as an audit trail and may be used as legal evidence of the authenticity of your signature.',
     consent_label: 'I have read the above and agree to sign this document electronically.',
     consent_note: 'This translation is provided for your convenience. In case of any discrepancy, the Korean original prevails.',
     consent_orig: 'View the Korean original',
-    btn_cancel: 'Cancel', btn_sign: '✍️ Sign',
-    signed_done: '✓ You have signed this document', dl_btn: '📄 Download completed document', open_btn: '🔍 View larger', pv_back: 'Back', pv_dl: 'Download',
+    btn_cancel: 'Cancel', btn_sign: 'Sign',
+    signed_done: '✓ You have signed this document', dl_btn: 'Download completed document', open_btn: 'View larger', pv_back: 'Back', pv_dl: 'Download',
     kakao_note: 'If you opened this in KakaoTalk, downloads may be restricted.<br>Use <b>Open in another browser</b> from the top-right menu.',
     no_preview: 'Preview is not available for this file type.', doc_download: 'Download document',
     field_sign: 'Sign', field_date: 'Date', field_done: '✓ Signed',
-    modal_title: 'Choose how to sign', tab_draw: '✍️ Draw', tab_type: '📝 Type name',
-    tab_upload: '📤 Upload stamp/signature', tab_vault: '📁 Saved',
+    modal_title: 'Choose how to sign', tab_draw: 'Draw', tab_type: 'Type name',
+    tab_upload: 'Upload stamp/signature', tab_vault: 'Saved',
     vault_desc: 'Select a saved signature or stamp.', loading2: 'Loading...',
     vault_empty: 'No saved signatures.<br>Log in and create one in the 「Signature · Stamp」 menu.',
     draw_desc: 'Draw your signature in the area below.', clear: 'Clear',
@@ -11967,8 +11991,8 @@ const SL = {
     popup_blocked: 'The pop-up was blocked. Please use 「Download completed document」.', orig_missing: 'The original document could not be found.',
     in_title: 'Information to fill in',
     in_desc: 'The requester asks you to provide the following along with your signature. Your entries will appear on the completed document.',
-    sd_note: '💾 Your entries are saved temporarily on this device only, for 24 hours, and are deleted as soon as you finish signing.',
-    sd_restored: '💾 We restored what you were filling in (saved {at}). Would you like to continue?',
+    sd_note: 'Your entries are saved temporarily on this device only, for 24 hours, and are deleted as soon as you finish signing.',
+    sd_restored: 'We restored what you were filling in (saved {at}). Would you like to continue?',
     sd_continue: 'Continue',
     sd_reset: 'Start over',
     sd_reset_confirm: 'Delete what you entered and start over?',
@@ -12000,14 +12024,14 @@ const SL = {
     mk_title: 'Add your own',
     mk_allowed: 'The requester allows you to <b>add your own</b> <b>check marks, text boxes and signature boxes</b> to this document.',
     mk_how: 'How to use',
-    mk_step1: 'Tap one of <b>☑ Check</b>, <b>T Text</b> or <b>✍ Signature box</b> below.',
+    mk_step1: 'Tap one of <b>{i:square-check} Check</b>, <b>{i:type} Text</b> or <b>{i:signature} Signature box</b> below.',
     mk_step2: '<b>Tap the spot</b> on the document where you want it. For text, type the content right away.',
     mk_step3: '<b>Drag to move</b>, use the <b>◢ corner to resize</b>, and <b>✕ to delete</b>. Tap a text box again to edit it.',
     mk_step4: '<b>Tap a signature box</b> or the <b>「Sign」</b> button at the bottom to sign. Your signature fills <b>every signature box</b>.',
     mk_notice: 'After you sign, <b>the requester will review each item</b> you added.',
-    mk_check: '☑ Check',
-    mk_text: 'T Text',
-    mk_sign: '✍ Signature box',
+    mk_check: '{i:square-check} Check',
+    mk_text: '{i:type} Text',
+    mk_sign: '{i:signature} Signature box',
     mk_tap: 'Tap where to place it on the document',
     mk_cancel: 'Cancel',
     mk_count: '{n} item(s) added',
@@ -12019,7 +12043,7 @@ const SL = {
     mk_empty: 'There is an empty text box. Please type in it or delete it with ✕.',
     mk_save_fail: 'Could not save the items you added: ',
     consent_first: 'Check the e-signature consent below, then you can sign right away.',
-    undo_btn: '↩ Undo signature and edit',
+    undo_btn: 'Undo signature and edit',
     undo_note: 'If you missed something, you can undo, edit and sign again — <b>within 30 minutes of signing</b> and before everyone else has signed. Your entries and added items are kept.',
     undo_confirm: 'Undo your signature?\nYour entries and added items are kept. Edit them and sign again.',
     undo_ok: 'Your signature has been undone. Please edit and sign again.',
@@ -12116,7 +12140,7 @@ const SL = {
     an_warn: 'This is an external link left by the requester. Check the address before opening it.',
     pvs_title: 'Preview before submitting',
     pvs_edit: 'Edit',
-    pvs_submit: '✔ Submit signature',
+    pvs_submit: 'Submit signature',
     pvs_note: 'This is how your signature and entries will appear. To change anything, tap <b>「Edit」</b> to go back.',
     pvs_last: 'You are the last signer. Once submitted, <b>the document is completed and cannot be undone.</b> Tap 「Edit」 to change anything.',
     pvs_mine: 'Document I signed',
@@ -12131,19 +12155,19 @@ const SL = {
     err_INVALID_TOKEN: '签名链接无效。', err_DEADLINE_PASSED: '签名期限已过。',
     err_NOT_YET_ACTIVE: '签名尚未开始。', err_NOT_YET_ACTIVE_AT: '您可以从<br>{date} 起签名。',
     err_DOC_CANCELLED: '该文件已被取消。', err_DOC_EXPIRED: '该文件已过期。', err_default: '无法加载文件。',
-    legal_badge: '⚖️ 适用韩国《电子签名法》第3条', requester: '📋 请求方：', deadline: '📅 期限：', deadline_none: '未指定',
-    consent_title: '⚖️ 电子签名同意',
+    legal_badge: '适用韩国《电子签名法》第3条', requester: '请求方：', deadline: '期限：', deadline_none: '未指定',
+    consent_title: '电子签名同意',
     consent_p1: '根据韩国《电子签名法》第3条及《电子文件及电子交易基本法》第4条，本电子签名与手写签名、签名盖章或记名盖章具有同等法律效力。',
     consent_p2: '签名时，您的IP地址、签名时间及设备信息将作为审计追踪记录保存，并可作为证明签名真实性的法律证据。',
     consent_label: '我已确认上述内容，同意以电子签名方式签署本文件。',
     consent_note: '本译文仅供参考。如有出入，以韩文原文为准。', consent_orig: '查看韩文原文',
-    btn_cancel: '取消', btn_sign: '✍️ 签名',
-    signed_done: '✓ 您已签署此文件', dl_btn: '📄 下载已完成文件', open_btn: '🔍 放大查看', pv_back: '返回', pv_dl: '下载',
+    btn_cancel: '取消', btn_sign: '签名',
+    signed_done: '✓ 您已签署此文件', dl_btn: '下载已完成文件', open_btn: '放大查看', pv_back: '返回', pv_dl: '下载',
     kakao_note: '如在KakaoTalk中打开，下载可能会受限。<br>请使用右上角菜单中的<b>在其他浏览器中打开</b>。',
     no_preview: '此文件格式不支持预览。', doc_download: '下载文件',
     field_sign: '签名', field_date: '日期', field_done: '✓ 已签名',
-    modal_title: '请选择签名方式', tab_draw: '✍️ 手写签名', tab_type: '📝 输入姓名',
-    tab_upload: '📤 上传印章/签名', tab_vault: '📁 已保存',
+    modal_title: '请选择签名方式', tab_draw: '手写签名', tab_type: '输入姓名',
+    tab_upload: '上传印章/签名', tab_vault: '已保存',
     vault_desc: '请选择已保存的签名或印章。', loading2: '加载中...',
     vault_empty: '没有已保存的签名。<br>登录后可在「签名 · 印章」菜单中创建。',
     draw_desc: '请在下方区域手写签名。', clear: '清除',
@@ -12166,8 +12190,8 @@ const SL = {
     popup_blocked: '弹出窗口被拦截。请使用「下载已完成文件」。', orig_missing: '找不到原始文件。',
     in_title: '需要填写的信息',
     in_desc: '请求方希望您在签名时一并填写以下信息。填写内容将显示在完成的文件中。',
-    sd_note: '💾 您填写的内容仅在本设备上临时保存24小时，完成签名后将立即删除。',
-    sd_restored: '💾 已恢复您之前填写的内容（{at} 保存）。要继续填写吗？',
+    sd_note: '您填写的内容仅在本设备上临时保存24小时，完成签名后将立即删除。',
+    sd_restored: '已恢复您之前填写的内容（{at} 保存）。要继续填写吗？',
     sd_continue: '继续填写',
     sd_reset: '重新开始',
     sd_reset_confirm: '要删除已填写的内容并重新开始吗？',
@@ -12199,14 +12223,14 @@ const SL = {
     mk_title: '自行添加',
     mk_allowed: '请求方允许您在本文件中<b>自行添加</b><b>勾选、文本框和签名栏</b>。',
     mk_how: '使用方法',
-    mk_step1: '在下方点击 <b>☑ 勾选</b>、<b>T 文本</b> 或 <b>✍ 签名栏</b>。',
+    mk_step1: '在下方点击 <b>{i:square-check} 勾选</b>、<b>{i:type} 文本</b> 或 <b>{i:signature} 签名栏</b>。',
     mk_step2: '<b>在文件中点击想放置的位置</b>即可添加。文本请直接输入内容。',
     mk_step3: '<b>拖动可移动</b>，拖动<b>角落 ◢ 可调整大小</b>，<b>点击 ✕ 删除</b>。再次点击文本框可修改。',
     mk_step4: '<b>点击签名栏</b>或页面底部的<b>「签名」</b>按钮即可签名，您的签名将填入<b>所有签名栏</b>。',
     mk_notice: '签名后，<b>请求方将逐项确认</b>您添加的内容。',
-    mk_check: '☑ 勾选',
-    mk_text: 'T 文本',
-    mk_sign: '✍ 签名栏',
+    mk_check: '{i:square-check} 勾选',
+    mk_text: '{i:type} 文本',
+    mk_sign: '{i:signature} 签名栏',
     mk_tap: '请在文件中点击放置位置',
     mk_cancel: '取消',
     mk_count: '已添加 {n} 项',
@@ -12218,7 +12242,7 @@ const SL = {
     mk_empty: '有空的文本框。请填写内容或点击 ✕ 删除。',
     mk_save_fail: '无法保存添加的内容：',
     consent_first: '请先勾选下方的电子签名同意，即可立即签名。',
-    undo_btn: '↩ 撤回签名并修改',
+    undo_btn: '撤回签名并修改',
     undo_note: '如有遗漏，可撤回签名、修改后重新签名。<b>仅限签名后30分钟内</b>，且在其他人全部签名之前。已填写和添加的内容将保留。',
     undo_confirm: '要撤回签名吗？\n已填写和添加的内容将保留，修改后重新签名即可。',
     undo_ok: '已撤回签名。请修改后重新签名。',
@@ -12315,7 +12339,7 @@ const SL = {
     an_warn: '这是请求方留下的外部链接。请确认网址后再打开。',
     pvs_title: '提交前预览',
     pvs_edit: '修改',
-    pvs_submit: '✔ 确认提交签名',
+    pvs_submit: '确认提交签名',
     pvs_note: '您的签名和填写内容将如此显示。如需修改，请点击<b>「修改」</b>返回。',
     pvs_last: '您是最后一位签名人。提交后<b>文件即完成，无法撤销。</b>如需修改，请点击「修改」。',
     pvs_mine: '我签署的文件',
@@ -12330,19 +12354,19 @@ const SL = {
     err_INVALID_TOKEN: '無効な署名リンクです。', err_DEADLINE_PASSED: '署名期限が過ぎています。',
     err_NOT_YET_ACTIVE: '署名期間はまだ始まっていません。', err_NOT_YET_ACTIVE_AT: '{date} から<br>署名できます。',
     err_DOC_CANCELLED: 'キャンセルされた文書です。', err_DOC_EXPIRED: '期限切れの文書です。', err_default: '文書を読み込めませんでした。',
-    legal_badge: '⚖️ 韓国「電子署名法」第3条適用', requester: '📋 依頼者：', deadline: '📅 期限：', deadline_none: '指定なし',
-    consent_title: '⚖️ 電子署名への同意',
+    legal_badge: '韓国「電子署名法」第3条適用', requester: '依頼者：', deadline: '期限：', deadline_none: '指定なし',
+    consent_title: '電子署名への同意',
     consent_p1: '韓国「電子署名法」第3条および「電子文書及び電子取引基本法」第4条に基づき、本電子署名は署名、署名捺印または記名捺印と同一の法的効力を有します。',
     consent_p2: '署名時に、お客様のIPアドレス、署名日時、端末情報が監査証跡として保存され、署名の真正性を証明する法的証拠として利用されます。',
     consent_label: '上記の内容を確認し、本文書に電子署名で署名することに同意します。',
     consent_note: 'この翻訳は参考用です。内容に相違がある場合は韓国語の原文が優先されます。', consent_orig: '韓国語の原文を見る',
-    btn_cancel: 'キャンセル', btn_sign: '✍️ 署名する',
-    signed_done: '✓ 署名済みの文書です', dl_btn: '📄 完了文書をダウンロード', open_btn: '🔍 大きく表示', pv_back: '戻る', pv_dl: 'ダウンロード',
+    btn_cancel: 'キャンセル', btn_sign: '署名する',
+    signed_done: '✓ 署名済みの文書です', dl_btn: '完了文書をダウンロード', open_btn: '大きく表示', pv_back: '戻る', pv_dl: 'ダウンロード',
     kakao_note: 'カカオトークで開いた場合、ダウンロードが制限されることがあります。<br>右上のメニューから<b>他のブラウザで開く</b>をご利用ください。',
     no_preview: 'このファイル形式はプレビューに対応していません。', doc_download: '文書をダウンロード',
     field_sign: '署名', field_date: '日付', field_done: '✓ 署名済み',
-    modal_title: '署名方法を選択してください', tab_draw: '✍️ 手書き署名', tab_type: '📝 名前を入力',
-    tab_upload: '📤 印鑑・サインをアップロード', tab_vault: '📁 保管箱',
+    modal_title: '署名方法を選択してください', tab_draw: '手書き署名', tab_type: '名前を入力',
+    tab_upload: '印鑑・サインをアップロード', tab_vault: '保管箱',
     vault_desc: '保存したサインまたは印鑑を選択してください。', loading2: '読み込み中...',
     vault_empty: '保存されたサインがありません。<br>ログイン後「サイン・印鑑」メニューで作成できます。',
     draw_desc: '下の枠内に署名を書いてください。', clear: '消去',
@@ -12365,8 +12389,8 @@ const SL = {
     popup_blocked: 'ポップアップがブロックされました。「完了文書をダウンロード」をご利用ください。', orig_missing: '元の文書が見つかりません。',
     in_title: '記入項目',
     in_desc: '依頼者が署名とあわせて記入をお願いしている項目です。入力内容は完了文書に記載されます。',
-    sd_note: '💾 入力内容はこの端末にのみ24時間一時保存され、署名が完了するとすぐに削除されます。',
-    sd_restored: '💾 入力途中の内容を復元しました（{at} 保存）。続きから入力しますか？',
+    sd_note: '入力内容はこの端末にのみ24時間一時保存され、署名が完了するとすぐに削除されます。',
+    sd_restored: '入力途中の内容を復元しました（{at} 保存）。続きから入力しますか？',
     sd_continue: '続きから入力',
     sd_reset: '最初からやり直す',
     sd_reset_confirm: '入力した内容を削除して、最初からやり直しますか？',
@@ -12398,14 +12422,14 @@ const SL = {
     mk_title: '自分で追加',
     mk_allowed: '依頼者が、この文書に<b>チェック・テキスト・署名欄</b>を<b>自分で追加</b>することを許可しています。',
     mk_how: '使い方',
-    mk_step1: '下の <b>☑ チェック</b>・<b>T テキスト</b>・<b>✍ 署名欄</b> のいずれかを押します。',
+    mk_step1: '下の <b>{i:square-check} チェック</b>・<b>{i:type} テキスト</b>・<b>{i:signature} 署名欄</b> のいずれかを押します。',
     mk_step2: '文書の<b>入れたい場所を押す</b>と、そこに追加されます。テキストはそのまま内容を入力します。',
     mk_step3: '<b>ドラッグで移動</b>、角の <b>◢ で大きさ</b>を変え、<b>✕ で削除</b>します。テキストはもう一度押すと修正できます。',
     mk_step4: '<b>署名欄</b>か、いちばん下の<b>「署名する」</b>を押すと署名できます。その署名が<b>すべての署名欄</b>に入ります。',
     mk_notice: '署名後、<b>依頼者が追加内容を一つずつ確認</b>します。',
-    mk_check: '☑ チェック',
-    mk_text: 'T テキスト',
-    mk_sign: '✍ 署名欄',
+    mk_check: '{i:square-check} チェック',
+    mk_text: '{i:type} テキスト',
+    mk_sign: '{i:signature} 署名欄',
     mk_tap: '文書で入れる場所を押してください',
     mk_cancel: 'キャンセル',
     mk_count: '追加した項目 {n}件',
@@ -12417,7 +12441,7 @@ const SL = {
     mk_empty: '空のテキストボックスがあります。内容を入力するか ✕ で削除してください。',
     mk_save_fail: '追加した内容を保存できませんでした：',
     consent_first: '下の電子署名の同意にチェックすると、すぐに署名できます。',
-    undo_btn: '↩ 署名を取り消して修正',
+    undo_btn: '署名を取り消して修正',
     undo_note: '記入漏れがあれば、取り消して修正し、もう一度署名できます。<b>署名後30分以内</b>、ほかの方が全員署名する前のみ可能です。入力内容・追加項目はそのまま残ります。',
     undo_confirm: '署名を取り消しますか？\n入力内容と追加項目はそのまま残ります。修正してもう一度署名してください。',
     undo_ok: '署名を取り消しました。修正して、もう一度署名してください。',
@@ -12514,7 +12538,7 @@ const SL = {
     an_warn: '依頼者が残した外部リンクです。アドレスを確認してから開いてください。',
     pvs_title: '提出前のプレビュー',
     pvs_edit: '修正する',
-    pvs_submit: '✔ この内容で署名を提出',
+    pvs_submit: 'この内容で署名を提出',
     pvs_note: '署名と入力内容はこのように入ります。直す所があれば<b>「修正する」</b>で戻ってください。',
     pvs_last: '最後の署名者です。提出すると<b>文書が完了し、元に戻せません。</b>直す所があれば「修正する」を押してください。',
     pvs_mine: '署名した文書',
@@ -12529,19 +12553,19 @@ const SL = {
     err_INVALID_TOKEN: 'Liên kết ký không hợp lệ.', err_DEADLINE_PASSED: 'Đã quá hạn ký.',
     err_NOT_YET_ACTIVE: 'Thời gian ký chưa bắt đầu.', err_NOT_YET_ACTIVE_AT: 'Bạn có thể ký từ<br>{date}.',
     err_DOC_CANCELLED: 'Tài liệu đã bị hủy.', err_DOC_EXPIRED: 'Tài liệu đã hết hạn.', err_default: 'Không thể tải tài liệu.',
-    legal_badge: '⚖️ Áp dụng Điều 3 Luật Chữ ký điện tử Hàn Quốc', requester: '📋 Người yêu cầu:', deadline: '📅 Hạn chót:', deadline_none: 'Không có',
-    consent_title: '⚖️ Đồng ý ký điện tử',
+    legal_badge: 'Áp dụng Điều 3 Luật Chữ ký điện tử Hàn Quốc', requester: 'Người yêu cầu:', deadline: 'Hạn chót:', deadline_none: 'Không có',
+    consent_title: 'Đồng ý ký điện tử',
     consent_p1: 'Theo Điều 3 Luật Chữ ký điện tử và Điều 4 Luật Cơ bản về Văn bản điện tử và Giao dịch điện tử của Hàn Quốc, chữ ký điện tử này có hiệu lực pháp lý tương đương với chữ ký tay, ký tên đóng dấu hoặc ghi tên đóng dấu.',
     consent_p2: 'Khi ký, địa chỉ IP, thời điểm ký và thông tin thiết bị của bạn được lưu lại làm hồ sơ kiểm tra (audit trail) và có thể được dùng làm bằng chứng pháp lý chứng minh tính xác thực của chữ ký.',
     consent_label: 'Tôi đã đọc nội dung trên và đồng ý ký tài liệu này bằng chữ ký điện tử.',
     consent_note: 'Bản dịch này chỉ để tham khảo. Nếu có khác biệt, bản gốc tiếng Hàn được ưu tiên áp dụng.', consent_orig: 'Xem bản gốc tiếng Hàn',
-    btn_cancel: 'Hủy', btn_sign: '✍️ Ký',
-    signed_done: '✓ Bạn đã ký tài liệu này', dl_btn: '📄 Tải tài liệu đã hoàn tất', open_btn: '🔍 Xem lớn hơn', pv_back: 'Quay lại', pv_dl: 'Tải xuống',
+    btn_cancel: 'Hủy', btn_sign: 'Ký',
+    signed_done: '✓ Bạn đã ký tài liệu này', dl_btn: 'Tải tài liệu đã hoàn tất', open_btn: 'Xem lớn hơn', pv_back: 'Quay lại', pv_dl: 'Tải xuống',
     kakao_note: 'Nếu bạn mở trong KakaoTalk, việc tải xuống có thể bị hạn chế.<br>Hãy dùng <b>Mở bằng trình duyệt khác</b> ở menu góc trên bên phải.',
     no_preview: 'Định dạng tệp này không hỗ trợ xem trước.', doc_download: 'Tải tài liệu',
     field_sign: 'Ký', field_date: 'Ngày', field_done: '✓ Đã ký',
-    modal_title: 'Chọn cách ký', tab_draw: '✍️ Ký tay', tab_type: '📝 Nhập tên',
-    tab_upload: '📤 Tải con dấu/chữ ký', tab_vault: '📁 Đã lưu',
+    modal_title: 'Chọn cách ký', tab_draw: 'Ký tay', tab_type: 'Nhập tên',
+    tab_upload: 'Tải con dấu/chữ ký', tab_vault: 'Đã lưu',
     vault_desc: 'Chọn chữ ký hoặc con dấu đã lưu.', loading2: 'Đang tải...',
     vault_empty: 'Chưa có chữ ký đã lưu.<br>Hãy đăng nhập và tạo trong menu 「Chữ ký · Con dấu」.',
     draw_desc: 'Vui lòng ký tay vào ô bên dưới.', clear: 'Xóa',
@@ -12564,8 +12588,8 @@ const SL = {
     popup_blocked: 'Cửa sổ bật lên bị chặn. Vui lòng dùng 「Tải tài liệu đã hoàn tất」.', orig_missing: 'Không tìm thấy tài liệu gốc.',
     in_title: 'Thông tin cần điền',
     in_desc: 'Người yêu cầu đề nghị bạn điền các thông tin sau cùng với chữ ký. Nội dung bạn nhập sẽ xuất hiện trên tài liệu hoàn tất.',
-    sd_note: '💾 Nội dung bạn nhập chỉ được lưu tạm trên thiết bị này trong 24 giờ và sẽ bị xóa ngay khi bạn ký xong.',
-    sd_restored: '💾 Đã khôi phục nội dung bạn đang điền (lưu lúc {at}). Bạn có muốn tiếp tục không?',
+    sd_note: 'Nội dung bạn nhập chỉ được lưu tạm trên thiết bị này trong 24 giờ và sẽ bị xóa ngay khi bạn ký xong.',
+    sd_restored: 'Đã khôi phục nội dung bạn đang điền (lưu lúc {at}). Bạn có muốn tiếp tục không?',
     sd_continue: 'Tiếp tục',
     sd_reset: 'Làm lại từ đầu',
     sd_reset_confirm: 'Xóa nội dung đã nhập và làm lại từ đầu?',
@@ -12597,14 +12621,14 @@ const SL = {
     mk_title: 'Tự thêm nội dung',
     mk_allowed: 'Người yêu cầu cho phép bạn <b>tự thêm</b> <b>dấu tích, ô văn bản và ô chữ ký</b> vào tài liệu này.',
     mk_how: 'Cách sử dụng',
-    mk_step1: 'Nhấn một trong các nút <b>☑ Dấu tích</b>, <b>T Văn bản</b> hoặc <b>✍ Ô chữ ký</b> bên dưới.',
+    mk_step1: 'Nhấn một trong các nút <b>{i:square-check} Dấu tích</b>, <b>{i:type} Văn bản</b> hoặc <b>{i:signature} Ô chữ ký</b> bên dưới.',
     mk_step2: '<b>Chạm vào vị trí muốn đặt</b> trên tài liệu. Với văn bản, hãy nhập nội dung ngay.',
     mk_step3: '<b>Kéo để di chuyển</b>, dùng <b>góc ◢ để đổi kích thước</b>, nhấn <b>✕ để xóa</b>. Chạm lại ô văn bản để sửa.',
     mk_step4: '<b>Chạm vào ô chữ ký</b> hoặc nút <b>「Ký」</b> ở cuối trang để ký. Chữ ký của bạn sẽ được điền vào <b>mọi ô chữ ký</b>.',
     mk_notice: 'Sau khi bạn ký, <b>người yêu cầu sẽ kiểm tra từng mục</b> bạn đã thêm.',
-    mk_check: '☑ Dấu tích',
-    mk_text: 'T Văn bản',
-    mk_sign: '✍ Ô chữ ký',
+    mk_check: '{i:square-check} Dấu tích',
+    mk_text: '{i:type} Văn bản',
+    mk_sign: '{i:signature} Ô chữ ký',
     mk_tap: 'Chạm vào vị trí cần đặt trên tài liệu',
     mk_cancel: 'Hủy',
     mk_count: 'Đã thêm {n} mục',
@@ -12616,7 +12640,7 @@ const SL = {
     mk_empty: 'Có ô văn bản trống. Vui lòng nhập nội dung hoặc xóa bằng ✕.',
     mk_save_fail: 'Không thể lưu các mục đã thêm: ',
     consent_first: 'Hãy đánh dấu đồng ý chữ ký điện tử bên dưới, sau đó bạn có thể ký ngay.',
-    undo_btn: '↩ Hoàn tác chữ ký và sửa',
+    undo_btn: 'Hoàn tác chữ ký và sửa',
     undo_note: 'Nếu bỏ sót nội dung, bạn có thể hoàn tác, sửa rồi ký lại — <b>trong vòng 30 phút sau khi ký</b> và trước khi mọi người khác ký xong. Nội dung đã nhập và các mục đã thêm được giữ nguyên.',
     undo_confirm: 'Hoàn tác chữ ký?\nNội dung đã nhập và các mục đã thêm được giữ nguyên. Hãy sửa rồi ký lại.',
     undo_ok: 'Đã hoàn tác chữ ký. Vui lòng sửa và ký lại.',
@@ -12713,7 +12737,7 @@ const SL = {
     an_warn: 'Đây là liên kết bên ngoài do người yêu cầu để lại. Hãy kiểm tra địa chỉ trước khi mở.',
     pvs_title: 'Xem trước khi gửi',
     pvs_edit: 'Chỉnh sửa',
-    pvs_submit: '✔ Gửi chữ ký',
+    pvs_submit: 'Gửi chữ ký',
     pvs_note: 'Chữ ký và nội dung bạn nhập sẽ hiển thị như thế này. Nếu cần sửa, hãy nhấn <b>「Chỉnh sửa」</b> để quay lại.',
     pvs_last: 'Bạn là người ký cuối cùng. Sau khi gửi, <b>tài liệu sẽ hoàn tất và không thể hoàn tác.</b> Nhấn 「Chỉnh sửa」 nếu cần sửa.',
     pvs_mine: 'Tài liệu tôi đã ký',
@@ -12739,7 +12763,7 @@ function st(key, vars) {
   let s = (SL[state.signLang] && SL[state.signLang][key] != null && SL[state.signLang][key] !== '') ? SL[state.signLang][key] : SL.ko[key];
   if (s == null) return key;
   if (vars) Object.keys(vars).forEach(k => { s = s.split('{' + k + '}').join(vars[k]); });
-  return s;
+  return s.indexOf('{i:') < 0 ? s : s.replace(/\{i:([a-z0-9-]+)\}/g, (m, n) => ic(n));   // {i:이름} → 아이콘 (innerHTML 로 쓰는 문구만)
 }
 function fmtSignDate(iso) {
   if (!iso) return st('deadline_none');
@@ -12891,10 +12915,10 @@ async function openSignByToken(token) {
         '<div style="display:flex;flex-direction:column;gap:10px;align-items:center;width:100%;">' +
           '<button class="btn-action" id="dlBtn" onclick="downloadSignedForSigner()" ' +
           'style="padding:14px 32px;font-size:15px;width:100%;max-width:340px;">' +
-          st('dl_btn') + '</button>' +
+          ic('file-text') + ' ' + st('dl_btn') + '</button>' +
           '<button class="btn-secondary" onclick="openSignedInBrowser()" ' +
           'style="padding:11px 24px;font-size:13px;width:100%;max-width:340px;">' +
-          st('open_btn') + '</button>' +
+          ic('search') + ' ' + st('open_btn') + '</button>' +
           '<p style="font-size:11.5px;color:var(--text-muted);line-height:1.7;text-align:center;margin-top:2px;">' +
           st('kakao_note') + '</p>' +
         '</div>';
@@ -12906,7 +12930,7 @@ async function openSignByToken(token) {
       const box = document.getElementById('doneMsgBox');
       if (box) {
         box.style.display = 'block';
-        box.innerHTML = '<div style="font-size:26px;margin-bottom:8px;">🎉</div>' +
+        box.innerHTML = '<div class="cm-ic"><svg class="ico" aria-hidden="true"><use href="#i-party-popper"/></svg></div>' +
           '<div style="font-size:14px;line-height:1.8;white-space:pre-wrap;">' +
           esc(d.completion_message) + '</div>';
       }
@@ -12921,7 +12945,7 @@ async function openSignByToken(token) {
     document.getElementById('consentBox').style.display = 'none';
     if (d.status !== 'complete') {
       const sa = document.querySelector('.sign-actions');
-      sa.innerHTML = '<p class="pv-note">👁 미리보기에서는 서명할 수 없습니다. <a href="javascript:void(0)" onclick="exitSignPreview()">← 문서 목록으로</a></p>';
+      sa.innerHTML = '<p class="pv-note"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg> 미리보기에서는 서명할 수 없습니다. <a href="javascript:void(0)" onclick="exitSignPreview()">← 문서 목록으로</a></p>';
     }
   }
 
@@ -13143,7 +13167,7 @@ async function renderSignerAcct() {
   const a = state.signerAcct = await loadSignerAcct();
   box.style.display = '';
   if (!a) {
-    box.innerHTML = '<div class="sa-row"><div><b>🔑 ' + st('sa_title') + '</b><p>' + st('sa_desc') + '</p></div></div>' +
+    box.innerHTML = '<div class="sa-row"><div><b><svg class="ico" aria-hidden="true"><use href="#i-key-round"/></svg> ' + st('sa_title') + '</b><p>' + st('sa_desc') + '</p></div></div>' +
       '<div class="sa-btns"><button type="button" class="sa-kakao" onclick="signerOAuth(\'kakao\')">' + st('sa_kakao') + '</button>' +
       '<button type="button" class="sa-google" onclick="signerOAuth(\'google\')">' + st('sa_google') + '</button></div>' +
       '<p class="sa-note">' + st('sa_note') + '</p>';
@@ -13151,7 +13175,7 @@ async function renderSignerAcct() {
   }
   const n = autoFillFromProfile();
   const nm = a.profile?.name || a.account_name || '';
-  box.innerHTML = '<div class="sa-row"><div><b>👤 ' + st('sa_hello', { name: esc(nm) }) + '</b><p>' +
+  box.innerHTML = '<div class="sa-row"><div><b><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg> ' + st('sa_hello', { name: esc(nm) }) + '</b><p>' +
       (!a.complete ? st('sa_incomplete') : n ? st('sa_filled', { n }) : st('sa_nofill')) + '</p></div>' +
     '<div class="sa-links"><button type="button" onclick="openSignerProfile()">' + st('sa_manage') + '</button>' +
     '<button type="button" onclick="signerLogout()">' + st('sa_logout') + '</button></div></div>';
@@ -13224,7 +13248,7 @@ async function openSignerProfile(opt = {}) {
   const field = (key, val, cls) => '<div class="' + (cls || '') + '"><label>' + st('sp_' + key) + '</label>' +
     inp(key, val, key === 'birthdate' ? 'date' : key === 'email' ? 'email' : 'text') + '</div>';
   ov.innerHTML =
-    '<div class="modal"><div class="modal-header"><h3>👤 ' + st('sp_title') + '</h3></div><div class="modal-body">' +
+    '<div class="modal"><div class="modal-header"><h3><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg> ' + st('sp_title') + '</h3></div><div class="modal-body">' +
       (opt.first ? '<div class="dl-confirm" style="margin:0 0 10px;">' + st('sp_first') + '</div>' : '') +
       (opt.home ? '<div class="dl-confirm" style="margin:0 0 10px;">' + st('sp_home') + '</div>' : '') +
       '<div class="sp-sec"><h5>' + st('sp_basic') + '<em>' + st('sp_required') + '</em></h5><div class="sp-grid">' +
@@ -13361,7 +13385,7 @@ function renderSignInputsBox() {
   };
   box.style.display = '';
   box.innerHTML =
-    '<h4>📝 ' + st('in_title') + '</h4><p class="si-desc">' + st('in_desc') + '</p>' + signDraftNoteHtml() +
+    '<h4><svg class="ico" aria-hidden="true"><use href="#i-file-pen-line"/></svg> ' + st('in_title') + '</h4><p class="si-desc">' + st('in_desc') + '</p>' + signDraftNoteHtml() +
     (state.signerAcct?.complete ? '<label class="sa-save"><input type="checkbox" id="saSave" checked> ' + st('sa_save') + '</label>' : '') +
     mine.map(f =>
       '<div class="si-row' + (state.autoFilled?.has(f.id) ? ' auto' : '') + '" id="sirow_' + f.id + '">' +
@@ -13507,14 +13531,14 @@ async function openDocInputs(docId) {
     : !fields.length
       ? '<p class="bulk-hint">이 문서에는 기입 항목이 없습니다. 「서명 + 정보 기입 요청」으로 만든 문서만 기입 내용이 있습니다.</p>'
       : '<div class="di-list">' + Object.values(groups).map(g =>
-          '<div class="di-signer"><h5>👤 ' + esc(g.name) + '</h5>' + g.rows.map(f =>
+          '<div class="di-signer"><h5><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg> ' + esc(g.name) + '</h5>' + g.rows.map(f =>
             '<div class="di-row"><span class="k">' + esc(f.label) + (f.required ? '' : ' (선택)') + '</span>' +
             '<span class="v' + (f.value ? '' : ' empty') + '">' + (f.value ? esc(inputDisplay(f, f.value)) : '아직 입력 전') + '</span></div>').join('') +
           '</div>').join('') + '</div>';
   state.docInputsText = (fields || []).filter(f => f.value)
     .map(f => f.signer_name + '\t' + f.label + '\t' + inputDisplay(f, f.value)).join('\n');
   ov.innerHTML =
-    '<div class="modal"><div class="modal-header"><h3>📝 기입 내용</h3></div>' +
+    '<div class="modal"><div class="modal-header"><h3><svg class="ico" aria-hidden="true"><use href="#i-file-pen-line"/></svg> 기입 내용</h3></div>' +
     '<div class="modal-body"><p style="font-size:13px;color:var(--text-muted);margin-bottom:12px;">' + esc(d?.title || '') + '</p>' + body + '</div>' +
     '<div class="modal-footer">' +
       (state.docInputsText ? '<button class="btn-secondary" onclick="copyDocInputs()">표로 복사</button>' : '') +
@@ -13644,7 +13668,7 @@ function restoreSignDraftMarks(d) {
   return state.myMarks.length;
 }
 // 작성할 항목 상자 안 한 줄 안내
-const signDraftNoteHtml = () => signDraftOpen() ? '<p class="sd-note">' + st('sd_note') + '</p>' : '';
+const signDraftNoteHtml = () => signDraftOpen() ? '<p class="sd-note"><svg class="ico" aria-hidden="true"><use href="#i-save"/></svg> ' + st('sd_note') + '</p>' : '';
 // 맨 위 안내: 「작성하던 내용을 불러왔습니다. 이어서 작성하시겠어요?」 [이어서 작성] [처음부터 다시]
 function renderSignDraftBar() {
   const bar = document.getElementById('signDraftBar');
@@ -13653,7 +13677,7 @@ function renderSignDraftBar() {
   const at = new Date(state.signDraftAt).toLocaleString(SIGN_LOCALE[state.signLang] || 'ko-KR',
     { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
   bar.style.display = '';
-  bar.innerHTML = '<span>' + esc(st('sd_restored', { at })) + '</span>' +
+  bar.innerHTML = '<span><svg class="ico" aria-hidden="true"><use href="#i-save"/></svg> ' + esc(st('sd_restored', { at })) + '</span>' +
     '<span class="sd-btns"><button type="button" onclick="dismissSignDraftBar()">' + esc(st('sd_continue')) + '</button>' +
     '<button type="button" onclick="resetSignDraft()">' + esc(st('sd_reset')) + '</button></span>';
 }
@@ -13682,7 +13706,7 @@ function resetSignDraft() {
 function renderMarkPerms() {
   const box = document.getElementById('mkPermList');
   if (!box) return;
-  const ac = n => n ? ' <span class="mk-ac">▭ 영역 ' + n + '개</span>' : '';
+  const ac = n => n ? ' <span class="mk-ac"><svg class="ico" aria-hidden="true"><use href="#i-square-dashed"/></svg> 영역 ' + n + '개</span>' : '';
   if (state.feBulk) {   // 대량발송: 명단 전원에게 같은 설정
     box.innerHTML = '<label class="mk-perm-item"><input type="checkbox"' + (state.bulkAllowMarks ? ' checked' : '') +
       ' onchange="toggleMarkPerm(-1, this.checked)"> ' + (state.bulkPair ? '을' : '명단의 서명자') + ' 전원 (각자 자기 문서에)' + ac(markAreasOf(-1).length) + '</label>';
@@ -13747,14 +13771,14 @@ function renderSignMarksBox() {
   const t = state.markTool;
   box.style.display = bar.style.display = '';
   box.innerHTML =
-    '<h4>✚ ' + st('mk_title') + '</h4>' +
+    '<h4><svg class="ico" aria-hidden="true"><use href="#i-square-plus"/></svg> ' + st('mk_title') + '</h4>' +
     '<p class="mk-desc">' + st('mk_allowed') + '</p>' +
     (myInputs().length ? '' : signDraftNoteHtml()) +   // 작성할 항목이 있으면 그 상자에 한 번만
-    (mkAreas().length ? '<p class="mk-desc mk-area-note">▭ ' + st('mk_area_only') + '</p>' : '') +
+    (mkAreas().length ? '<p class="mk-desc mk-area-note"><svg class="ico" aria-hidden="true"><use href="#i-square-dashed"/></svg> ' + st('mk_area_only') + '</p>' : '') +
     // 안내는 서명자가 접거나 펼친 그대로 둔다 (항목을 놓을 때마다 접히면 문서 위치가 밀린다)
     '<details' + (state.mkGuideOpen ? ' open' : '') + ' ontoggle="state.mkGuideOpen=this.open"><summary>' + st('mk_how') + '</summary><ol>' +
       '<li>' + st('mk_step1') + '</li><li>' + st('mk_step2') + '</li><li>' + st('mk_step3') + '</li><li>' + st('mk_step4') + '</li>' +
-    '</ol><p class="mk-desc mk-notice">ℹ️ ' + st('mk_notice') + '</p></details>';
+    '</ol><p class="mk-desc mk-notice"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg> ' + st('mk_notice') + '</p></details>';
   bar.innerHTML =
     '<div class="mk-tools">' +
       ['check', 'text', 'signature'].map(k =>
@@ -13762,7 +13786,7 @@ function renderSignMarksBox() {
         st(k === 'check' ? 'mk_check' : k === 'text' ? 'mk_text' : 'mk_sign') + '</button>').join('') +
       '<span class="mk-count">' + st('mk_count', { n: (state.myMarks || []).length }) + '</span>' +
     '</div>' +
-    '<div class="mk-hint' + (t ? ' on' : '') + '"><span>👆 ' + st(mkAreas().length ? 'mk_tap_area' : 'mk_tap') + '</span>' +
+    '<div class="mk-hint' + (t ? ' on' : '') + '"><span><svg class="ico" aria-hidden="true"><use href="#i-pointer"/></svg> ' + st(mkAreas().length ? 'mk_tap_area' : 'mk_tap') + '</span>' +
       '<button type="button" onclick="setMarkTool(null)">' + st('mk_cancel') + '</button></div>';
   document.getElementById('signPdfEditor')?.classList.toggle('mk-placing', !!t);
 }
@@ -13829,7 +13853,7 @@ function renderMyMarks() {
     el.className = 'smk-area';
     el.style.cssText = 'left:' + (a.x * pg.offsetWidth) + 'px;top:' + (a.y * pg.offsetHeight) + 'px;' +
       'width:' + (a.w * pg.offsetWidth) + 'px;height:' + (a.h * pg.offsetHeight) + 'px;';
-    el.innerHTML = '<span>✚ ' + esc(st('mk_area')) + '</span>';
+    el.innerHTML = '<span><svg class="ico" aria-hidden="true"><use href="#i-square-plus"/></svg> ' + esc(st('mk_area')) + '</span>';
     pg.appendChild(el);
   });
   (state.myMarks || []).forEach(m => {
@@ -13844,7 +13868,7 @@ function renderMyMarks() {
     el.innerHTML =
       (m.kind === 'check' ? '<img alt="✓" style="width:100%;height:100%;pointer-events:none;" src="' + checkToPng(m.w * pg.offsetWidth, m.h * pg.offsetHeight) + '">'
        : m.kind === 'text' ? '<span class="mk-val" style="font-size:' + fs + 'px;">' + esc(m.value || '…') + '</span>'
-       : '<span class="mk-val" style="text-align:center;font-size:' + fs + 'px;">✍ ' + esc(st('mk_sign_ph')) + '</span>') +
+       : '<span class="mk-val" style="text-align:center;font-size:' + fs + 'px;"><svg class="ico" aria-hidden="true"><use href="#i-signature"/></svg> ' + esc(st('mk_sign_ph')) + '</span>') +
       '<span class="mk-x" data-act="x">✕</span>' + (m.kind === 'check' ? '' : '<span class="mk-rs" data-act="rs"></span>');
     if (!ro) el.addEventListener('pointerdown', markPointerDown);
     pg.appendChild(el);
@@ -13959,7 +13983,8 @@ function renderSignedMarks(marks, signers, editorId) {
 }
 
 // 요청자: 서명자가 추가한 내용을 하나씩 확인
-const MK_KIND_KO = { check: '☑ 체크', text: 'T 텍스트', signature: '✍ 서명란' };
+const MK_KIND_KO = { check: '체크', text: '텍스트', signature: '서명란' };
+const MK_KIND_IC = { check: 'square-check', text: 'type', signature: 'signature' };
 async function openMarkReview(docId) {
   let marks = null, sd = null, err = null;
   try {
@@ -13982,7 +14007,7 @@ async function openMarkReview(docId) {
   const title = sd?.document?.title || state.documents.find(x => x.id === docId)?.title || '';
   const final = state.mrMarks.filter(m => m.signer_status === 'signed');
   ov.innerHTML =
-    '<div class="modal"><div class="modal-header"><h3>✚ 서명자 추가 내용 확인</h3></div><div class="modal-body">' +
+    '<div class="modal"><div class="modal-header"><h3><svg class="ico" aria-hidden="true"><use href="#i-square-plus"/></svg> 서명자 추가 내용 확인</h3></div><div class="modal-body">' +
       '<p class="mr-summary"><b>' + esc(title) + '</b><br>' +
       (err ? '추가 내용을 불러오지 못했습니다. (' + esc(err) + ')'
         : !state.mrMarks.length ? '서명자가 직접 추가한 내용이 없습니다.'
@@ -14022,7 +14047,7 @@ function renderMarkReviewList() {
   box.innerHTML = state.mrMarks.map((m, i) =>
     '<div class="mr-row' + (m.reviewed_at ? ' done' : '') + '" onclick="focusMark(' + i + ')">' +
       '<span class="no">' + (i + 1) + '</span>' +
-      '<span class="what">' + esc(m.signer_name) + ' · ' + m.page + '쪽 · ' + esc(markWhat(m)) +
+      '<span class="what">' + esc(m.signer_name) + ' · ' + m.page + '쪽 · ' + ic(MK_KIND_IC[m.kind] || 'square-plus') + ' ' + esc(markWhat(m)) +
         (m.signer_status === 'signed' ? '' : ' <small style="color:#b45309;">(서명 전)</small>') + '</span>' +
       (m.signer_status === 'signed'
         ? '<label onclick="event.stopPropagation()"><input type="checkbox"' + (m.reviewed_at ? ' checked' : '') +
@@ -14049,7 +14074,7 @@ function renderMarkReviewOverlays() {
       const t = parseTypedSig(s.sig_data, s.name);
       inner = '<img alt="" src="' + typedSigToPng(t.name, w, h, t.font, t.text) + '">';
     } else if (s?.status === 'signed' && String(s.sig_data || '').startsWith('data:image')) inner = '<img alt="" data-ko="1" src="' + s.sig_data + '">';
-    else inner = '<span style="margin:auto;">✍</span>';
+    else inner = '<span style="margin:auto;"><svg class="ico" aria-hidden="true"><use href="#i-signature"/></svg></span>';
     el.innerHTML = inner + '<span class="no">' + (i + 1) + '</span>';
     el.querySelectorAll('img[data-ko]').forEach(im => knockoutBg(im.src).then(u => { im.src = u; }));
     pg.appendChild(el);
@@ -14167,10 +14192,10 @@ function renderDocList() {
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/></svg>
           <span>${esc(d.title)}</span>
           ${lbls.map(l => '<span class="doc-label">' + esc(l) + '</span>').join('')}
-          ${state.marksPending?.[d.id] ? '<span class="mk-badge" title="서명자가 직접 추가한 내용" onclick="event.stopPropagation();openMarkReview(\'' + d.id + '\')">✚ 확인 ' + state.marksPending[d.id] + '건</span>' : ''}
+          ${state.marksPending?.[d.id] ? '<span class="mk-badge" title="서명자가 직접 추가한 내용" onclick="event.stopPropagation();openMarkReview(\'' + d.id + '\')"><svg class="ico" aria-hidden="true"><use href="#i-square-plus"/></svg> 확인 ' + state.marksPending[d.id] + '건</span>' : ''}
         </div>
         <div class="doc-signer">${esc(d.signer)}</div>
-        <div class="doc-date">${d.date}${d.scheduled_at && d.status==='scheduled' ? '<div class="sched-badge">🕒 '+d.scheduled_at+'</div>' : ''}${d.reminder_count ? '<div class="post-meta">🔔 리마인드 '+d.reminder_count+'회</div>' : ''}</div>
+        <div class="doc-date">${d.date}${d.scheduled_at && d.status==='scheduled' ? '<div class="sched-badge"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg> '+d.scheduled_at+'</div>' : ''}${d.reminder_count ? '<div class="post-meta"><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg> 리마인드 '+d.reminder_count+'회</div>' : ''}</div>
         <span class="status-badge ${cls}">${label}</span>
         <div class="row-menu-wrap">
           <button class="btn-dots" onclick="openDocMenu(event,'${d.id}')">•••</button>
@@ -14225,7 +14250,7 @@ function renderLabelFilter() {
   if (!state.labelsReady || !counts.length) { el.innerHTML = ''; return; }
   el.innerHTML = '<button class="lf-chip' + (state.labelFilter ? '' : ' on') + '" onclick="setLabelFilter(null)">전체</button>' +
     counts.map(([l, n]) => '<button class="lf-chip' + (state.labelFilter === l ? ' on' : '') +
-      '" onclick="setLabelFilter(this.dataset.l)" data-l="' + esc(l) + '">🏷 ' + esc(l) + ' <span>' + n + '</span></button>').join('');
+      '" onclick="setLabelFilter(this.dataset.l)" data-l="' + esc(l) + '"><svg class="ico" aria-hidden="true"><use href="#i-tag"/></svg> ' + esc(l) + ' <span>' + n + '</span></button>').join('');
 }
 function setLabelFilter(l) { state.labelFilter = l || null; renderDocList(); }
 
@@ -14342,7 +14367,7 @@ function deadlineFor(key) {
 // 보내기 전 확인 창에 넣는 문장
 function deadlineSentence(key) {
   const b = deadlineBase(key), o = dlOpt(state.dlChoice[key]);
-  return '⏰ 서명 기한: <b>' + fmtDeadlineKo(deadlineFor(key)) + '까지</b> (' + (b.sched ? '예약 시각' : '보내는 시각') + '부터 ' + o.label + ')';
+  return '<svg class="ico" aria-hidden="true"><use href="#i-alarm-clock"/></svg> 서명 기한: <b>' + fmtDeadlineKo(deadlineFor(key)) + '까지</b> (' + (b.sched ? '예약 시각' : '보내는 시각') + '부터 ' + o.label + ')';
 }
 function renderDeadlineChips(key) {
   const box = document.getElementById(key === 'create' ? 'dlCreate' : 'dlBulk');
@@ -14643,8 +14668,8 @@ function ccEntryFor(value, hintIso) {
 }
 function ccBtnLabel(value, hintIso) {
   const e = ccEntryFor(value, hintIso);
-  if (!e) return '<span class="cc-iso">🌐</span><span class="cc-no">+?</span><span class="cc-car">▾</span>';
-  return '<span class="cc-iso">' + esc(e.iso || '🌐') + '</span><span class="cc-no">+' + esc(e.cc + (e.area ? ' ' + e.area : '')) + '</span><span class="cc-car">▾</span>';
+  if (!e) return '<span class="cc-iso"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg></span><span class="cc-no">+?</span><span class="cc-car">▾</span>';
+  return '<span class="cc-iso">' + (e.iso ? esc(e.iso) : '<svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg>') + '</span><span class="cc-no">+' + esc(e.cc + (e.area ? ' ' + e.area : '')) + '</span><span class="cc-car">▾</span>';
 }
 // 국가 선택 + 번호 입력 — oninput 은 입력 칸의 처리 코드(this = 입력 칸)
 function phoneBoxHtml(value, placeholder, oninput, extraClass) {
@@ -15091,7 +15116,7 @@ function handleFileSelect(e) {
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/></svg>
         <div class="file-info"><div class="file-name">${esc(file.name)}</div><div class="file-size">${sizeStr}</div></div>
         <button class="btn-remove" onclick="removeFile()">✕</button>
-      </div>` + (state.convertedFrom ? '<div class="conv-done">✅ <b>' + esc(state.convertedFrom.kind) + ' 문서 「' + esc(state.convertedFrom.name) + '」를 PDF ' +
+      </div>` + (state.convertedFrom ? '<div class="conv-done"><svg class="ico" aria-hidden="true"><use href="#i-circle-check"/></svg> <b>' + esc(state.convertedFrom.kind) + ' 문서 「' + esc(state.convertedFrom.name) + '」를 PDF ' +
         state.convertedFrom.pages + '쪽으로 바꿨습니다.</b> 이 PDF 가 서명 문서가 됩니다. 다음 단계 미리보기에서 <b>원본과 모양 · 쪽 나눔이 같은지</b> 꼭 확인해 주세요. ' +
         '다르면 한글 · Word 에서 「PDF로 저장」한 파일을 올려 주세요.</div>' : '');
     document.getElementById('btnToStep2').disabled = false;
@@ -15218,7 +15243,7 @@ async function restoreCreateDraft(d) {
   // 맨 위 안내
   const card = document.querySelector('#createPage .create-container');
   document.getElementById('draftBar')?.remove();
-  if (card) card.insertAdjacentHTML('afterbegin', '<div class="draft-bar" id="draftBar"><span>💾 작성하던 내용을 되살렸습니다 (' + fmtDraftAt(d.at) + ' 저장). 접근 암호는 다시 넣어 주세요.</span>' +
+  if (card) card.insertAdjacentHTML('afterbegin', '<div class="draft-bar" id="draftBar"><span><svg class="ico" aria-hidden="true"><use href="#i-save"/></svg> 작성하던 내용을 되살렸습니다 (' + fmtDraftAt(d.at) + ' 저장). 접근 암호는 다시 넣어 주세요.</span>' +
     '<button type="button" onclick="if(confirm(\'작성하던 내용을 지우고 새로 작성할까요?\')){clearCreateDraft();goCreate({fresh:true});}">새로 작성</button></div>');
 }
 // 입력할 때마다 · 서명란을 옮길 때마다 저장 (잠깐 쉬었다가)
@@ -15314,7 +15339,7 @@ async function restoreBulkDraft(d) {
   bulkDraftFileSig = (d.fileName || '') + ':' + (d.fileSize || 0);
   const w = document.getElementById('bulkWizard');
   document.getElementById('bulkDraftBar')?.remove();
-  w.insertAdjacentHTML('afterbegin', '<div class="draft-bar" id="bulkDraftBar"><span>💾 작성하던 대량발송을 되살렸습니다 (' + fmtDraftAt(d.at) + ' 저장 · 명단 ' + state.bulkRows.length + '명). 접근 암호는 다시 넣어 주세요.</span>' +
+  w.insertAdjacentHTML('afterbegin', '<div class="draft-bar" id="bulkDraftBar"><span><svg class="ico" aria-hidden="true"><use href="#i-save"/></svg> 작성하던 대량발송을 되살렸습니다 (' + fmtDraftAt(d.at) + ' 저장 · 명단 ' + state.bulkRows.length + '명). 접근 암호는 다시 넣어 주세요.</span>' +
     '<button type="button" onclick="if(confirm(\'작성하던 대량발송을 지우고 새로 작성할까요?\')){clearBulkDraft();bulkReset(true,{fresh:true});}">새로 작성</button></div>');
 }
 ['input', 'change', 'mouseup', 'touchend'].forEach(ev =>
@@ -15494,13 +15519,13 @@ function addDateField()      { addField('date', 120, 30, '날짜'); }
 // mode: digits 숫자만 · letters 글자만(숫자 불가) · mixed 글자+숫자 · phone · email · date
 // 서버(esign.input_value_ok)와 같은 규칙으로 검사한다.
 const INPUT_KINDS = {
-  phone:   { icon: '📞', label: '연락처',    mode: 'phone',   hint: '숫자만',     w: 150, max: 13 },
-  address: { icon: '🏠', label: '주소',      mode: 'mixed',   hint: '글자+숫자',  w: 280, max: 120 },
-  date:    { icon: '📅', label: '날짜',      mode: 'date',    hint: '달력에서 선택', w: 120, max: 10 },
-  email:   { icon: '✉️', label: '이메일',    mode: 'email',   hint: '이메일 형식', w: 200, max: 100 },
-  name:    { icon: '👤', label: '이름',      mode: 'letters', hint: '글자만',     w: 120, max: 30 },
-  number:  { icon: '🔢', label: '숫자',      mode: 'digits',  hint: '숫자만',     w: 120, max: 30 },
-  text:    { icon: '✏️', label: '자유 입력', mode: 'mixed',   hint: '글자+숫자',  w: 220, max: 100 }
+  phone:   { icon: 'phone', label: '연락처',    mode: 'phone',   hint: '숫자만',     w: 150, max: 13 },
+  address: { icon: 'house', label: '주소',      mode: 'mixed',   hint: '글자+숫자',  w: 280, max: 120 },
+  date:    { icon: 'calendar', label: '날짜',      mode: 'date',    hint: '달력에서 선택', w: 120, max: 10 },
+  email:   { icon: 'mail', label: '이메일',    mode: 'email',   hint: '이메일 형식', w: 200, max: 100 },
+  name:    { icon: 'user', label: '이름',      mode: 'letters', hint: '글자만',     w: 120, max: 30 },
+  number:  { icon: 'hash', label: '숫자',      mode: 'digits',  hint: '숫자만',     w: 120, max: 30 },
+  text:    { icon: 'pencil', label: '자유 입력', mode: 'mixed',   hint: '글자+숫자',  w: 220, max: 100 }
 };
 const INPUT_MODES = { digits: '숫자만', letters: '글자만', mixed: '글자+숫자', phone: '휴대전화', email: '이메일', date: '날짜' };
 const IF_MODE_DESC = {
@@ -15534,10 +15559,10 @@ function renderInputPalette() {
   if (!box) return;
   box.innerHTML =
     Object.entries(INPUT_KINDS).map(([k, d]) =>
-      '<button type="button" class="ip-chip" onclick="addInputField(\'' + k + '\')">' + d.icon + ' ' + d.label +
+      '<button type="button" class="ip-chip" onclick="addInputField(\'' + k + '\')">' + ic(d.icon) + ' ' + d.label +
       ' <small>' + d.hint + '</small></button>').join('') +
     customInputs().map((c, i) =>
-      '<span class="ip-chip custom" role="button" tabindex="0" onclick="addCustomInputField(' + i + ')" title="' + esc(c.purpose || '') + '">🧩 ' +
+      '<span class="ip-chip custom" role="button" tabindex="0" onclick="addCustomInputField(' + i + ')" title="' + esc(c.purpose || '') + '"><svg class="ico" aria-hidden="true"><use href="#i-puzzle"/></svg> ' +
       esc(c.label) + ' <small>' + (INPUT_MODES[c.mode] || '') + '</small>' +
       '<span class="x" onclick="event.stopPropagation();deleteCustomInput(' + i + ')" title="목록에서 지우기">✕</span></span>').join('') +
     '<button type="button" class="ip-chip add" onclick="openInputDef()">＋ 기입 방법 추가</button>';
@@ -15567,7 +15592,7 @@ function deleteCustomInput(i) {
 // 배치한 기입 항목에 보이는 글자
 function inputFieldLabel(f) {
   const nm = state.feBulk ? bulkSignerName(f.signerIdx || 0) : (state.signers[f.signerIdx || 0]?.name || SIGNER_LABELS[f.signerIdx || 0]);
-  const icon = f.kind === 'custom' ? '🧩' : (INPUT_KINDS[f.kind]?.icon || '');
+  const icon = f.kind === 'custom' ? ic('puzzle') : (INPUT_KINDS[f.kind] ? ic(INPUT_KINDS[f.kind].icon) : '');
   return esc(nm) + ' · ' + icon + ' ' + esc(f.label) + (f.required ? '' : ' (선택)');
 }
 
@@ -15685,8 +15710,8 @@ function renderField(f, pageEl) {
   el.id = f.id;
   el.setAttribute('data-signer', f.signerIdx || 0);
   el.style.cssText = `left:${f.x}px;top:${f.y}px;width:${f.w}px;height:${f.h}px;`;
-  el.innerHTML = (isInput ? inputFieldLabel(f) : f.type === 'markarea' ? '✚ ' + esc(f.label) : f.label) + '<div class="resize-handle"></div>' +
-    (isInput ? `<div class="edit-field" onclick="openInputDef('${f.id}')" title="이름 · 필수 여부 고치기">✎</div>` : '') +
+  el.innerHTML = (isInput ? inputFieldLabel(f) : f.type === 'markarea' ? '<svg class="ico" aria-hidden="true"><use href="#i-square-plus"/></svg> ' + esc(f.label) : f.label) + '<div class="resize-handle"></div>' +
+    (isInput ? `<div class="edit-field" onclick="openInputDef('${f.id}')" title="이름 · 필수 여부 고치기"><svg class="ico" aria-hidden="true"><use href="#i-pencil"/></svg></div>` : '') +
     `<div class="remove-field" onclick="removeField('${f.id}')">✕</div>`;
   el.addEventListener('mousedown', startDrag);
   el.addEventListener('touchstart', startDrag, { passive: false });
@@ -15903,7 +15928,7 @@ async function createDocument() {
     if (cn) {
       const ac = (accessCode && accessCode.length >= 4) ? accessCode : '';
       cn.style.display = ac ? 'block' : 'none';
-      cn.innerHTML = ac ? '🔐 접근 암호 <b>' + esc(ac) + '</b> — 알림톡에는 담기지 않습니다.<br>' +
+      cn.innerHTML = ac ? '<svg class="ico" aria-hidden="true"><use href="#i-lock-keyhole"/></svg> 접근 암호 <b>' + esc(ac) + '</b> — 알림톡에는 담기지 않습니다.<br>' +
         esc(data.signers.map(s => s.name).join(', ')) + ' 님께 <b>전화나 별도 문자로 직접</b> 알려주세요.' : '';
     }
     renderShareLinks(base, data.signers);
@@ -15911,7 +15936,7 @@ async function createDocument() {
     if (sn) {
       if (data.status === 'scheduled') {
         sn.style.display = 'block';
-        sn.innerHTML = '🕒 <strong>' +
+        sn.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg> <strong>' +
           new Date(data.scheduled_at).toLocaleString('ko-KR') +
           '</strong> 부터 링크가 열립니다.<br>그 전에 보내면 서명자에게 대기 안내가 표시됩니다.';
       } else { sn.style.display = 'none'; }
@@ -16041,7 +16066,7 @@ async function openAfterNote(docId) {
   if (error || !data?.ok) { showToast('서명 후 안내를 불러오지 못했습니다. ' + (data?.error || error?.message || '')); return; }
   let ov = document.getElementById('anModal');
   if (!ov) { ov = document.createElement('div'); ov.id = 'anModal'; ov.className = 'modal-overlay'; document.body.appendChild(ov); }
-  ov.innerHTML = '<div class="modal" style="max-width:520px;"><div class="modal-header"><h3>📌 서명 후 안내</h3></div><div class="modal-body">' +
+  ov.innerHTML = '<div class="modal" style="max-width:520px;"><div class="modal-header"><h3><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg> 서명 후 안내</h3></div><div class="modal-body">' +
     '<p class="bulk-hint" style="margin:0 0 12px;">「' + esc(data.title || '') + '」 — 서명을 <b>마친 서명자에게만</b> 서명 완료 화면과 서명 링크에 보입니다. ' +
       '이미 서명한 사람도 서명 링크를 다시 열면 바뀐 내용이 보입니다. 둘 다 비우고 저장하면 지웁니다.</p>' +
     '<div class="an-form" style="margin:0;"><div class="form-group" style="margin-bottom:10px;"><label>안내 문구 <span class="an-count" id="anEditCount">0 / 200</span></label>' +
@@ -16075,9 +16100,9 @@ function afterNoteHtml(a) {
   let link = '', host = '';
   const l = normAfterLink(a.link);
   if (l.link) { try { host = new URL(l.link).hostname; link = l.link; } catch (e) {} }
-  return '<div class="an-h">📌 ' + st('an_title') + '</div>' +
+  return '<div class="an-h"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg> ' + st('an_title') + '</div>' +
     (a.note ? '<div class="an-t">' + esc(a.note) + '</div>' : '') +
-    (link ? '<a class="an-link" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer nofollow">🔗 ' + st('an_open') + ' <small>' + esc(host) + '</small></a>' +
+    (link ? '<a class="an-link" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer nofollow"><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg> ' + st('an_open') + ' <small>' + esc(host) + '</small></a>' +
             '<p class="an-w">' + st('an_warn') + '</p>' : '');
 }
 async function renderAfterNoteBox() {
@@ -16107,7 +16132,7 @@ function openRerequest(docId) {
   }
   const signers = (d.signers || []).slice().sort((a, b) => (a.order_index || 0) - (b.order_index || 0));
   ov.innerHTML =
-    '<div class="modal" style="max-width:500px;"><div class="modal-header"><h3>↻ 재요청하기</h3></div><div class="modal-body">' +
+    '<div class="modal" style="max-width:500px;"><div class="modal-header"><h3><svg class="ico" aria-hidden="true"><use href="#i-rotate-cw"/></svg> 재요청하기</h3></div><div class="modal-body">' +
       '<p style="font-size:13.5px;line-height:1.7;margin-bottom:6px;"><b>' + esc(d.title) + '</b></p>' +
       (d.status === 'complete' ? '<div class="dl-confirm" style="background:#fff7ed;border-color:#fdba74;color:#7c2d12;margin:0 0 10px;">완료된 문서입니다. 재요청하면 <b>완료가 풀리고</b>, 고른 분이 다시 서명해야 문서가 다시 완료됩니다.</div>' : '') +
       '<label style="font-size:13px;font-weight:700;">누구에게 다시 받을까요?</label>' +
@@ -16142,8 +16167,8 @@ function renderRrDeadline() {
   box.innerHTML = opts.map(o => '<button type="button" class="dl-chip' + (r.k === o.k ? ' on' : '') +
     '" onclick="state.rrReq.k=\'' + o.k + '\';renderRrDeadline()">' + o.label + '</button>').join('');
   const until = r.k === 'keep' ? (d?.deadline_at ? new Date(d.deadline_at) : null) : new Date(Date.now() + dlOpt(r.k).min * 60000);
-  document.getElementById('rrDlPrev').innerHTML = until ? '⏰ <b>' + fmtDeadlineKo(until) + '까지</b> 다시 서명할 수 있습니다.'
-    : (r.keepOk ? '⏰ 서명 기한 없음' : '⏰ 기한이 지났습니다. 새 기한을 골라 주세요.');
+  document.getElementById('rrDlPrev').innerHTML = until ? '<svg class="ico" aria-hidden="true"><use href="#i-alarm-clock"/></svg> <b>' + fmtDeadlineKo(until) + '까지</b> 다시 서명할 수 있습니다.'
+    : (r.keepOk ? '<svg class="ico" aria-hidden="true"><use href="#i-alarm-clock"/></svg> 서명 기한 없음' : '<svg class="ico" aria-hidden="true"><use href="#i-alarm-clock"/></svg> 기한이 지났습니다. 새 기한을 골라 주세요.');
 }
 async function submitRerequest() {
   const r = state.rrReq;
@@ -16195,7 +16220,7 @@ async function loadRerequestBanner(token) {
   try {
     const { data, error } = await sb.rpc('esign_rerequest_info', { p_token: token });
     if (error || !data?.ok || !data.note) return;
-    box.innerHTML = '<h4>🔁 ' + st('rr_title') + (data.at ? '<small>' + fmtSignDate(data.at) + '</small>' : '') + '</h4>' +
+    box.innerHTML = '<h4><svg class="ico" aria-hidden="true"><use href="#i-rotate-cw"/></svg> ' + st('rr_title') + (data.at ? '<small>' + fmtSignDate(data.at) + '</small>' : '') + '</h4>' +
       '<div class="rr-note">' + esc(data.note) + '</div><p>' + st('rr_hint') + '</p>';
     box.style.display = '';
   } catch (e) { /* 기능이 없는 서버 */ }
@@ -16235,7 +16260,7 @@ function renderExtend() {
     after = '문서마다 지금 기한에서 <b>' + o.label + '</b> 늘립니다. 이미 기한이 지난 문서는 지금부터 셉니다.';
   }
   ov.innerHTML =
-    '<div class="modal" style="max-width:460px;"><div class="modal-header"><h3>⏰ 서명 기한 연장</h3></div><div class="modal-body">' + now +
+    '<div class="modal" style="max-width:460px;"><div class="modal-header"><h3><svg class="ico" aria-hidden="true"><use href="#i-alarm-clock"/></svg> 서명 기한 연장</h3></div><div class="modal-body">' + now +
       '<div class="dl-chips">' + DL_OPTS.map(x =>
         '<button type="button" class="dl-chip' + (r.k === x.k ? ' on' : '') + '" onclick="state.exReq.k=\'' + x.k + '\';renderExtend()">+ ' + x.label + '</button>').join('') + '</div>' +
       '<div class="dl-confirm">' + after + '</div>' +
@@ -16290,10 +16315,10 @@ function confirmRecipients(signers, deadlineHtml) {
         '<div class="rc-list">' + signers.map((s, i) =>
           '<div class="rc-row"><span class="signer-num" style="background:' + SIGNER_COLORS[i] + '">' + (i + 1) + '</span>' +
           '<span class="nm">' + esc(s.name.trim()) + '</span><span class="ph">' + esc(fmtPhone(s.phone)) +
-          (isIntlPhone(s.phone) && phoneCC(s.phone) !== '82' ? ' 🌐' : '') + '</span></div>').join('') +
+          (isIntlPhone(s.phone) && phoneCC(s.phone) !== '82' ? ' <svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg>' : '') + '</span></div>').join('') +
         '</div>' +
         (signers.some(s => isIntlPhone(s.phone) && phoneCC(s.phone) !== '82')
-          ? '<p class="bulk-hint" style="margin-top:8px;">🌐 해외 번호는 그 번호로 <b>카카오톡에 가입한 경우에만</b> 알림톡이 도착하고, 실패해도 문자로 대신 가지 않습니다. 번호가 그 사람의 카카오톡 가입 번호인지 한 번 더 확인해 주세요.</p>' : '') +
+          ? '<p class="bulk-hint" style="margin-top:8px;"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg> 해외 번호는 그 번호로 <b>카카오톡에 가입한 경우에만</b> 알림톡이 도착하고, 실패해도 문자로 대신 가지 않습니다. 번호가 그 사람의 카카오톡 가입 번호인지 한 번 더 확인해 주세요.</p>' : '') +
         (deadlineHtml ? '<div class="dl-confirm">' + deadlineHtml + '</div>' : '') +
         '<label style="display:flex;gap:8px;align-items:center;margin-top:14px;font-size:13.5px;cursor:pointer;">' +
           '<input type="checkbox" id="rcCheck" style="width:18px;height:18px;"> 이름 · 전화번호 · 서명 기한을 모두 확인했습니다</label>' +
@@ -16319,7 +16344,7 @@ function renderShareLinks(base, signers) {
       '<span class="signer-num" style="background:'+SIGNER_COLORS[i]+'">'+(i+1)+'</span>' +
       '<div class="signer-link-info"><div class="sl-name">'+esc(s.name)+'</div>' +
       '<div class="sl-phone" style="font-weight:700;color:var(--navy);">'+esc(fmtPhone(s.phone))+'</div></div>' +
-      '<span class="sl-alim">💬 알림톡</span>' +
+      '<span class="sl-alim"><svg class="ico" aria-hidden="true"><use href="#i-message-circle"/></svg> 알림톡</span>' +
     '</div>'
   ).join('');
 }
@@ -16462,7 +16487,7 @@ async function submitSignature() {
       openPdfOverlay({
         title: st('pvs_title'), bytes, back: st('pvs_edit'),
         note: left <= 1 ? st('pvs_last') : st('pvs_note'),
-        actions: [{ label: st('pvs_submit'), primary: true, onClick: btn => submitPendingSignature(btn) }]
+        actions: [{ label: st('pvs_submit'), icon: 'check', primary: true, onClick: btn => submitPendingSignature(btn) }]
       });
       return;
     }
@@ -16502,7 +16527,7 @@ async function submitPendingSignature(btn) {
   const pend = state.pendingSig;
   if (!pend) return;
   const { methodKey, sigData } = pend;
-  const label = btn ? btn.textContent : '';
+  const label = btn ? btn.innerHTML : '';
   if (btn) { btn.disabled = true; btn.textContent = st('processing'); }
 
   try {
@@ -16550,7 +16575,7 @@ async function submitPendingSignature(btn) {
   } catch (e) {
     showToast(st('sign_net_err'));
   } finally {
-    if (btn) { btn.disabled = false; btn.textContent = label; }
+    if (btn) { btn.disabled = false; btn.innerHTML = label; }
   }
 }
 // 제출한 뒤 내가 서명한 문서 보기
@@ -16568,7 +16593,7 @@ async function viewMySignedDoc(btn) {
 // ===== 서명 되돌리기 =====
 // 서명 후 30분 안, 다른 서명자가 남아 있을 때만. 기입 항목 · 직접 추가한 내용은 그대로 남는다.
 function undoBoxHtml() {
-  return '<div class="undo-box"><button type="button" class="btn-undo" onclick="undoMySignature(this)">' + st('undo_btn') + '</button>' +
+  return '<div class="undo-box"><button type="button" class="btn-undo" onclick="undoMySignature(this)">' + ic('undo-2') + ' ' + st('undo_btn') + '</button>' +
     '<p>' + st('undo_note') + '</p></div>';
 }
 async function undoMySignature(btn) {
@@ -16579,14 +16604,14 @@ async function undoMySignature(btn) {
     if (error || !data?.ok) {
       const code = data?.error || '';
       showToast(st('undo_err_' + code) !== 'undo_err_' + code ? st('undo_err_' + code) : st('undo_err_default'));
-      if (btn) { btn.disabled = false; btn.textContent = st('undo_btn'); }
+      if (btn) { btn.disabled = false; btn.innerHTML = ic('undo-2') + ' ' + st('undo_btn'); }
       return;
     }
     showToast(st('undo_ok'), true);
     setTimeout(() => location.reload(), 900);   // 서명 전 화면으로 (입력 · 추가한 내용은 서버에 그대로)
   } catch (e) {
     showToast(st('undo_err_default'));
-    if (btn) { btn.disabled = false; btn.textContent = st('undo_btn'); }
+    if (btn) { btn.disabled = false; btn.innerHTML = ic('undo-2') + ' ' + st('undo_btn'); }
   }
 }
 
@@ -16595,7 +16620,7 @@ function showSignComplete(result) {
   c.innerHTML =
     '<div style="background:var(--card);border-radius:var(--radius-lg);padding:48px 32px;' +
     'text-align:center;box-shadow:var(--shadow-sm);border:1px solid var(--border);">' +
-      '<div style="font-size:56px;margin-bottom:16px;">✅</div>' +
+      '<div class="done-ic"><svg class="ico" aria-hidden="true"><use href="#i-circle-check"/></svg></div>' +
       '<h2 style="font-size:22px;margin-bottom:10px;">' + st('done_title') + '</h2>' +
       '<p style="color:var(--text-secondary);font-size:14px;line-height:1.7;margin-bottom:20px;">' +
         (result.all_completed ? st('done_all') : st('done_remaining', { n: result.remaining })) +
@@ -16608,7 +16633,7 @@ function showSignComplete(result) {
         st('audit_device') + ': ' + esc(result.device ? result.device.os + ' / ' + result.device.browser : st('recorded')) +
         '</p></div>' +
       (state.signedNow && state.signData?.document?.file_type === 'pdf'
-        ? '<button type="button" class="btn-secondary" style="margin-top:14px;width:100%;max-width:340px;padding:12px;" onclick="viewMySignedDoc(this)">📄 ' + st('pvs_mine_btn') + '</button>' : '') +
+        ? '<button type="button" class="btn-secondary" style="margin-top:14px;width:100%;max-width:340px;padding:12px;" onclick="viewMySignedDoc(this)"><svg class="ico" aria-hidden="true"><use href="#i-file-text"/></svg> ' + st('pvs_mine_btn') + '</button>' : '') +
       '<div id="afterNoteDone"></div>' +
       '<p class="ip-notice">' + st('done_legal') + '</p>' +
       (result.all_completed ? '' : undoBoxHtml()) +
@@ -16638,7 +16663,7 @@ async function loadSignPromo(token) {
   if (closed || !document.getElementById('signPage').classList.contains('active')) return;
   const bar = document.createElement('div');
   bar.className = 'io-ad-bar'; bar.id = 'ioAdBar';
-  bar.innerHTML = '<div class="ic">✍️</div>' +
+  bar.innerHTML = '<div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-signature"/></svg></div>' +
     '<div class="tx"><b>이 서명 요청도 인투오피스로 왔어요.</b><br>계약서 · 동의서, 우리도 카톡으로 보내 볼까요?</div>' +
     // 서명 중에는 새 창으로 열어 서명 화면을 잃지 않게 한다
     '<a class="go" href="' + PROMO_URL() + '" target="_blank" rel="noopener">무료 체험</a>' +
