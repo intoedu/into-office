@@ -32,10 +32,9 @@
 </script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
-<!-- 서명 · 도장 생성용 한글 손글씨 / 명조 서체 -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Nanum+Brush+Script&family=Mrs+Saint+Delafield&family=Gaegu:wght@700&family=Dokdo&family=Hi+Melody&family=Gamja+Flower&family=Poor+Story&family=Single+Day&family=Nanum+Myeongjo:wght@800&display=swap" rel="stylesheet">
+<!-- 서명 · 도장 생성용 한글 손글씨 / 명조 서체는 처음부터 불러오지 않는다 (설정 파일만 압축 113KB · 화면 표시를 막음).
+     서명 · 도장을 만들거나 그릴 때 ensureHandFonts() 가 불러온다 -->
+<link rel="dns-prefetch" href="https://fonts.googleapis.com">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.9.155/pdf.min.mjs" type="module"></script>
 <script src="https://cdn.jsdelivr.net/npm/signature_pad@5.0.4/dist/signature_pad.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
@@ -4634,7 +4633,7 @@ async function routeByProfile() {
 // ============================================================
 const SB_FN_ADMIN = SB_URL + '/functions/v1/esign-admin';
 const APP_URL = shareBase();
-const BUILD = '2026-12-04.8';   // 배포 확인용. 화면 하단과 콘솔에 표시된다.
+const BUILD = '2026-12-04.9';   // 배포 확인용. 화면 하단과 콘솔에 표시된다.
 
 
 // ============================================================
@@ -5730,6 +5729,32 @@ async function saveSignersToContacts(signers) {
 // ============================================================
 // 사인 · 도장 보관함
 // ============================================================
+
+// 서명 · 도장용 손글씨 / 명조 서체 (구글 폰트) — 처음 필요할 때 한 번만 설정 파일을 불러온다.
+// 모든 화면이 열릴 때마다 받으면 화면 표시가 늦어지므로 <head> 에서 뺐다.
+// 불러온 뒤에는 예전과 같다: 실제 글꼴 파일은 그 글자를 그릴 때 받는다.
+// 막힌 환경(사내 방화벽 · 오프라인)에서는 오래 기다리지 않고 넘어간다 → 대체 글꼴 · 대체 스타일로 그린다 (예전과 같음)
+function ensureHandFonts() {
+  if (ensureHandFonts.p) return ensureHandFonts.p;
+  const href = 'https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Nanum+Brush+Script&family=Mrs+Saint+Delafield' +
+    '&family=Gaegu:wght@700&family=Dokdo&family=Hi+Melody&family=Gamja+Flower&family=Poor+Story&family=Single+Day' +
+    '&family=Nanum+Myeongjo:wght@800&display=swap';
+  return (ensureHandFonts.p = new Promise(resolve => {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet'; link.href = href; link.id = 'handFontsCss';
+    const done = () => { clearTimeout(timer); resolve(); };
+    const timer = setTimeout(done, 4000);
+    link.onload = done;
+    link.onerror = () => { link.remove(); ensureHandFonts.p = null; done(); };   // 다음에 다시 시도
+    document.head.appendChild(link);
+  }));
+}
+// 손글씨 서체를 그 글자까지 내려받은 뒤 돌아온다 (캔버스에 그리기 전에)
+async function loadHandFont(spec, text) {
+  await ensureHandFonts();
+  try { await document.fonts.load(spec, text); } catch (e) {}
+}
+
 const SIGN_FONTS = [
   'Nanum Pen Script', 'Nanum Brush Script', 'Gaegu', 'Dokdo',
   'Hi Melody', 'Gamja Flower', 'Poor Story', 'Single Day'
@@ -5774,7 +5799,7 @@ const SIG_STYLES = [
 
 async function mkRenderSignature(name, opt) {
   const W = 340, H = 170, R = 2;
-  if (opt.font) { try { await document.fonts.load('80px "' + opt.font + '"', name); } catch (e) {} }
+  if (opt.font) await loadHandFont('80px "' + opt.font + '"', name);
 
   const c = document.createElement('canvas');
   c.width = W * R; c.height = H * R;
@@ -5952,7 +5977,7 @@ async function mkGenerateFonts() {
   grid.innerHTML = '<div class="empty-sm" style="grid-column:1/-1;">생성 중...</div>';
 
   // 손글씨 서체를 먼저 불러온 뒤, 실제로 적용된 것만 사용한다
-  await Promise.all(SIGN_FONTS.map(f => document.fonts.load('80px "' + f + '"', name).catch(() => {})));
+  await Promise.all(SIGN_FONTS.map(f => loadHandFont('80px "' + f + '"', name)));
 
   const imgs = [];
   for (let i = 0; i < SIGN_FONTS.length; i++) {
@@ -5964,15 +5989,19 @@ async function mkGenerateFonts() {
     '<div class="mk-item" onclick="mkPick(this,\'font\',' + i + ')"><img src="' + src + '" alt="서명 후보"></div>').join('');
 }
 
-function mkGenerateStamps() {
+async function mkGenerateStamps() {
   const name = document.getElementById('mkStampName').value.trim();
   if (!name) { showToast('성명 또는 회사명을 입력해주세요.'); return; }
   if (name.length > 10) { showToast('10자 이내로 입력해주세요.'); return; }
   const kind = document.getElementById('mkStampKind').value;
   const base = kind === 'company' ? name : name;
+  // 도장 글자(나눔명조)를 그 글자까지 받은 뒤 그린다 — 받기 전에 그리면 대체 글꼴로 남는다
+  const grid = document.getElementById('mkStampGrid');
+  grid.innerHTML = '<div class="empty-sm" style="grid-column:1/-1;">생성 중...</div>';
+  await loadHandFont('800 80px "Nanum Myeongjo"', base + '印');
   const imgs = STAMP_STYLES.map(st => mkRenderStamp(base, st));
   state.mkStampImgs = imgs;
-  document.getElementById('mkStampGrid').innerHTML = imgs.map((src, i) =>
+  grid.innerHTML = imgs.map((src, i) =>
     '<div class="mk-item" onclick="mkPick(this,\'stamp\',' + i + ')"><img src="' + src + '" alt="도장 후보"></div>').join('');
 }
 
@@ -6368,6 +6397,14 @@ function renderBulkPartyA() {
       '<p class="pa-hint">보내기 전에 <b>한 번만 서명</b>하면 <b>모든 문서에 같은 서명</b>이 들어갑니다. 알림톡은 <b>을에게만</b> 가고, 을이 서명하면 문서가 바로 완료됩니다. ' +
         '3단계에서 위쪽 선택 칸으로 <b>갑 서명란 · 을 서명란</b>을 따로 놓으세요.</p>'
       : '');
+  // 갑 서명이 글자 서명이면 손글씨 서체를 그 글자까지 받은 뒤 다시 그린다
+  if (on && a.sig?.method === 'typed') {
+    const tt = parseTypedSig(a.sig.data, bulkPartyAName());
+    loadTypedFont(tt).then(() => {
+      const im = box.querySelector('.pa-prev img');
+      if (im && state.bulkA.sig === a.sig) im.src = typedSigToPng(tt.name, 180, 64, tt.font, tt.text);
+    });
+  }
 }
 function bulkSetPair(on) {
   const flds = state.feBulk ? state.fields : (state.bulkFieldsSaved || []);
@@ -6431,7 +6468,17 @@ function openPartyASign() {
     state.paPad = new SignaturePad(c, { backgroundColor: 'rgba(0,0,0,0)', penColor: '#0e2d4d', minWidth: 1.5, maxWidth: 3 });
   }, 30);
   if (state.paTab === 'vault') loadPartyAVault();
-  if (state.paTab === 'typed') TYPED_FONTS.forEach(f => loadTypedFont({ font: f.key }).then?.(() => {}));
+  // 이름 필기체: 손글씨 서체를 그 글자까지 받은 뒤 다시 그린다 (받기 전에는 대체 글꼴로 먼저 보인다)
+  if (state.paTab === 'typed') {
+    const n0 = nm || '홍길동';
+    Promise.all(TYPED_FONTS.map(f => loadTypedFont({ name: n0, font: f.key, text: f.latin ? romanizeName(n0) : null }))).then(() => {
+      if (!ov.classList.contains('active') || state.paTab !== 'typed') return;
+      ov.querySelectorAll('.pa-fonts img').forEach((im, i) => {
+        const f = TYPED_FONTS[i];
+        if (f) im.src = typedSigToPng(n0, 130, 56, f.key, f.latin ? romanizeName(n0) : null);
+      });
+    });
+  }
 }
 async function loadPartyAVault() {
   const grid = document.getElementById('paVault');
@@ -10284,7 +10331,7 @@ async function loadTypedFont(t) {
   const st = typedStyle(t?.font);
   const txt = typedText(t);
   if (!st || !txt) return;
-  try { await document.fonts.load((st.weight || 400) + ' 48px "' + st.family + '"', txt); } catch (e) {}
+  await loadHandFont((st.weight || 400) + ' 48px "' + st.family + '"', txt);
 }
 
 // 한글 이름 → 영문 (국어의 로마자 표기법 기본 규칙 + 흔한 성씨 관용 표기). 예) 홍길동 → Gildong Hong
@@ -10394,6 +10441,7 @@ function typedSigToPng(name, w, h, key, text) {
   ctx.clearRect(0, 0, c.width, c.height);
   ctx.fillStyle = ctx.strokeStyle = '#0e2d4d';
   const tf = key && typedStyle(key);
+  if (tf) ensureHandFonts();   // 안전장치: 손글씨로 그리는 곳은 어디든 설정 파일을 불러오게 한다 (기다리지는 않음)
   if (tf?.sign) {
     drawSignStyle(ctx, c.width, c.height, typedText({ name, font: key, text }), tf);
     return c.toDataURL('image/png');
@@ -15868,15 +15916,21 @@ function renderMarkReviewOverlays() {
     el.style.cssText = 'left:' + (m.x * W) + 'px;top:' + (m.y * H) + 'px;width:' + w + 'px;height:' + h + 'px;';
     let inner = '';
     const s = sg[m.signer_id];
+    let typedSig = null;
     if (m.kind === 'check') inner = '<img alt="체크" src="' + checkToPng(w, h) + '">';
     else if (m.kind === 'text') inner = '<img alt="" src="' + fieldTextToPng(m.value || '', w, h, fitMaxFont(W, H)) + '">';
     else if (s?.status === 'signed' && s.sig_method === 'typed') {
-      const t = parseTypedSig(s.sig_data, s.name);
-      inner = '<img alt="" src="' + typedSigToPng(t.name, w, h, t.font, t.text) + '">';
+      typedSig = parseTypedSig(s.sig_data, s.name);
+      inner = '<img alt="" data-typed="1" src="' + typedSigToPng(typedSig.name, w, h, typedSig.font, typedSig.text) + '">';
     } else if (s?.status === 'signed' && String(s.sig_data || '').startsWith('data:image')) inner = '<img alt="" data-ko="1" src="' + s.sig_data + '">';
     else inner = '<span style="margin:auto;"><svg class="ico" aria-hidden="true"><use href="#i-signature"/></svg></span>';
     el.innerHTML = inner + '<span class="no">' + (i + 1) + '</span>';
     el.querySelectorAll('img[data-ko]').forEach(im => knockoutBg(im.src).then(u => { im.src = u; }));
+    // 필기체가 아직 내려받아지지 않았으면 받은 뒤 다시 그린다
+    if (typedSig?.font) {
+      const im = el.querySelector('img[data-typed]');
+      loadTypedFont(typedSig).then(() => { if (im?.isConnected) im.src = typedSigToPng(typedSig.name, w, h, typedSig.font, typedSig.text); });
+    }
     pg.appendChild(el);
   });
 }
@@ -16829,7 +16883,8 @@ function convCutRow(ctx, w, from, to) {
 }
 async function docxToPdf(buf, progress) {
   await loadScriptOnce(CONV_LIB.jszip);
-  await Promise.all([loadScriptOnce(CONV_LIB.docx), loadScriptOnce(CONV_LIB.h2c)]);
+  // 손글씨 · 명조 서체 설정도 미리 (워드 문서가 그 서체를 쓰면 예전처럼 적용되도록)
+  await Promise.all([loadScriptOnce(CONV_LIB.docx), loadScriptOnce(CONV_LIB.h2c), ensureHandFonts()]);
   const host = document.createElement('div');
   host.style.cssText = 'position:fixed;left:-30000px;top:0;width:1200px;background:#fff;';
   document.body.appendChild(host);
