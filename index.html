@@ -14633,19 +14633,39 @@ async function cdPrefetch(pg, url) {
 }
 const cdLum = (d, p) => 0.299 * d[p * 4] + 0.587 * d[p * 4 + 1] + 0.114 * d[p * 4 + 2];
 // 누른 곳이 글자 · 선 위면 가장 가까운 밝은 점에서 시작한다
-function cdSeed(c, x, y, rad) {
-  const { W, H, data } = c;
+// 누른 곳 가까이의 칸 바탕 한 점. 둘레까지 같은 밝은 색인 점을 먼저 찾는다 —
+// 밝은 금색 테두리 같은 가는 선이나 글자 속 구멍 위를 눌렀으면 가장 가까운 칸 바탕으로 옮긴다
+function cdSeed(c, x, y, rad, vis) {
+  const { W, H, data, sx } = c;
   x = Math.round(x); y = Math.round(y);
-  for (let r = 0; r <= rad; r++) {
-    for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
-      if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
-      const xx = x + dx, yy = y + dy;
-      if (xx < 0 || yy < 0 || xx >= W || yy >= H) continue;
-      if (cdLum(data, yy * W + xx) >= CD_LIGHT) return [xx, yy];
+  const s = Math.max(1, Math.round(sx * 0.7));
+  const light = (xx, yy) => cdLum(data, yy * W + xx) >= CD_LIGHT;
+  const steady = (xx, yy) => {
+    if (xx < s || yy < s || xx + s >= W || yy + s >= H) return false;
+    const i0 = (yy * W + xx) * 4;
+    for (let v = -s; v <= s; v++) for (let u = -s; u <= s; u++) {
+      const p = (yy + v) * W + xx + u, i = p * 4;
+      if (cdLum(data, p) < CD_LIGHT || Math.abs(data[i] - data[i0]) > CD_TOL ||
+        Math.abs(data[i + 1] - data[i0 + 1]) > CD_TOL || Math.abs(data[i + 2] - data[i0 + 2]) > CD_TOL) return false;
     }
-  }
-  return null;
+    return true;
+  };
+  const near = (R, ok) => {
+    for (let r = 0; r <= R; r++) {
+      for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
+        if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
+        const xx = x + dx, yy = y + dy;
+        if (xx < 0 || yy < 0 || xx >= W || yy >= H || vis?.[yy * W + xx]) continue;
+        if (ok(xx, yy)) return [xx, yy];
+      }
+    }
+    return null;
+  };
+  return near(Math.ceil(rad * 1.6), steady) || near(rad, light);
 }
+// 채운 영역이 선(테두리)뿐인지 — 넓게 퍼졌는데 속이 거의 비었다
+const cdThin = (c, r) => (r.maxX - r.minX + 1) > 3 * c.sx && (r.maxY - r.minY + 1) > 3 * c.sy &&
+  r.count < (r.maxX - r.minX + 1) * (r.maxY - r.minY + 1) * 0.3;
 // 같은 색으로 이어진 영역을 채워 나간다. cap 을 넘으면 칸이 아니다(종이 바탕 등)
 function cdFlood(c, x, y, vis, tag, cap) {
   const { W, H, data: d } = c;
@@ -14754,9 +14774,15 @@ function cdDetect(pg, px, py, opt = {}) {
   if (!c) return { kind: 'free', bound: pageR };
   const { W, H, sx, sy } = c;
   const ax = Math.max(0, Math.min(W - 1, px * sx)), ay = Math.max(0, Math.min(H - 1, py * sy));
-  const vis = new Uint8Array(W * H);
-  const seed = cdSeed(c, ax, ay, Math.ceil(2.5 * sx));
-  const main = seed ? cdFlood(c, seed[0], seed[1], vis, 1, Math.floor(W * H * 0.22)) : null;
+  const vis = new Uint8Array(W * H), rad = Math.ceil(2.5 * sx), cap = Math.floor(W * H * 0.22);
+  let main = null;
+  for (let t = 0, seed = cdSeed(c, ax, ay, rad, vis); seed && t < 3; t++, seed = cdSeed(c, ax, ay, rad, vis)) {
+    main = cdFlood(c, seed[0], seed[1], vis, 1, cap);
+    if (main.leak || !cdThin(c, main)) break;
+    // 굵은 밝은 테두리를 채웠다 — 그 선은 빼 두고 가까운 칸 바탕에서 다시
+    for (let yy = main.minY; yy <= main.maxY; yy++) for (let xx = main.minX; xx <= main.maxX; xx++) if (vis[yy * W + xx] === 1) vis[yy * W + xx] = 3;
+    main = null;
+  }
   const toCss = r => ({ x: r.minX / sx, y: r.minY / sy, w: (r.maxX - r.minX + 1) / sx, h: (r.maxY - r.minY + 1) / sy });
   if (opt.boxes !== false) {
     const box = (main && !main.leak && cdIsBox(c, main, cssW)) ? main : cdBoxNear(c, ax, ay, vis, 9 * sx, cssW);
