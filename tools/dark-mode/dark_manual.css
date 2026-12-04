@@ -32,3 +32,5 @@ html[data-mode="dark"] [style*="background:white"], html[data-mode="dark"] [styl
 html[data-mode="dark"] [style*="background:#f8fafc"] { background-color:var(--card) !important; }
 html[data-mode="dark"] [style*="color:var(--navy)"] { color:var(--navy-text) !important; }
 html[data-mode="dark"] [style*="color:#1a2a3a"], html[data-mode="dark"] [style*="color:#333"], html[data-mode="dark"] [style*="color:#111"] { color:var(--text) !important; }
+/* 서명 순서 단계 연결선 — 자동 계산 색은 어두운 바탕에서 거의 안 보여 조금 밝게 (자동 계산보다 앞서도 이기게 .ss-box 를 붙인다) */
+html[data-mode="dark"] .ss-box .ss-list > li + li::before { background:#3a3264; }
