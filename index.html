@@ -386,7 +386,10 @@ input,select,textarea { font-family:inherit; }
 .signer-acct b { font-size:14.5px; color:#3730a3; }
 .signer-acct p { font-size:12.5px; color:var(--text-secondary); margin-top:3px; line-height:1.6; }
 .signer-acct .sa-btns { display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
-.sa-kakao, .sa-google { flex:1 1 140px; padding:11px 14px; border-radius:10px; font-size:14px; font-weight:700; cursor:pointer; font-family:inherit; border:1.5px solid transparent; }
+/* 로고 + 「~로 시작하기」가 한 줄에 들어가지 않을 만큼 좁으면 (휴대폰) 한 줄에 하나씩 꽉 차게 */
+.sa-kakao, .sa-google { flex:1 1 190px; padding:11px 14px; border-radius:10px; font-size:14px; font-weight:700; cursor:pointer; font-family:inherit; border:1.5px solid transparent;
+  display:inline-flex; align-items:center; justify-content:center; gap:8px; white-space:nowrap; }
+.sa-kakao svg, .sa-google svg { width:18px; height:18px; flex-shrink:0; }
 .sa-kakao { background:#fee500; color:#191600; }
 .sa-google { background:#fff; color:#1f2937; border-color:var(--border); }
 .signer-acct .sa-note { font-size:11.5px; color:var(--text-muted); margin-top:8px; }
@@ -2275,8 +2278,8 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
     <p class="login-subtitle">안전하고 빠른 전자서명 서비스</p>
     <div class="invite-notice" style="display:none;"></div>
     <div class="social-btns">
-      <button class="btn-google" onclick="signInWithGoogle()"><svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>구글 계정으로 계속하기</button>
-      <button class="btn-kakao" onclick="signInWithKakao()"><svg viewBox="0 0 24 24"><path fill="#000" d="M12 3C6.48 3 2 6.48 2 10.78c0 2.77 1.86 5.2 4.66 6.58-.2.73-.74 2.66-.85 3.07-.13.51.19.5.4.37.16-.11 2.6-1.77 3.66-2.49.7.1 1.41.15 2.13.15 5.52 0 10-3.48 10-7.78S17.52 3 12 3z"/></svg>카카오로 계속하기</button>
+      <button class="btn-google" onclick="signInWithGoogle()"><svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>구글로 시작하기</button>
+      <button class="btn-kakao" onclick="signInWithKakao()"><svg viewBox="0 0 24 24"><path fill="#000" d="M12 3C6.48 3 2 6.48 2 10.78c0 2.77 1.86 5.2 4.66 6.58-.2.73-.74 2.66-.85 3.07-.13.51.19.5.4.37.16-.11 2.6-1.77 3.66-2.49.7.1 1.41.15 2.13.15 5.52 0 10-3.48 10-7.78S17.52 3 12 3z"/></svg>카카오로 시작하기</button>
     </div>
     <div class="or-div">또는 아이디로 로그인</div>
     <div class="form-group">
@@ -2360,8 +2363,8 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
     <div id="suOauthNote" class="oauth-note" style="display:none;"></div>
     <div id="suGoogleWrap">
       <div class="social-btns">
-        <button class="btn-google" onclick="signInWithGoogle()"><svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>구글 계정으로 계속하기</button>
-        <button class="btn-kakao" onclick="signInWithKakao()"><svg viewBox="0 0 24 24"><path fill="#000" d="M12 3C6.48 3 2 6.48 2 10.78c0 2.77 1.86 5.2 4.66 6.58-.2.73-.74 2.66-.85 3.07-.13.51.19.5.4.37.16-.11 2.6-1.77 3.66-2.49.7.1 1.41.15 2.13.15 5.52 0 10-3.48 10-7.78S17.52 3 12 3z"/></svg>카카오로 계속하기</button>
+        <button class="btn-google" onclick="signInWithGoogle()"><svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>구글로 시작하기</button>
+        <button class="btn-kakao" onclick="signInWithKakao()"><svg viewBox="0 0 24 24"><path fill="#000" d="M12 3C6.48 3 2 6.48 2 10.78c0 2.77 1.86 5.2 4.66 6.58-.2.73-.74 2.66-.85 3.07-.13.51.19.5.4.37.16-.11 2.6-1.77 3.66-2.49.7.1 1.41.15 2.13.15 5.52 0 10-3.48 10-7.78S17.52 3 12 3z"/></svg>카카오로 시작하기</button>
       </div>
       <div class="or-div">또는 직접 입력</div>
     </div>
@@ -4593,7 +4596,7 @@ async function routeByProfile() {
 // ============================================================
 const SB_FN_ADMIN = SB_URL + '/functions/v1/esign-admin';
 const APP_URL = shareBase();
-const BUILD = '2026-12-04.6';   // 배포 확인용. 화면 하단과 콘솔에 표시된다.
+const BUILD = '2026-12-04.7';   // 배포 확인용. 화면 하단과 콘솔에 표시된다.
 
 
 // ============================================================
@@ -12080,7 +12083,7 @@ const SL = {
     sd_reset_done: '작성하던 내용을 지웠습니다.',
     sg_ext_title: '구글 가입은 다른 브라우저에서 진행됩니다',
     sg_ext_body: '카카오톡 안에서는 구글 로그인이 되지 않아 크롬 · 사파리 같은 다른 브라우저로 이동합니다. <b>지금까지 입력한 내용은 그 브라우저로 옮겨지지 않습니다.</b>',
-    sg_ext_note: '입력한 내용은 이 카카오톡 화면에 24시간 동안 남아 있습니다. 「카카오로 시작」으로 가입하면 카카오톡 안에서 바로 이어서 작성할 수 있습니다.',
+    sg_ext_note: '입력한 내용은 이 카카오톡 화면에 24시간 동안 남아 있습니다. 「카카오로 시작하기」로 가입하면 카카오톡 안에서 바로 이어서 작성할 수 있습니다.',
     sg_ext_go: '다른 브라우저로 이동',
     in_optional: '(선택)',
     in_hint_phone: '숫자만 입력하세요. 하이픈(-)은 자동으로 들어갑니다.',
@@ -12158,8 +12161,8 @@ const SL = {
     rr_hint: '아래 내용을 확인해 고친 뒤 다시 서명해 주세요. 전에 입력한 내용과 추가한 항목은 그대로 남아 있습니다.',
     sa_title: '다음부터 자동으로 채우기',
     sa_desc: '카카오 · 구글로 간편 가입하면 이름 · 연락처 · 주소 같은 내 정보를 저장해 두고, 다음 서명부터 <b>자동으로 채워 드립니다.</b> 어느 휴대폰 · PC에서든 됩니다.',
-    sa_kakao: '카카오로 시작',
-    sa_google: '구글로 시작',
+    sa_kakao: '카카오로 시작하기',
+    sa_google: '구글로 시작하기',
     sa_note: '문서를 보내는 요청자 회원가입과는 별개이며 승인 · 결제가 필요 없습니다. 가입하지 않아도 지금 바로 서명할 수 있습니다.',
     sa_hello: '{name}님',
     sa_filled: '내 정보로 <b>{n}개</b> 항목을 채웠습니다. 맞는지 확인한 뒤 서명해 주세요.',
@@ -13672,6 +13675,11 @@ function autoFillFromProfile() {
   });
   return state.autoFilled.size;
 }
+// 서명자 간편 가입 버튼의 카카오 · 구글 로고 (로그인 화면 버튼과 같은 모양)
+const SA_LOGO = {
+  kakao: '<svg aria-hidden="true" viewBox="0 0 24 24"><path fill="#000" d="M12 3C6.48 3 2 6.48 2 10.78c0 2.77 1.86 5.2 4.66 6.58-.2.73-.74 2.66-.85 3.07-.13.51.19.5.4.37.16-.11 2.6-1.77 3.66-2.49.7.1 1.41.15 2.13.15 5.52 0 10-3.48 10-7.78S17.52 3 12 3z"/></svg>',
+  google: '<svg aria-hidden="true" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>',
+};
 async function renderSignerAcct() {
   const box = document.getElementById('signerAcct');
   if (!box) return;
@@ -13680,8 +13688,8 @@ async function renderSignerAcct() {
   box.style.display = '';
   if (!a) {
     box.innerHTML = '<div class="sa-row"><div><b><svg class="ico" aria-hidden="true"><use href="#i-key-round"/></svg> ' + st('sa_title') + '</b><p>' + st('sa_desc') + '</p></div></div>' +
-      '<div class="sa-btns"><button type="button" class="sa-kakao" onclick="signerOAuth(\'kakao\')">' + st('sa_kakao') + '</button>' +
-      '<button type="button" class="sa-google" onclick="signerOAuth(\'google\')">' + st('sa_google') + '</button></div>' +
+      '<div class="sa-btns"><button type="button" class="sa-kakao" onclick="signerOAuth(\'kakao\')">' + SA_LOGO.kakao + st('sa_kakao') + '</button>' +
+      '<button type="button" class="sa-google" onclick="signerOAuth(\'google\')">' + SA_LOGO.google + st('sa_google') + '</button></div>' +
       '<p class="sa-note">' + st('sa_note') + '</p>';
     return;
   }
