@@ -4593,7 +4593,7 @@ async function routeByProfile() {
 // ============================================================
 const SB_FN_ADMIN = SB_URL + '/functions/v1/esign-admin';
 const APP_URL = shareBase();
-const BUILD = '2026-12-04.3';   // 배포 확인용. 화면 하단과 콘솔에 표시된다.
+const BUILD = '2026-12-04.4';   // 배포 확인용. 화면 하단과 콘솔에 표시된다.
 
 
 // ============================================================
@@ -12078,6 +12078,10 @@ const SL = {
     sd_reset: '처음부터 다시',
     sd_reset_confirm: '작성하던 내용을 지우고 처음부터 다시 작성할까요?',
     sd_reset_done: '작성하던 내용을 지웠습니다.',
+    sg_ext_title: '구글 가입은 다른 브라우저에서 진행됩니다',
+    sg_ext_body: '카카오톡 안에서는 구글 로그인이 되지 않아 크롬 · 사파리 같은 다른 브라우저로 이동합니다. <b>지금까지 입력한 내용은 그 브라우저로 옮겨지지 않습니다.</b>',
+    sg_ext_note: '입력한 내용은 이 카카오톡 화면에 24시간 동안 남아 있습니다. 「카카오로 시작」으로 가입하면 카카오톡 안에서 바로 이어서 작성할 수 있습니다.',
+    sg_ext_go: '다른 브라우저로 이동',
     in_optional: '(선택)',
     in_hint_phone: '숫자만 입력하세요. 하이픈(-)은 자동으로 들어갑니다.',
     in_hint_digits: '숫자만 입력할 수 있습니다.',
@@ -12317,6 +12321,10 @@ const SL = {
     sd_reset: 'Start over',
     sd_reset_confirm: 'Delete what you entered and start over?',
     sd_reset_done: 'Your entries have been cleared.',
+    sg_ext_title: 'Google sign-up continues in another browser',
+    sg_ext_body: 'Google sign-in does not work inside KakaoTalk, so you will be moved to another browser such as Chrome or Safari. <b>What you have entered so far will not carry over to that browser.</b>',
+    sg_ext_note: 'Your entries stay on this KakaoTalk screen for 24 hours. If you use “Continue with Kakao” instead, you can keep going right here in KakaoTalk.',
+    sg_ext_go: 'Go to another browser',
     in_optional: '(optional)',
     in_hint_phone: 'Numbers only. Hyphens are added automatically.',
     in_hint_digits: 'Numbers only.',
@@ -12555,6 +12563,10 @@ const SL = {
     sd_reset: '重新开始',
     sd_reset_confirm: '要删除已填写的内容并重新开始吗？',
     sd_reset_done: '已删除填写的内容。',
+    sg_ext_title: 'Google注册将在其他浏览器中进行',
+    sg_ext_body: '在KakaoTalk内无法使用Google登录，将跳转到Chrome、Safari等其他浏览器。<b>目前填写的内容不会带到该浏览器。</b>',
+    sg_ext_note: '填写的内容会在此KakaoTalk页面保留24小时。如使用「使用Kakao开始」注册，可直接在KakaoTalk中继续填写。',
+    sg_ext_go: '前往其他浏览器',
     in_optional: '（选填）',
     in_hint_phone: '仅限数字，连字符（-）将自动添加。',
     in_hint_digits: '仅可输入数字。',
@@ -12793,6 +12805,10 @@ const SL = {
     sd_reset: '最初からやり直す',
     sd_reset_confirm: '入力した内容を削除して、最初からやり直しますか？',
     sd_reset_done: '入力内容を削除しました。',
+    sg_ext_title: 'Google登録は別のブラウザで行います',
+    sg_ext_body: 'カカオトーク内ではGoogleログインができないため、ChromeやSafariなどの別のブラウザに移動します。<b>これまでの入力内容はそのブラウザには引き継がれません。</b>',
+    sg_ext_note: '入力内容はこのカカオトークの画面に24時間残ります。「Kakaoで始める」で登録すると、カカオトーク内でそのまま続けて入力できます。',
+    sg_ext_go: '別のブラウザへ移動',
     in_optional: '（任意）',
     in_hint_phone: '数字のみ入力してください。ハイフン（-）は自動で入ります。',
     in_hint_digits: '数字のみ入力できます。',
@@ -13031,6 +13047,10 @@ const SL = {
     sd_reset: 'Làm lại từ đầu',
     sd_reset_confirm: 'Xóa nội dung đã nhập và làm lại từ đầu?',
     sd_reset_done: 'Đã xóa nội dung đã nhập.',
+    sg_ext_title: 'Đăng ký Google sẽ tiếp tục trên trình duyệt khác',
+    sg_ext_body: 'Không thể đăng nhập Google trong KakaoTalk nên bạn sẽ được chuyển sang trình duyệt khác như Chrome hoặc Safari. <b>Nội dung đã nhập sẽ không được chuyển sang trình duyệt đó.</b>',
+    sg_ext_note: 'Nội dung đã nhập vẫn được giữ trên màn hình KakaoTalk này trong 24 giờ. Nếu đăng ký bằng “Bắt đầu với Kakao”, bạn có thể tiếp tục ngay trong KakaoTalk.',
+    sg_ext_go: 'Chuyển sang trình duyệt khác',
     in_optional: '(không bắt buộc)',
     in_hint_phone: 'Chỉ nhập số. Dấu gạch nối (-) được thêm tự động.',
     in_hint_digits: 'Chỉ được nhập số.',
@@ -13675,10 +13695,37 @@ async function renderSignerAcct() {
   myInputs().forEach(cfPaintInput);   // 문서 위 칸에도 같은 글씨로 (칸이 아직 없으면 건너뛴다)
   cfProgress();
 }
-function signerOAuth(provider) {
+function signerOAuth(provider, confirmed) {
   saveSignDraftNow();   // 카카오 · 구글 다녀오는 동안 작성하던 내용이 남도록
+  // 카카오톡 안에서 구글을 누르면 다른 브라우저(크롬 · 사파리)로 넘어간다 — 기기 임시 저장은 앱마다 따로라 입력이 따라가지 않으니 먼저 알린다
+  if (provider === 'google' && !confirmed && /KAKAOTALK/i.test(navigator.userAgent) && signHasEntries()) {
+    openSignExtNote();
+    return;
+  }
+  document.getElementById('signExtModal')?.remove();
   try { localStorage.setItem('io_signer_return', JSON.stringify({ token: state.signToken, at: Date.now() })); } catch (e) {}
   return signInWithProvider(provider);
+}
+// 서명자가 입력하거나 추가한 내용이 있는지 (저장이 막힌 브라우저면 입력값을 직접 본다)
+function signHasEntries() {
+  if (!signDraftOpen()) return false;
+  if (readSignDraft()) return true;
+  return myInputs().some(f => String(state.signInputVals?.[f.id] ?? '').trim());
+}
+function openSignExtNote() {
+  document.getElementById('signExtModal')?.remove();
+  const ov = document.createElement('div');
+  ov.id = 'signExtModal'; ov.className = 'modal-overlay active';
+  ov.onclick = e => { if (e.target === ov) ov.remove(); };
+  ov.innerHTML =
+    '<div class="modal cs-modal sd-modal"><div class="modal-header"><h3>' + ic('info') + ' ' + esc(st('sg_ext_title')) + '</h3>' +
+      '<button class="modal-close" onclick="document.getElementById(\'signExtModal\').remove()">' + ic('x') + '</button></div>' +
+    '<div class="modal-body"><p>' + st('sg_ext_body') + '</p><p class="sd-pop-note">' + esc(st('sg_ext_note')) + '</p></div>' +
+    '<div class="modal-footer">' +
+      '<button class="btn-secondary" onclick="document.getElementById(\'signExtModal\').remove()">' + esc(st('btn_cancel')) + '</button>' +
+      '<button class="btn-action" onclick="signerOAuth(\'google\', true)">' + ic('globe') + ' ' + esc(st('sg_ext_go')) + '</button>' +
+    '</div></div>';
+  document.body.appendChild(ov);
 }
 function takeSignerReturn() {
   let r = null;
