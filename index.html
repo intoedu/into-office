@@ -749,10 +749,11 @@ html[data-theme="white"] .btn-theme { color:var(--text-secondary); border-color:
 .sign-inputs { background:var(--card); border:1.5px solid #b6e6f2; border-radius:var(--radius-lg); padding:18px 18px 8px; margin-bottom:16px; }
 .sign-inputs h4 { font-size:15px; margin-bottom:4px; color:var(--navy); }
 .sign-inputs .si-desc { font-size:12.5px; color:var(--text-secondary); line-height:1.6; margin-bottom:12px; }
-/* 서명자 화면 — 작성 중 자동 저장 안내 · 되살림 안내 */
+/* 서명자 화면 — 작성 중 자동 저장 안내 · 다시 열었을 때 팝업 */
 .sd-note { font-size:11.5px; color:var(--text-muted); line-height:1.6; margin:-6px 0 12px; }
 .mk-box .sd-note { margin:6px 0 0; }
-.sd-btns { display:flex; gap:6px; flex-wrap:wrap; }
+.modal.sd-modal { width:420px; }
+.sd-modal .modal-body p.sd-pop-note { font-size:12.5px; color:var(--text-muted); margin-bottom:0; }
 .si-row { margin-bottom:14px; }
 .si-row > label { display:block; font-size:13.5px; font-weight:700; margin-bottom:4px; }
 .si-row > label em { color:var(--danger); font-style:normal; }
@@ -3057,7 +3058,6 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
         <div class="signer-progress" id="signerProgress"></div>
       </div>
       <div class="rr-banner" id="rrBanner" style="display:none;"></div>
-      <div class="draft-bar" id="signDraftBar" style="display:none;"></div>
       <div id="doneMsgBox" style="display:none;background:linear-gradient(135deg,#ecfdf5,#f0f9ff);border:1.5px solid #a7f3d0;border-radius:var(--radius-lg);padding:24px;text-align:center;margin-bottom:20px;color:var(--navy);"></div>
       <div class="mk-box" id="signMarksBox" style="display:none;"></div>
       <div class="mk-bar" id="signMarksBar" style="display:none;"></div>
@@ -12071,7 +12071,9 @@ const SL = {
     in_title: '작성할 항목',
     in_desc: '요청자가 서명과 함께 받으려는 정보입니다. 입력한 내용은 완료 문서에 함께 들어갑니다.',
     sd_note: '입력한 내용은 이 기기에만 24시간 동안 임시 저장되며, 서명을 마치면 바로 지워집니다.',
-    sd_restored: '작성하던 내용을 불러왔습니다 ({at} 저장). 이어서 작성하시겠어요?',
+    sd_pop_title: '작성하던 내용이 있습니다',
+    sd_restored: '{at}에 저장한 내용을 불러왔습니다. 이어서 작성하시겠어요?',
+    sd_pop_note: '「처음부터 다시」를 누르면 저장한 내용이 지워지고 빈 칸으로 시작합니다.',
     sd_continue: '이어서 작성',
     sd_reset: '처음부터 다시',
     sd_reset_confirm: '작성하던 내용을 지우고 처음부터 다시 작성할까요?',
@@ -12308,7 +12310,9 @@ const SL = {
     in_title: 'Information to fill in',
     in_desc: 'The requester asks you to provide the following along with your signature. Your entries will appear on the completed document.',
     sd_note: 'Your entries are saved temporarily on this device only, for 24 hours, and are deleted as soon as you finish signing.',
-    sd_restored: 'We restored what you were filling in (saved {at}). Would you like to continue?',
+    sd_pop_title: 'You have unfinished entries',
+    sd_restored: 'We restored what you saved on {at}. Would you like to continue where you left off?',
+    sd_pop_note: 'Tap "Start over" to delete the saved entries and begin with empty fields.',
     sd_continue: 'Continue',
     sd_reset: 'Start over',
     sd_reset_confirm: 'Delete what you entered and start over?',
@@ -12544,7 +12548,9 @@ const SL = {
     in_title: '需要填写的信息',
     in_desc: '请求方希望您在签名时一并填写以下信息。填写内容将显示在完成的文件中。',
     sd_note: '您填写的内容仅在本设备上临时保存24小时，完成签名后将立即删除。',
-    sd_restored: '已恢复您之前填写的内容（{at} 保存）。要继续填写吗？',
+    sd_pop_title: '您有尚未完成的填写内容',
+    sd_restored: '已恢复您于 {at} 保存的内容。要继续填写吗？',
+    sd_pop_note: '点击「重新开始」将删除已保存的内容，从空白开始填写。',
     sd_continue: '继续填写',
     sd_reset: '重新开始',
     sd_reset_confirm: '要删除已填写的内容并重新开始吗？',
@@ -12780,7 +12786,9 @@ const SL = {
     in_title: '記入項目',
     in_desc: '依頼者が署名とあわせて記入をお願いしている項目です。入力内容は完了文書に記載されます。',
     sd_note: '入力内容はこの端末にのみ24時間一時保存され、署名が完了するとすぐに削除されます。',
-    sd_restored: '入力途中の内容を復元しました（{at} 保存）。続きから入力しますか？',
+    sd_pop_title: '入力途中の内容があります',
+    sd_restored: '{at} に保存した内容を復元しました。続きから入力しますか？',
+    sd_pop_note: '「最初からやり直す」を押すと、保存した内容は削除され、空欄から始まります。',
     sd_continue: '続きから入力',
     sd_reset: '最初からやり直す',
     sd_reset_confirm: '入力した内容を削除して、最初からやり直しますか？',
@@ -13016,7 +13024,9 @@ const SL = {
     in_title: 'Thông tin cần điền',
     in_desc: 'Người yêu cầu đề nghị bạn điền các thông tin sau cùng với chữ ký. Nội dung bạn nhập sẽ xuất hiện trên tài liệu hoàn tất.',
     sd_note: 'Nội dung bạn nhập chỉ được lưu tạm trên thiết bị này trong 24 giờ và sẽ bị xóa ngay khi bạn ký xong.',
-    sd_restored: 'Đã khôi phục nội dung bạn đang điền (lưu lúc {at}). Bạn có muốn tiếp tục không?',
+    sd_pop_title: 'Bạn có nội dung đang điền dở',
+    sd_restored: 'Đã khôi phục nội dung bạn lưu lúc {at}. Bạn có muốn tiếp tục điền không?',
+    sd_pop_note: 'Nhấn "Làm lại từ đầu" để xóa nội dung đã lưu và bắt đầu với các ô trống.',
     sd_continue: 'Tiếp tục',
     sd_reset: 'Làm lại từ đầu',
     sd_reset_confirm: 'Xóa nội dung đã nhập và làm lại từ đầu?',
@@ -13268,7 +13278,7 @@ function setSignLang(lang) {
     myInputs().forEach(cfPaintInput);
   }
   if (state.cf) cfOpen(state.cf);
-  renderSignDraftBar();
+  renderSignDraftPrompt();
   if (document.getElementById('typedFontGrid')) updateTypedPreview();
   if (lang !== 'ko') hidePromoBar();
 }
@@ -13279,7 +13289,7 @@ async function openSignByToken(token) {
   state.signedPdf = null;
   state.signTexts = {};
   state.signDraftKey = null; state.signDraftAt = null;
-  renderSignDraftBar();
+  renderSignDraftPrompt();
   // 작성 중 자동 저장 이름 (요청자의 미리보기에서는 쓰지 않는다)
   const draftKey = state.signPreview ? null : await signDraftKeyFor(token);
   showPage('signPage');
@@ -13354,7 +13364,7 @@ async function openSignByToken(token) {
   if (draft) restoreSignDraftMarks(draft);
   renderSignMarksBox();
   state.signDraftAt = draft ? draft.at : null;
-  renderSignDraftBar();
+  renderSignDraftPrompt();
 
   document.getElementById('signDocTitle').textContent = d.title;
   document.getElementById('signRequester').textContent = d.requester_name;
@@ -14262,7 +14272,7 @@ function clearSignDraft(key) {
   state.signDraftAt = null;
   const k = key || state.signDraftKey;
   if (k) { try { localStorage.removeItem(k); } catch (e) {} }
-  renderSignDraftBar();
+  renderSignDraftPrompt();
 }
 // 24시간 지난 것 정리 (같은 기기를 다른 사람이 쓸 수 있으니)
 function sweepSignDrafts() {
@@ -14313,22 +14323,35 @@ function restoreSignDraftMarks(d) {
 }
 // 작성할 항목 상자 안 한 줄 안내
 const signDraftNoteHtml = () => signDraftOpen() ? '<p class="sd-note"><svg class="ico" aria-hidden="true"><use href="#i-save"/></svg> ' + st('sd_note') + '</p>' : '';
-// 맨 위 안내: 「작성하던 내용을 불러왔습니다. 이어서 작성하시겠어요?」 [이어서 작성] [처음부터 다시]
-function renderSignDraftBar() {
-  const bar = document.getElementById('signDraftBar');
-  if (!bar) return;
-  if (!state.signDraftAt || !signDraftOpen()) { bar.style.display = 'none'; bar.innerHTML = ''; return; }
+// 다시 열었을 때 팝업 — 「작성하던 내용이 있습니다」 [처음부터 다시] [이어서 작성]
+// 위쪽 안내는 지나치기 쉬워서, 처음 열 때 팝업으로 한 번 묻는다 (값은 뒤에 이미 채워져 있다).
+// 바깥을 누르거나 ✕ 를 누르면 「이어서 작성」과 같다.
+function renderSignDraftPrompt() {
+  let ov = document.getElementById('signDraftModal');
+  if (!state.signDraftAt || !signDraftOpen()) { ov?.classList.remove('active'); return; }
+  if (!ov) {
+    ov = document.createElement('div');
+    ov.id = 'signDraftModal'; ov.className = 'modal-overlay';
+    ov.onclick = e => { if (e.target === ov) continueSignDraft(); };
+    document.body.appendChild(ov);
+  }
   const at = new Date(state.signDraftAt).toLocaleString(SIGN_LOCALE[state.signLang] || 'ko-KR',
     { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
-  bar.style.display = '';
-  bar.innerHTML = '<span><svg class="ico" aria-hidden="true"><use href="#i-save"/></svg> ' + esc(st('sd_restored', { at })) + '</span>' +
-    '<span class="sd-btns"><button type="button" onclick="dismissSignDraftBar()">' + esc(st('sd_continue')) + '</button>' +
-    '<button type="button" onclick="resetSignDraft()">' + esc(st('sd_reset')) + '</button></span>';
+  ov.innerHTML =
+    '<div class="modal cs-modal sd-modal"><div class="modal-header"><h3>' + ic('save') + ' ' + esc(st('sd_pop_title')) + '</h3>' +
+      '<button class="modal-close" onclick="continueSignDraft()">' + ic('x') + '</button></div>' +
+    '<div class="modal-body"><p>' + esc(st('sd_restored', { at })) + '</p><p class="sd-pop-note">' + esc(st('sd_pop_note')) + '</p></div>' +
+    '<div class="modal-footer">' +
+      '<button class="btn-secondary" onclick="resetSignDraft(true)">' + ic('rotate-cw') + ' ' + esc(st('sd_reset')) + '</button>' +
+      '<button class="btn-action" onclick="continueSignDraft()">' + ic('pencil') + ' ' + esc(st('sd_continue')) + '</button>' +
+    '</div></div>';
+  ov.classList.add('active');
 }
-function dismissSignDraftBar() { state.signDraftAt = null; renderSignDraftBar(); }
+function continueSignDraft() { state.signDraftAt = null; renderSignDraftPrompt(); }
 // 「처음부터 다시」 — 이 기기에 저장한 것을 지우고 처음 열었을 때로 (서버에 있던 값 · 간편 가입 「내 정보」만 다시 채운다)
-function resetSignDraft() {
-  if (!confirm(st('sd_reset_confirm'))) return;
+// 팝업에서 누르면 팝업이 확인을 대신하므로 한 번 더 묻지 않는다
+function resetSignDraft(fromPrompt) {
+  if (!fromPrompt && !confirm(st('sd_reset_confirm'))) return;
   if (state.cf) { state.cf = null; cfClose(); }   // 열려 있던 입력줄은 닫는다 (지운 값을 다시 쓰지 않게)
   clearSignDraft();
   state.signInputVals = {};
