@@ -1422,6 +1422,7 @@ select.sel { width:100%; padding:12px 14px; border:1.5px solid var(--border); bo
 .remind-copy summary { font-size:13px; color:var(--text-secondary); cursor:pointer; padding:6px 0; }
 .btn-alim { background:#fee500; color:#191919; font-weight:700; font-size:12.5px; border-radius:8px; padding:8px 12px; white-space:nowrap; }
 .btn-alim:disabled { background:var(--bg); color:var(--text-muted); cursor:default; }
+body.cf-open .io-ad-bar { display:none; }
 .io-ad-bar { position:fixed; left:0; right:0; bottom:0; z-index:50; background:#fff; border-top:1px solid #e5e9f0;
   box-shadow:0 -4px 18px rgba(14,45,77,.08); display:flex; align-items:center; gap:10px; padding:10px 12px 10px 14px; }
 .io-ad-bar .ic { width:30px; height:30px; border-radius:8px; background:#0e2d4d; color:#fff; display:flex; align-items:center; justify-content:center; font-size:15px; flex-shrink:0; }
@@ -4592,7 +4593,7 @@ async function routeByProfile() {
 // ============================================================
 const SB_FN_ADMIN = SB_URL + '/functions/v1/esign-admin';
 const APP_URL = shareBase();
-const BUILD = '2026-12-04.1';   // 배포 확인용. 화면 하단과 콘솔에 표시된다.
+const BUILD = '2026-12-04.2';   // 배포 확인용. 화면 하단과 콘솔에 표시된다.
 
 
 // ============================================================
@@ -14701,20 +14702,35 @@ function cdNeighbor(pg, r, dir) {
   let y = (dir === 'U' ? r.y : dir === 'D' ? r.y + r.h : r.y + r.h / 2) * sy;
   const i0 = (Math.round(Math.min(H - 1, Math.max(0, (r.y + r.h / 2) * sy))) * W + Math.round(Math.min(W - 1, Math.max(0, (r.x + r.w / 2) * sx)))) * 4;
   const same = p => Math.abs(d[p * 4] - d[i0]) <= CD_TOL && Math.abs(d[p * 4 + 1] - d[i0 + 1]) <= CD_TOL && Math.abs(d[p * 4 + 2] - d[i0 + 2]) <= CD_TOL;
-  let crossed = false;
+  // 칸 바탕은 밝은 같은 색이 몇 점 이어진다. 테두리(밝은 금색 선 · 흐릿한 가장자리)는 얇아서 이어지지 않는다
+  const run = Math.max(3, Math.round(Math.max(sx, sy) * 1.5));
+  const steady = (x, y, p) => {
+    const i = p * 4;
+    for (let k = 1; k <= run; k++) {
+      const qx = Math.round(x + ux * k), qy = Math.round(y + uy * k);
+      if (qx < 0 || qy < 0 || qx >= W || qy >= H) return false;
+      const q = qy * W + qx, j = q * 4;
+      if (cdLum(d, q) < CD_LIGHT || Math.abs(d[j] - d[i]) > CD_TOL || Math.abs(d[j + 1] - d[i + 1]) > CD_TOL || Math.abs(d[j + 2] - d[i + 2]) > CD_TOL) return false;
+    }
+    return true;
+  };
+  let crossed = false, tries = 0;
   const lim = (ux ? W : H) * 0.6;
   for (let i = 0; i < lim; i++) {
     x += ux; y += uy;
     if (x < 0 || y < 0 || x >= W || y >= H) return null;
     const p = Math.round(y) * W + Math.round(x);
     if (!crossed) { if (!same(p) || cdLum(d, p) < CD_LIGHT) crossed = true; continue; }
-    if (cdLum(d, p) < CD_LIGHT) continue;
+    if (cdLum(d, p) < CD_LIGHT || !steady(x, y, p)) continue;
     const n = cdDetect(pg, x / sx, y / sy, { boxes: false });
-    if (n.kind !== 'cell') return null;
-    const cc = n.cell;
-    if (Math.abs(cc.x - r.x) + Math.abs(cc.y - r.y) + Math.abs(cc.w - r.w) + Math.abs(cc.h - r.h) > 3) return n;
-    // 같은 칸 안의 글자를 지났을 뿐 — 계속 간다
-    crossed = false;
+    if (n.kind === 'cell') {
+      const cc = n.cell;
+      if (Math.abs(cc.x - r.x) + Math.abs(cc.y - r.y) + Math.abs(cc.w - r.w) + Math.abs(cc.h - r.h) > 3) return n;
+      crossed = false;   // 같은 칸 안의 글자를 지났을 뿐 — 계속 간다
+      continue;
+    }
+    if (++tries >= 3) return null;   // 칸이 아닌 곳(큰 여백 등)을 몇 번 만나면 그만
+    x += ux * run; y += uy * run; i += run;
   }
   return null;
 }
@@ -14896,15 +14912,33 @@ function cfBarEl() {
   window.addEventListener('resize', cfOnViewport);
   return bar;
 }
-// 휴대폰 키보드 · 두 손가락 확대와 상관없이 보이는 화면 맨 아래에 붙인다
+// 휴대폰 키보드 · 두 손가락 확대와 상관없이 보이는 화면 맨 아래에 붙인다.
+// 키보드가 화면 자체를 줄이는 경우(안드로이드 · 카카오톡 안 브라우저)는 CSS 로 바닥(bottom:0)에 붙여,
+// 키보드 높이가 나중에 바뀌어도(추천 단어 줄 등) 키보드와 입력줄 사이에 틈이 생기지 않게 한다.
+// 키보드가 화면 위를 덮는 경우(아이폰)와 확대한 경우는 보이는 영역 맨 아래로 옮긴다.
 function cfPlace() {
   const bar = document.getElementById('cfBar');
   if (!bar || !bar.classList.contains('on')) return;
   const vv = window.visualViewport;
-  if (!vv) { bar.style.width = '100%'; bar.style.transform = 'translate(0,' + window.innerHeight + 'px) translateY(-100%)'; return; }
-  const s = vv.scale || 1;
-  bar.style.width = (vv.width * s) + 'px';
-  bar.style.transform = 'translate(' + vv.offsetLeft + 'px,' + (vv.offsetTop + vv.height) + 'px) scale(' + (1 / s) + ') translateY(-100%)';
+  const lh = document.documentElement.clientHeight || window.innerHeight;
+  const s = vv?.scale || 1;
+  const gap = vv ? lh - (vv.offsetTop + vv.height) : 0;
+  if (!vv || (Math.abs(s - 1) < 0.01 && vv.offsetTop < 1 && gap < 48)) {
+    bar.style.top = 'auto'; bar.style.bottom = '0px'; bar.style.width = '100%';
+    bar.style.transform = vv && vv.offsetLeft ? 'translateX(' + vv.offsetLeft + 'px)' : 'none';
+  } else {
+    bar.style.top = '0px'; bar.style.bottom = 'auto';
+    bar.style.width = (vv.width * s) + 'px';
+    bar.style.transform = 'translate(' + vv.offsetLeft + 'px,' + (vv.offsetTop + vv.height) + 'px) scale(' + (1 / s) + ') translateY(-100%)';
+  }
+  cfVvSig = cfVvNow();
+}
+// 키보드 높이 변화를 알려 주지 않는 브라우저가 있어, 입력줄이 열려 있는 동안 가끔 확인한다
+let cfVvSig = '', cfVvTimer = null;
+const cfVvNow = () => { const v = window.visualViewport; return [document.documentElement.clientHeight, window.innerHeight, v?.height, v?.offsetTop, v?.scale].join(','); };
+function cfWatch(on) {
+  clearInterval(cfVvTimer); cfVvTimer = null;
+  if (on) cfVvTimer = setInterval(() => { if (cfVvNow() !== cfVvSig) cfOnViewport(); }, 300);
 }
 let _cfVvT = null;
 function cfOnViewport() {
@@ -15062,6 +15096,8 @@ function cfOpen(t, opt = {}) {
   bar.querySelector('.cf-msg').dataset.small = st('cf_small');
   bar.querySelector('.cf-msg').classList.remove('flash');   // 앞 칸에서 걸러 낸 안내가 남지 않게
   bar.classList.add('on');
+  document.body.classList.add('cf-open');   // 아래 광고 줄은 입력하는 동안 숨긴다
+  cfWatch(true);
   cfPlace();
   document.body.style.paddingBottom = (bar.offsetHeight + 16) + 'px';
   if (bar.classList.contains('is-choice')) { if (document.activeElement === inp) inp.blur(); }   // 고르기만 — 키보드를 띄우지 않는다
@@ -15073,6 +15109,8 @@ function cfOpen(t, opt = {}) {
 function cfClose() {
   const t = state.cf;
   state.cf = null;
+  cfWatch(false);
+  document.body.classList.remove('cf-open');
   const bar = document.getElementById('cfBar');
   if (bar) {
     bar.classList.remove('on', 'small');
