@@ -12248,11 +12248,11 @@ const SL = {
     cf_del: '지우기',
     cf_as_check: '{i:check} 체크',
     cf_as_sign: '{i:signature} 서명',
-    cf_move: '옆 칸으로 옮기기',
+    cf_move: '옆 칸으로 넘어가기',
     cf_text_label: '직접 쓰기',
     cf_text_ph: '여기에 쓰면 칸에 바로 들어갑니다',
-    cf_mark_hint: '다른 칸이면 ◀ ▲ ▼ ▶로 옮기세요.',
-    cf_no_cell: '그쪽으로는 옮길 칸이 없습니다.',
+    cf_mark_hint: '◀ ▲ ▼ ▶로 옆 칸에 넘어가 이어 쓸 수 있습니다.',
+    cf_no_cell: '그쪽에는 넘어갈 칸이 없습니다.',
     cf_all_done: '모두 작성했습니다. 서명 칸을 누르거나 아래 「서명하기」를 누르세요.',
     cf_small: '칸이 좁아 글씨가 작게 들어갑니다',
     cf_no_add: '이 문서는 요청자가 정한 칸만 쓸 수 있습니다. 아래 「작성할 항목」을 확인해 주세요.',
@@ -12485,11 +12485,11 @@ const SL = {
     cf_del: 'Delete',
     cf_as_check: '{i:check} Check',
     cf_as_sign: '{i:signature} Sign',
-    cf_move: 'Move to the next cell',
+    cf_move: 'Go to the next cell',
     cf_text_label: 'Your text',
     cf_text_ph: 'Type here — it goes straight into the cell',
-    cf_mark_hint: 'Wrong cell? Move it with ◀ ▲ ▼ ▶.',
-    cf_no_cell: 'There is no cell to move to in that direction.',
+    cf_mark_hint: 'Use ◀ ▲ ▼ ▶ to go to the next cell and keep writing.',
+    cf_no_cell: 'There is no cell in that direction.',
     cf_all_done: 'All filled in. Tap a signature box or 「Sign」 below.',
     cf_small: 'The cell is narrow, so the text will be small',
     cf_no_add: 'In this document you can only fill in the fields set by the requester. See "Information to fill in" below.',
@@ -12721,11 +12721,11 @@ const SL = {
     cf_del: '删除',
     cf_as_check: '{i:check} 勾选',
     cf_as_sign: '{i:signature} 签名',
-    cf_move: '移到旁边的栏',
+    cf_move: '转到旁边的栏',
     cf_text_label: '自行填写',
     cf_text_ph: '在此输入，内容将直接填入该栏',
-    cf_mark_hint: '如果不是这一栏，请用 ◀ ▲ ▼ ▶ 移动。',
-    cf_no_cell: '该方向没有可移动的栏位。',
+    cf_mark_hint: '用 ◀ ▲ ▼ ▶ 转到旁边的栏继续填写。',
+    cf_no_cell: '该方向没有栏位。',
     cf_all_done: '已全部填写。请点击签名栏或下方的「签名」。',
     cf_small: '栏位较窄，文字会显示得较小',
     cf_no_add: '此文件只能填写请求人指定的栏位。请查看下方的「需要填写的信息」。',
@@ -12957,11 +12957,11 @@ const SL = {
     cf_del: '削除',
     cf_as_check: '{i:check} チェック',
     cf_as_sign: '{i:signature} 署名',
-    cf_move: '隣の欄へ移す',
+    cf_move: '隣の欄へ進む',
     cf_text_label: '自由入力',
     cf_text_ph: 'ここに書くと欄にそのまま入ります',
-    cf_mark_hint: '違う欄なら ◀ ▲ ▼ ▶ で移してください。',
-    cf_no_cell: 'その方向には移せる欄がありません。',
+    cf_mark_hint: '◀ ▲ ▼ ▶ で隣の欄に進んで続けて書けます。',
+    cf_no_cell: 'その方向には欄がありません。',
     cf_all_done: 'すべて入力しました。署名欄か、下の「署名する」を押してください。',
     cf_small: '欄が狭いため文字が小さく入ります',
     cf_no_add: 'この文書は依頼者が指定した欄のみ記入できます。下の「記入項目」をご確認ください。',
@@ -13193,10 +13193,10 @@ const SL = {
     cf_del: 'Xóa',
     cf_as_check: '{i:check} Đánh dấu',
     cf_as_sign: '{i:signature} Ký',
-    cf_move: 'Chuyển sang ô bên cạnh',
+    cf_move: 'Sang ô bên cạnh',
     cf_text_label: 'Tự viết',
     cf_text_ph: 'Gõ vào đây — chữ sẽ vào thẳng ô',
-    cf_mark_hint: 'Sai ô? Hãy chuyển bằng ◀ ▲ ▼ ▶.',
+    cf_mark_hint: 'Dùng ◀ ▲ ▼ ▶ để sang ô bên cạnh và viết tiếp.',
     cf_no_cell: 'Không có ô nào ở hướng đó.',
     cf_all_done: 'Đã điền xong. Hãy chạm vào ô chữ ký hoặc nút 「Ký」 bên dưới.',
     cf_small: 'Ô hẹp nên chữ sẽ nhỏ',
@@ -15174,7 +15174,7 @@ function cfAct(a) {
   const m = t.m;
   if (a === 'done') { cfClose(); return; }
   if (a === 'del') { state.cf = null; m.value = ''; cfClose(); cfFinishMark(m); return; }
-  if ('LURD'.includes(a)) { cfNudge(m, a); return; }
+  if ('LURD'.includes(a)) { cfGo(m, a); return; }
   if (a === 'check' || a === 'sign') cfConvert(m, a);
 }
 // 화면 px 사각형을 직접 추가 영역(있으면) · 페이지 안으로
@@ -15189,28 +15189,30 @@ function cfClip(pg, page, r) {
   return { x: Math.max(L, Math.min(R - w, r.x)), y: Math.max(T, Math.min(B - h, r.y)), w, h };
 }
 const cfRatio = (pg, r) => ({ x: r.x / pg.offsetWidth, y: r.y / pg.offsetHeight, w: r.w / pg.offsetWidth, h: r.h / pg.offsetHeight });
-// 잘못 누른 칸 → 옆 칸으로 (칸이 아닌 곳에 쓴 글자는 조금씩 옮긴다)
-function cfNudge(m, d) {
+// ◀ ▲ ▼ ▶ — 옆 칸으로 넘어가 이어 쓴다. 지금 쓴 글자는 그 자리에 남고(비었으면 버린다),
+// 넘어간 칸에 이미 쓴 글자 · 기입 칸이 있으면 그것을 열고, 없으면 그 칸 크기의 새 글자 칸을 연다
+function cfGo(m, d) {
   const pg = cfPage(m.page);
   if (!pg) return;
   const W = pg.offsetWidth, H = pg.offsetHeight;
-  if (m.free) {
-    const stp = W * 0.012, dx = d === 'L' ? -stp : d === 'R' ? stp : 0, dy = d === 'U' ? -stp : d === 'D' ? stp : 0;
-    const r = cfClip(pg, m.page, { x: m.x * W + dx, y: m.y * H + dy, w: m.w * W, h: m.h * H });
-    Object.assign(m, cfRatio(pg, r));
-  } else {
-    const cur = m.cell ? { x: m.cell.x * W, y: m.cell.y * H, w: m.cell.w * W, h: m.cell.h * H } : { x: m.x * W, y: m.y * H, w: m.w * W, h: m.h * H };
-    const n = cdNeighbor(pg, cur, d);
-    if (!n) { showToast(st('cf_no_cell')); return; }
-    if (mkAreas().length && !mkAreaAt(m.page, (n.x + n.w / 2) / W, (n.y + n.h / 2) / H)) { showToast(st('mk_outside')); flashMkAreas(); return; }
-    Object.assign(m, cfRatio(pg, cfClip(pg, m.page, n)), { cell: cfRatio(pg, n.cell) });
-    m.label = cfRowLabel(m.page, m.cell);
-    document.querySelector('#cfBar .cf-lab').textContent = m.label || st('cf_text_label');
-  }
-  cfPaintMark(m);
-  cfZoom();
-  cfReveal();
-  scheduleSignDraftSave();
+  const cur = m.cell ? { x: m.cell.x * W, y: m.cell.y * H, w: m.cell.w * W, h: m.cell.h * H } : { x: m.x * W, y: m.y * H, w: m.w * W, h: m.h * H };
+  const n = cdNeighbor(pg, cur, d);
+  if (!n) { showToast(st('cf_no_cell')); return; }
+  const c = n.cell, cx = c.x + c.w / 2, cy = c.y + c.h / 2;
+  const inCell = o => (+o.page || 1) === m.page && (o.x + o.w / 2) * W >= c.x && (o.x + o.w / 2) * W <= c.x + c.w &&
+    (o.y + o.h / 2) * H >= c.y && (o.y + o.h / 2) * H <= c.y + c.h;
+  const f = myInputs().find(inCell);
+  if (f) { cfOpen({ type: 'input', f }); return; }
+  const ex = (state.myMarks || []).find(o => o !== m && o.kind === 'text' && inCell(o));
+  if (ex) { cfOpen({ type: 'mark', m: ex }); return; }
+  if (mkAreas().length && !mkAreaAt(m.page, cx / W, cy / H)) { showToast(st('mk_outside')); flashMkAreas(); return; }
+  if ((state.myMarks || []).length >= 50) { showToast(st('mk_save_fail') + 'MAX 50'); return; }
+  const cell = cfRatio(pg, c);
+  const nm = { key: 'k' + Math.random().toString(36).slice(2), kind: 'text', page: m.page, ...cfRatio(pg, cfClip(pg, m.page, n)), value: '', cell, label: cfRowLabel(m.page, cell) };
+  state.myMarks = (state.myMarks || []).concat(nm);
+  renderMyMarks();
+  cfOpen({ type: 'mark', m: nm });
+  renderSignMarksBox();
 }
 // 글자 칸 → 체크 · 서명 자리로 바꾸기
 function cfConvert(m, kind) {
