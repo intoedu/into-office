@@ -788,13 +788,30 @@ html[data-theme="white"] .btn-theme { color:var(--text-secondary); border-color:
 .cf-box.active { box-shadow:0 0 0 2px #04b7dd, 0 0 0 5px rgba(4,183,221,.28); background:rgba(4,183,221,.07); z-index:6; }
 .cf-box.bad { box-shadow:inset 0 0 0 1.5px #ef4444; background:rgba(239,68,68,.10); }
 .cf-box.ro { background:transparent; box-shadow:none; }
+/* 작성할 칸 = 노란 칸 — 문서에 색칠된 칸(예: 「블로거 작성」 노랑)이면 덧칠하지 않고 그 색 그대로, 흰 칸이면 옅은 노랑 */
+.cf-box.input.empty { background:rgba(253,224,71,.32); box-shadow:inset 0 0 0 1px rgba(217,119,6,.5); }
+.cf-box.input.req.empty { background:rgba(253,224,71,.38); }
+.cf-box.input.on-color.empty, .cf-box.ac.empty, .cf-box.mark.acm.empty { background:transparent; box-shadow:none; }
+.cf-box.ac { pointer-events:none; }
+/* 「체크」 표시 — □ 칸 안 빈 자리 */
+.cf-tag { position:absolute; display:inline-flex; align-items:center; gap:.25em; padding:.12em .5em; border-radius:999px; background:#d97706; color:#fff; font-weight:700; line-height:1.2; white-space:nowrap; pointer-events:none; box-shadow:0 1px 3px rgba(146,64,14,.35); z-index:1; }
+.cf-tag .ico { width:1.1em; height:1.1em; stroke-width:2.6; }
+.cf-box.is-choice.filled .cf-tag { display:none; }
+/* 서명란 · 날짜란 — 점선 상자 대신 「서명」 · 「날짜」 표시 (그 자리에 서명이 들어간다) */
+#signPdfEditor .sig-field.sign-field-label { border:0; background:transparent; overflow:visible; }
+#signPdfEditor .sig-field .sf-tag { display:inline-flex; align-items:center; gap:.3em; padding:.22em .75em; border-radius:999px; background:#7c3aed; color:#fff; font-weight:700; line-height:1.15; white-space:nowrap; box-shadow:0 1px 4px rgba(76,29,149,.35); }
+#signPdfEditor .sig-field .sf-tag .ico { width:1.15em; height:1.15em; stroke-width:2.4; }
+#signPdfEditor .sig-field[data-sl-field="field_date"] .sf-tag { background:#64748b; box-shadow:none; }
+#signPdfEditor .sig-field.sig-done .sf-tag { background:#10b981; box-shadow:none; }
+#signPdfEditor .smk-item.signature:not(.ro) { border:0; background:transparent; }
+#signPdfEditor .smk-item.signature .mk-val { display:inline-flex; align-items:center; gap:.3em; padding:.2em .7em; border-radius:999px; background:#7c3aed; color:#fff; box-shadow:0 1px 4px rgba(76,29,149,.35); }
 .smk-item.check { border:0; background:transparent; }
 .smk-item.check img { width:100%; height:100%; display:block; }
 /* 선택형 — 문서의 □ 와 「작성할 항목」 · 입력줄의 보기 */
 .cf-box.is-choice, .cf-box.is-choice.empty, .cf-box.is-choice.filled { background:transparent; box-shadow:none; }
 .cf-box.is-choice.active { background:transparent; box-shadow:0 0 0 2px #04b7dd, 0 0 0 5px rgba(4,183,221,.18); }
-.cf-opt { position:absolute; border-radius:2px; background:rgba(4,183,221,.24); box-shadow:inset 0 0 0 1px rgba(4,183,221,.7); }
-.cf-box.req .cf-opt { background:rgba(4,183,221,.3); }
+.cf-opt { position:absolute; border-radius:2px; background:rgba(253,224,71,.35); box-shadow:0 0 0 1.5px rgba(217,119,6,.85); }
+.cf-box.req .cf-opt { background:rgba(253,224,71,.42); }
 .cf-opt.on, .cf-box.is-choice.filled .cf-opt { background:transparent; box-shadow:none; }
 .cf-box.is-choice.bad .cf-opt { box-shadow:inset 0 0 0 1.5px #ef4444; background:rgba(239,68,68,.14); }
 .cf-box.ro .cf-opt { background:transparent; box-shadow:none; }
@@ -1552,6 +1569,7 @@ html[data-theme="white"] .sl-globe { color:var(--text-secondary); }
 .ip-chip .x .ico { width:11px; height:11px; vertical-align:-1px; }
 .fld-msg.ok .ico { vertical-align:-.18em; }
 #docSearch, #tplSearch { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238fa0b0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21 21-4.34-4.34'/%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:12px 50%; background-size:16px 16px; padding-left:36px; }
+
 
 
 
@@ -4633,7 +4651,7 @@ async function routeByProfile() {
 // ============================================================
 const SB_FN_ADMIN = SB_URL + '/functions/v1/esign-admin';
 const APP_URL = shareBase();
-const BUILD = '2026-12-04.9';   // 배포 확인용. 화면 하단과 콘솔에 표시된다.
+const BUILD = '2026-12-04.10';   // 배포 확인용. 화면 하단과 콘솔에 표시된다.
 
 
 // ============================================================
@@ -12366,6 +12384,9 @@ const SL = {
     ss_hint_submit: '서명하면 들어간 모습을 미리 보여 드리고, 확인한 뒤 제출합니다.',
     ss_sig_title: '서명할 곳', ss_goto: '위치 보기', ss_once: '한 번 서명하면 모든 서명 자리에 들어갑니다.',
     btn_fill_left: '남은 항목 작성 ({n})',
+    tag_check: '체크', ac_na: '해당 없음',
+    ac_hint: '문서에 색칠된 작성 칸입니다. ▶ 다음 칸으로 이어 쓰고, 쓸 내용이 없으면 「해당 없음」을 누르세요.',
+    ac_tap_box: '□를 눌러 체크해 주세요.', ac_fill: '아직 비어 있는 작성 칸이 있습니다.',
   },
   en: {
     hdr: 'E-Signature', loading: 'Loading the document...',
@@ -12619,6 +12640,9 @@ const SL = {
     ss_hint_submit: 'After you sign, you can preview the result and then submit.',
     ss_sig_title: 'Where you sign', ss_goto: 'Show', ss_once: 'You sign once and it goes into every signature spot.',
     btn_fill_left: 'Fill in remaining ({n})',
+    tag_check: 'Check', ac_na: 'N/A',
+    ac_hint: 'A highlighted field to fill in. ▶ moves to the next cell; tap “N/A” if it does not apply.',
+    ac_tap_box: 'Tap a □ to check it.', ac_fill: 'Some fields are still empty.',
   },
   zh: {
     hdr: '电子签名', loading: '正在加载文件...',
@@ -12871,6 +12895,9 @@ const SL = {
     ss_hint_submit: '签名后会先显示预览，确认后再提交。',
     ss_sig_title: '签名位置', ss_goto: '查看位置', ss_once: '只需签名一次，即可填入所有签名位置。',
     btn_fill_left: '填写剩余项目（{n}）',
+    tag_check: '勾选', ac_na: '不适用',
+    ac_hint: '这是需要填写的彩色格子。点 ▶ 进入下一格；不适用时请点“不适用”。',
+    ac_tap_box: '请点击 □ 进行勾选。', ac_fill: '还有未填写的格子。',
   },
   ja: {
     hdr: '電子署名', loading: '文書を読み込んでいます...',
@@ -13123,6 +13150,9 @@ const SL = {
     ss_hint_submit: '署名すると仕上がりをプレビューで確認してから提出できます。',
     ss_sig_title: '署名する場所', ss_goto: '場所を見る', ss_once: '一度署名すれば、すべての署名欄に入ります。',
     btn_fill_left: '残りの項目を記入（{n}）',
+    tag_check: 'チェック', ac_na: '該当なし',
+    ac_hint: '色付きの記入欄です。▶ で次の欄へ進み、該当しない場合は「該当なし」を押してください。',
+    ac_tap_box: '□ をタップしてチェックしてください。', ac_fill: 'まだ空欄の記入欄があります。',
   },
   vi: {
     hdr: 'Chữ ký điện tử', loading: 'Đang tải tài liệu...',
@@ -13375,6 +13405,9 @@ const SL = {
     ss_hint_submit: 'Sau khi ký, bạn có thể xem trước kết quả rồi mới gửi.',
     ss_sig_title: 'Nơi ký', ss_goto: 'Xem vị trí', ss_once: 'Chỉ cần ký một lần, chữ ký sẽ được đặt vào mọi chỗ ký.',
     btn_fill_left: 'Điền các mục còn lại ({n})',
+    tag_check: 'Đánh dấu', ac_na: 'Không áp dụng',
+    ac_hint: 'Ô tô màu cần điền. Nhấn ▶ để sang ô tiếp theo; nếu không áp dụng, nhấn “Không áp dụng”.',
+    ac_tap_box: 'Hãy chạm vào □ để đánh dấu.', ac_fill: 'Vẫn còn ô cần điền đang trống.',
   }
 };
 
@@ -13392,7 +13425,9 @@ function pickSignLang() {
 state.signLang = pickSignLang();
 
 // 서명 칸에 보이는 글자 (서명 완료 칸은 체크 아이콘을 붙인다)
-function slFieldHtml(key) { return (key === 'field_done' ? ic('check') + ' ' : '') + esc(st(key)); }
+function slFieldHtml(key) {
+  return '<span class="sf-tag">' + ic(key === 'field_done' ? 'check' : key === 'field_date' ? 'calendar' : 'signature') + esc(st(key)) + '</span>';
+}
 
 // 서명자 화면 문구. {n} · {date} 를 채운다
 function st(key, vars) {
@@ -13448,6 +13483,7 @@ async function openSignByToken(token) {
   state.signToken = token;
   state.signedPdf = null;
   state.signTexts = {};
+  state.acCells = [];
   state.signDraftKey = null; state.signDraftAt = null;
   renderSignDraftPrompt();
   // 작성 중 자동 저장 이름 (요청자의 미리보기에서는 쓰지 않는다)
@@ -13613,7 +13649,7 @@ async function openSignByToken(token) {
       renderSignFields(data.fields, 'signPdfEditor', s.status === 'signed');
       renderSignInputOverlays('signPdfEditor');
       renderMyMarks();
-      if (s.status !== 'signed') loadSignTexts(state.pdfDocs?.signPdfEditor);   // 칸 이름 · 서명 자리 찾기
+      if (s.status !== 'signed') loadSignTexts(state.pdfDocs?.signPdfEditor).then(acBuild);   // 칸 이름 · 서명 자리 찾기 → 같은 색 칸
     } else if (['jpg','jpeg','png'].includes(d.file_type)) {
       const docUrl = await fileUrl(d.file_path);
       editor.innerHTML = '<div class="pdf-page" data-page="1">' +
@@ -13630,7 +13666,7 @@ async function openSignByToken(token) {
         renderMyMarks();
         state.signTexts = {};
         const pg1 = editor.querySelector('.pdf-page');
-        if (pg1 && s.status !== 'signed' && state.signMarksAllow) cdPrefetch(pg1, docUrl);   // 칸 찾기용 그림
+        if (pg1 && s.status !== 'signed' && state.signMarksAllow) cdPrefetch(pg1, docUrl).then(acBuild);   // 칸 찾기용 그림 → 같은 색 칸
       }
     } else {
       editor.innerHTML = '<div class="sign-loading">' + st('no_preview') + '<br>' +
@@ -13721,7 +13757,9 @@ async function renderPdfFromUrl(url, editorId) {
 //   signedByMe = true  이 서명자는 이미 서명함 → 다른 서명자를 기다리는 중이므로 '서명 완료'로 표시
 function renderSignFields(fields, editorId, signedByMe) {
   if (!fields) return;
-  fields.forEach(f => {
+  // 내 서명란 · 날짜란만 — 다른 서명자의 자리에 「서명」이 보이면 내가 서명할 곳으로 착각한다
+  const me = state.signData?.signer?.id;
+  fields.filter(f => !f.signer_id || !me || f.signer_id === me).forEach(f => {
     const pg = document.querySelector('#' + editorId + ' .pdf-page[data-page="' + (f.page || 1) + '"]');
     if (!pg) return;
     const el = document.createElement('div');
@@ -13731,7 +13769,8 @@ function renderSignFields(fields, editorId, signedByMe) {
       'left:' + (f.x * pg.offsetWidth) + 'px;' +
       'top:' + (f.y * pg.offsetHeight) + 'px;' +
       'width:' + (f.w * pg.offsetWidth) + 'px;' +
-      'height:' + (f.h * pg.offsetHeight) + 'px;cursor:default;';
+      'height:' + (f.h * pg.offsetHeight) + 'px;cursor:default;' +
+      'font-size:' + Math.max(8, Math.min(12, f.h * pg.offsetHeight * 0.42, pg.offsetWidth * 0.024)) + 'px;';
     // 서명자 화면 언어에 맞춘 서명란 글자 (언어를 바꾸면 setSignLang 이 다시 쓴다)
     el.classList.add('sign-field-label');
     el.dataset.slField = signedByMe ? 'field_done' : (f.field_type === 'date' ? 'field_date' : 'field_sign');
@@ -14313,7 +14352,24 @@ function renderSignInputOverlays(editorId) {
       el.appendChild(b);
     });
     pg.appendChild(el);
+    if (!signed && cdFillColor(pg, { x: f.x * W, y: f.y * H, w: f.w * W, h: f.h * H })) el.classList.add('on-color');
     cfPaintInput(f);
+  });
+  if (!signed) cfTagInputs();
+}
+// 선택형 기입 칸의 「체크」 표시 — 글자 층을 읽은 뒤 다시 놓는다 (글자와 겹치지 않게)
+function cfTagInputs() {
+  myInputs().filter(f => f.mode === 'choice' && f.options?.length).forEach(f => {
+    const el = document.getElementById('sio_' + f.id), pg = el?.closest('.pdf-page');
+    if (!el || !pg || el.classList.contains('ro')) return;
+    el.querySelectorAll('.cf-tag').forEach(x => x.remove());
+    const W = pg.offsetWidth, H = pg.offsetHeight, os = f.options;
+    // □ 가 든 표 칸 — 첫 □ 와 다음 □ 사이(보기 글자 위)에서 칸을 찾는다
+    const o0 = os[0], o1 = os[1];
+    const px = o1 ? ((o0.x + o0.w) + o1.x) / 2 * W : (o0.x + o0.w * 2) * W, py = (o0.y + o0.h / 2) * H;
+    let cell = null;
+    try { const det = cdDetect(pg, px, py); if (det?.kind === 'cell') cell = det.cell; } catch (e) { /* 칸을 못 찾으면 첫 □ 위 */ }
+    cfTagChoice(el, pg, +f.page || 1, cell, os);
   });
 }
 // 완료 문서(이미지 문서 · 합성 실패 시)에 기입 값을 그린다
@@ -14681,7 +14737,7 @@ function renderMyMarks() {
     el.dataset.key = m.key;
     el.style.cssText = 'left:' + (m.x * W) + 'px;top:' + (m.y * H) + 'px;width:' + (m.w * W) + 'px;height:' + (m.h * H) + 'px;';
     if (m.kind === 'text') {
-      el.className = 'cf-box mark' + (state.cf?.m === m ? ' active' : '') + (ro ? ' ro' : '');
+      el.className = 'cf-box mark' + (state.cf?.m === m ? ' active' : '') + (ro ? ' ro' : '') + (acOf(m) ? ' acm' : '');
       pg.appendChild(el);
       cfPaint(el, m.value, '');
       return;
@@ -14696,6 +14752,7 @@ function renderMyMarks() {
     }
     pg.appendChild(el);
   });
+  acPaint();   // 같은 색 칸 (채운 칸은 지운다)
 }
 function removeMyMark(key) {
   state.myMarks = (state.myMarks || []).filter(x => x.key !== key);
@@ -15089,7 +15146,7 @@ function cfPaint(el, text, ph) {
   const mf = fitMaxFont(pg.offsetWidth, pg.offsetHeight) * q;
   const v = String(text ?? '').trim();
   if (v) drawFitText(ctx, v, 0, 0, cv.width, cv.height, mf);
-  else if (ph) drawFitText(ctx, ph, 0, 0, cv.width, cv.height, mf, 'rgba(2,132,199,.85)');
+  else if (ph) drawFitText(ctx, ph, 0, 0, cv.width, cv.height, mf * 0.85, 'rgba(146,64,14,.58)');
   el.classList.toggle('filled', !!v);
   el.classList.toggle('empty', !v);
 }
@@ -15319,7 +15376,7 @@ function cfOpen(t, opt = {}) {
     bar.classList.remove('mark');
     bar.querySelector('.cf-lab').textContent = inputLabel(f);
     bar.querySelector('.cf-req').innerHTML = f.required ? '<em>*</em>' : '<small>' + st('in_optional') + '</small>';
-    bar.querySelector('.cf-step').textContent = (i + 1) + ' / ' + list.length;
+    bar.querySelector('.cf-step').textContent = (i + 1) + ' / ' + (list.length + (state.acCells || []).length);
     cfInputType(inp, f);
     const v = signInputVal(f);
     inp.value = (f.mode === 'phone' || f.mode === 'birth' || f.mode === 'bizno') && v ? inputDisplay(f, v) : v;
@@ -15329,28 +15386,34 @@ function cfOpen(t, opt = {}) {
       (isCh ? '<div class="cf-chs">' + (f.options || []).map((o, k) =>
         '<button type="button" class="cf-btn cf-ch' + (sel.includes(k) ? ' on' : '') + '" data-a="ch' + k + '"><span class="si-box">' + ic('check') + '</span>' + esc(o.label) + '</button>').join('') + '</div>' : '') +
       '<button type="button" class="cf-btn" data-a="prev"' + (i <= 0 ? ' disabled' : '') + '>◀ ' + st('cf_prev') + '</button>' +
-      '<button type="button" class="cf-btn cf-go" data-a="next">' + (i < list.length - 1 ? st('cf_next') + ' ▶' : ic('check') + ' ' + st('cf_done')) + '</button>';
+      '<button type="button" class="cf-btn cf-go" data-a="next">' + (i < list.length - 1 || acMissing() ? st('cf_next') + ' ▶' : ic('check') + ' ' + st('cf_done')) + '</button>';
     cfMsg(opt.err ? st(opt.err) : esc(f.purpose || st(inHintKey(f))), !!opt.err);
     document.getElementById('sirow_' + f.id)?.classList.add('on');
   } else {
-    const m = t.m;
+    const m = t.m, ac = acOf(m);
     bar.classList.add('mark');
     bar.classList.remove('is-choice');
-    bar.querySelector('.cf-lab').textContent = m.label || st('cf_text_label');
-    bar.querySelector('.cf-req').innerHTML = '';
+    bar.querySelector('.cf-lab').textContent = (ac && ac.label) || m.label || st('cf_text_label');
+    bar.querySelector('.cf-req').innerHTML = ac ? '<em>*</em>' : '';
     bar.querySelector('.cf-step').textContent = '';
+    // 같은 색 칸: 칸 이름으로 짐작한 키보드 (전화 · 메일 · 주소창) — 글자는 그대로 들어간다
+    const gk = ac ? feGuessKind(ac.label).kind : null;
     cfInputType(inp, null);
+    if (gk === 'phone' || gk === 'email' || gk === 'url') {
+      inp.type = gk === 'phone' ? 'tel' : gk; inp.inputMode = gk === 'phone' ? 'tel' : gk;
+    }
     inp.value = m.value || '';
     acts.innerHTML =
       '<span class="cf-nudge" title="' + esc(st('cf_move')) + '">' +
         [['L', '◀'], ['U', '▲'], ['D', '▼'], ['R', '▶']].map(([d, s]) =>
           '<button type="button" class="cf-btn sq" data-a="' + d + '" aria-label="' + esc(st('cf_move')) + '">' + s + '</button>').join('') +
       '</span>' +
-      '<button type="button" class="cf-btn" data-a="check">' + st('cf_as_check') + '</button>' +
-      '<button type="button" class="cf-btn" data-a="sign">' + st('cf_as_sign') + '</button>' +
+      (ac ? '<button type="button" class="cf-btn" data-a="na">' + st('ac_na') + '</button>' :
+        '<button type="button" class="cf-btn" data-a="check">' + st('cf_as_check') + '</button>' +
+        '<button type="button" class="cf-btn" data-a="sign">' + st('cf_as_sign') + '</button>') +
       '<button type="button" class="cf-btn del" data-a="del" aria-label="' + esc(st('cf_del')) + '">' + ic('trash-2') + '</button>';
     bar.querySelector('.cf-hgo').innerHTML = ic('check') + ' ' + esc(st('cf_done'));
-    cfMsg(esc(st('cf_mark_hint')), false);
+    cfMsg(esc(st(ac ? 'ac_hint' : 'cf_mark_hint')), false);
   }
   bar.querySelector('.cf-msg').dataset.small = st('cf_small');
   bar.querySelector('.cf-msg').classList.remove('flash');   // 앞 칸에서 걸러 낸 안내가 남지 않게
@@ -15409,6 +15472,7 @@ function cfOnInput() {
     t.m.value = inp.value.slice(0, 200);
     cfFitFree(t.m);
     cfPaintMark(t.m);
+    if (acOf(t.m)) renderSignSteps();
   }
   cfZoom();
   scheduleSignDraftSave();
@@ -15425,6 +15489,8 @@ function cfAct(a) {
       const v = signInputVal(t.f), err = (v.trim() || t.f.mode === 'choice') ? signInputError(t.f, v) : null;
       if (err) { showSignInputErr(t.f, err); cfMsg(st(err), true); return; }
       if (i < list.length - 1) { cfOpen({ type: 'input', f: list[i + 1] }); return; }
+      const na = acMissing();   // 요청자가 놓은 칸을 다 쓰면 같은 색 칸으로 이어서
+      if (na) { acOpen(na); return; }
       cfClose();
       if (myInputs().every(f => !signInputError(f, signInputVal(f)))) showToast(st('cf_all_done'), true);
     }
@@ -15433,6 +15499,12 @@ function cfAct(a) {
   const m = t.m;
   if (a === 'done') { cfClose(); return; }
   if (a === 'del') { state.cf = null; m.value = ''; cfClose(); cfFinishMark(m); return; }
+  if (a === 'na') {   // 해당 없음 — 문서의 다른 빈 칸처럼 「—」를 적고 다음 같은 색 칸으로
+    m.value = '—'; cfPaintMark(m);
+    const nx = acMissing(acOf(m));
+    if (nx && nx !== acOf(m)) acOpen(nx); else cfClose();
+    return;
+  }
   if ('LURD'.includes(a)) { cfGo(m, a); return; }
   if (a === 'check' || a === 'sign') cfConvert(m, a);
 }
@@ -15612,6 +15684,11 @@ function onSignDocTap(e) {
       consider('opt', { page: f.page, x: o.x, y: o.y, w: Math.max(o.w, nx - o.x), h: o.h, f, i }, 4);
     });
   });
+  // 같은 색 □ 칸 — □ 또는 그 오른쪽 보기 글자 (요청자 선택형과 같게)
+  (state.acCells || []).filter(a => a.type === 'choice').forEach(a => a.opts.forEach((o, i) => {
+    const nx = Math.min(o.x + o.w * 8, a.x + a.w, ...a.opts.filter(p => p.x > o.x && Math.abs(p.y - o.y) < Math.max(p.h, o.h)).map(p => p.x - o.w * 0.3));
+    consider('acopt', { page: a.page, x: o.x, y: o.y, w: Math.max(o.w, nx - o.x), h: o.h, a, i }, 3);
+  }));
   const me = sd.signer?.id;
   (sd.fields || []).filter(f => !f.signer_id || f.signer_id === me).forEach(f => consider('field', f, 6));
   if (best?.kind === 'input') { cfOpen({ type: 'input', f: best.o }); return; }
@@ -15620,6 +15697,7 @@ function onSignDocTap(e) {
     if (state.cf?.f !== best.o.f) cfOpen({ type: 'input', f: best.o.f });
     return;
   }
+  if (best?.kind === 'acopt') { acToggle(best.o.a, best.o.i); return; }
   if (best?.kind === 'field') {
     if (best.o.field_type === 'date') { showToast(st('field_date_auto')); return; }
     goSignFromField();
@@ -15664,12 +15742,250 @@ document.addEventListener('click', e => { if (e.target.closest && e.target.close
 // 「작성할 항목」 진행 표시
 function cfProgress() {
   renderSignSteps();
-  const mine = myInputs();
   const el = document.getElementById('siProg');
-  if (!el || !mine.length) return;
-  const done = mine.filter(f => { const v = signInputVal(f).trim(); return v && !signInputError(f, v); }).length;
-  el.textContent = st('in_progress', { n: done, m: mine.length });
-  el.classList.toggle('all', done === mine.length);
+  if (!el || !myInputs().length) return;
+  const I = signStepInfo(), done = I.fill.done + I.check.done, total = I.fill.total + I.check.total;
+  el.textContent = st('in_progress', { n: done, m: total });
+  el.classList.toggle('all', done === total);
+}
+// ---------- 같은 색 칸 (예: 「블로거 작성」 노란 칸) ----------
+// 요청자가 내 기입 칸 · 서명란을 색칠된 칸에 놓았으면, 같은 색의 다른 빈 칸 · □ 칸도 내가 쓸 칸으로 본다 —
+// 문서의 색 안내(노랑 = 블로거 작성)를 그대로 따른다. 다른 서명자의 칸이 같은 색에 있으면 누구 칸인지 알 수 없어 쓰지 않는다.
+// 직접 추가를 허락받은 문서에서만 (같은 색 칸은 직접 추가한 글자 · 체크로 채운다)
+// 칸 바탕색 — 사각형(화면 px) 안 밝은 점 중 가장 많은 색. 흰색 · 회색이면 null
+function cdFillColor(pg, r) {
+  const c = cdImage(pg);
+  if (!c) return null;
+  const { W, H, sx, sy, data: d } = c;
+  const x0 = Math.max(0, Math.round((r.x + r.w * 0.12) * sx)), x1 = Math.min(W, Math.round((r.x + r.w * 0.88) * sx));
+  const y0 = Math.max(0, Math.round((r.y + r.h * 0.2) * sy)), y1 = Math.min(H, Math.round((r.y + r.h * 0.8) * sy));
+  if (x1 <= x0 || y1 <= y0) return null;
+  const bins = new Map(), st = Math.max(1, Math.floor(Math.sqrt((x1 - x0) * (y1 - y0) / 5000)));
+  for (let y = y0; y < y1; y += st) for (let x = x0; x < x1; x += st) {
+    const p = y * W + x, i = p * 4;
+    if (cdLum(d, p) < CD_LIGHT) continue;
+    const k = ((d[i] >> 3) << 10) | ((d[i + 1] >> 3) << 5) | (d[i + 2] >> 3);
+    const b = bins.get(k) || [0, 0, 0, 0];
+    b[0]++; b[1] += d[i]; b[2] += d[i + 1]; b[3] += d[i + 2];
+    bins.set(k, b);
+  }
+  let best = null;
+  for (const b of bins.values()) if (!best || b[0] > best[0]) best = b;
+  if (!best) return null;
+  const col = [best[1] / best[0], best[2] / best[0], best[3] / best[0]];
+  return cdChroma(col) ? col : null;
+}
+const cdChroma = c => Math.max(...c) - Math.min(...c) >= 14 && Math.min(...c) < 246;
+const cdSameCol = (a, b, t = 20) => Math.abs(a[0] - b[0]) <= t && Math.abs(a[1] - b[1]) <= t && Math.abs(a[2] - b[2]) <= t;
+// 비율 사각형 m 의 가운데가 r 안(바깥 여유 pad 배)에 있는지
+const acCtrIn = (m, r, pad = 0) => {
+  const cx = m.x + m.w / 2, cy = m.y + m.h / 2, px = r.w * pad, py = r.h * pad;
+  return cx >= r.x - px && cx <= r.x + r.w + px && cy >= r.y - py && cy <= r.y + r.h + py;
+};
+const acMarkIn = (a, kind) => (state.myMarks || []).filter(m => m.kind === kind && (+m.page || 1) === a.page &&
+  (kind === 'check' ? a.opts.some(o => acCtrIn(m, o, 0.6)) : acCtrIn(m, a)));
+const acDone = a => a.type === 'choice' ? acMarkIn(a, 'check').length > 0 : acMarkIn(a, 'text').some(m => String(m.value || '').trim());
+const acOf = m => m?.kind === 'text' ? (state.acCells || []).find(a => a.type === 'text' && a.page === (+m.page || 1) && acCtrIn(m, a)) || null : null;
+const acOrder = (a, b) => ((+a.page || 1) - (+b.page || 1)) || (Math.abs(a.y - b.y) > 0.004 ? a.y - b.y : a.x - b.x);
+// 아직 안 채운 같은 색 칸 — after 를 주면 그 칸 다음부터 (문서 순서, 끝까지 없으면 처음부터)
+function acMissing(after) {
+  const list = (state.acCells || []).filter(a => !acDone(a));
+  if (!after) return list[0] || null;
+  return list.find(a => a !== after && acOrder(a, after) > 0) || list.find(a => a !== after) || null;
+}
+// 한 페이지에서 같은 색 칸 찾기 — 빈 칸은 글자 칸, □ 가 든 칸은 체크 칸
+function acScanPage(pg, page, colors, taken) {
+  const c = cdImage(pg);
+  if (!c) return [];
+  const { W: IW, H: IH, sx, sy, data: d } = c;
+  const W = pg.offsetWidth, H = pg.offsetHeight;
+  const TT = state.signTexts, T = TT?.[page] || [];
+  const lab = new Int32Array(IW * IH), regs = [null];
+  const step = Math.max(1, Math.round(2 * sx));
+  const match = p => { const i = p * 4, col = [d[i], d[i + 1], d[i + 2]]; return colors.some(k => cdSameCol(k, col)); };
+  for (let y = 1; y < IH - 1; y += step) for (let x = 1; x < IW - 1; x += step) {
+    const p = y * IW + x;
+    if (lab[p] || cdLum(d, p) < CD_LIGHT || !match(p)) continue;
+    const reg = cdFlood(c, x, y, lab, regs.length, IW * IH);
+    regs.push(reg);
+  }
+  const toCss = r => ({ x: r.minX / sx, y: r.minY / sy, w: (r.maxX - r.minX + 1) / sx, h: (r.maxY - r.minY + 1) / sy });
+  const ratio = r => ({ x: r.x / W, y: r.y / H, w: r.w / W, h: r.h / H });
+  const minH = Math.max(5, W * 0.011), maxH = fitMaxFont(W, H) * 8;
+  const overlap = (o, r) => {
+    const R = { x: o.x * W, y: o.y * H, w: o.w * W, h: o.h * H };
+    const ctr = (a, b) => a.x + a.w / 2 >= b.x && a.x + a.w / 2 <= b.x + b.w && a.y + a.h / 2 >= b.y && a.y + a.h / 2 <= b.y + b.h;
+    return ctr(R, r) || ctr(r, R);
+  };
+  // □ 글자 자리 (글자 층) — 글자 속 빈 곳(ㅁ · ㅇ)을 □ 로 잘못 보지 않게
+  const glyph = [];
+  T.forEach(it => {
+    const all = cfTextW(it.s) || 1;
+    for (let i = 0; i < it.s.length; i++) if (/[□☐▢]/.test(it.s[i])) {
+      const gx = it.x + it.w * cfTextW(it.s.slice(0, i)) / all, gw = it.w * cfTextW(it.s[i]) / all;
+      glyph.push({ x: gx * W, y: it.y * H, w: gw * W, h: it.h * H });
+    }
+  });
+  const inWord = b => { const cx = (b.x + b.w / 2) / W, cy = (b.y + b.h / 2) / H; return T.some(it => cx >= it.x && cx <= it.x + it.w && cy >= it.y && cy <= it.y + it.h); };
+  const isGlyphBox = b => glyph.some(g => Math.abs((g.x + g.w / 2) - (b.x + b.w / 2)) <= Math.max(g.w, b.w) * 0.6 && Math.abs((g.y + g.h / 2) - (b.y + b.h / 2)) <= Math.max(g.h, b.h) * 0.8);
+  const cap = Math.ceil(Math.pow(W * 0.045 * sx, 2));
+  const out = [];
+  for (let t = 1; t < regs.length; t++) {
+    const reg = regs[t];
+    if (reg.leak) continue;
+    const aw = reg.maxX - reg.minX + 1, ah = reg.maxY - reg.minY + 1, r = toCss(reg);
+    if (r.w < W * 0.04 || r.w > W * 0.97 || r.h < minH || r.h > maxH || r.w < r.h * 1.2) continue;
+    if (reg.count / (aw * ah) < 0.55) continue;   // 네모난 칸이 아니다
+    if (taken.some(o => overlap(o, r))) continue;   // 요청자가 이미 칸을 놓았다
+    if (mkAreas().length && !mkAreaAt(page, (r.x + r.w / 2) / W, (r.y + r.h / 2) / H)) continue;
+    // 칸 안의 □ (글자 층이 있는 문서만 — 스캔본은 글자 속 빈 곳과 □ 를 가리기 어렵다)
+    const boxes = [];
+    if (T.length) for (let y = reg.minY; y <= reg.maxY; y++) for (let x = reg.minX; x <= reg.maxX; x++) {
+      const p = y * IW + x;
+      if (lab[p] === t || lab[p] < 0 || cdLum(d, p) < CD_LIGHT) continue;
+      let br;
+      if (lab[p] > 0) { br = regs[lab[p]]; if (br.seen) continue; br.seen = true; }
+      else { br = cdFlood(c, x, y, lab, -1, cap); if (br.leak) continue; }
+      if (!cdIsBox(c, br, W)) continue;
+      const b = toCss(br);
+      if (inWord(b) && !isGlyphBox(b)) continue;
+      boxes.push(b);
+    }
+    const rr = ratio(r), label = cfRowLabel(page, rr, TT, pg);
+    if (boxes.length) {
+      boxes.sort((a, b) => (Math.abs(a.y - b.y) > 3 ? a.y - b.y : a.x - b.x));
+      const ol = feOptLabels(page, boxes, W, H, TT);
+      out.push({ ac: true, type: 'choice', page, ...rr, label, opts: boxes.map((b, i) => ({ ...ratio(b), label: (ol[i] || '').replace(/[\s(（:：]+$/, '') || String(i + 1) })) });
+      continue;
+    }
+    if (cdInked(pg, r, page)) continue;   // 미리 채운 칸 · 안내 글자 칸
+    out.push({ ac: true, type: 'text', page, ...rr, label });
+  }
+  return out;
+}
+async function acBuild() {
+  const tok = state.signToken, sd = state.signData;
+  state.acCells = [];
+  cfTagInputs();   // 글자 층을 읽었으니 「체크」 표시를 글자와 겹치지 않는 곳으로
+  const me = sd?.signer?.id;
+  const live = state.signMarksAllow && sd?.signer && sd.signer.status !== 'signed' && !['complete', 'cancelled', 'expired'].includes(sd.document?.status);
+  const pages = live ? [...document.querySelectorAll('#signPdfEditor .pdf-page')] : [];
+  const pgOf = n => pages.find(p => (parseInt(p.dataset.page, 10) || 1) === (+n || 1));
+  const colOf = o => {
+    const pg = pgOf(o.page);
+    return pg ? cdFillColor(pg, { x: o.x * pg.offsetWidth, y: o.y * pg.offsetHeight, w: o.w * pg.offsetWidth, h: o.h * pg.offsetHeight }) : null;
+  };
+  const inputs = state.signInputs || [], flds = sd?.fields || [];
+  const mineFlds = flds.filter(f => !f.signer_id || f.signer_id === me);
+  const theirs = inputs.filter(f => !f.mine).concat(flds.filter(f => f.signer_id && f.signer_id !== me)).map(colOf).filter(Boolean);
+  const colors = [];
+  if (pages.length) inputs.filter(f => f.mine).concat(mineFlds).map(colOf).filter(Boolean).forEach(col => {
+    if (!theirs.some(t => cdSameCol(t, col)) && !colors.some(k => cdSameCol(k, col))) colors.push(col);
+  });
+  let out = [];
+  for (const pg of colors.length ? pages : []) {
+    await new Promise(r => setTimeout(r, 0));   // 페이지마다 화면이 멈추지 않게
+    if (state.signToken !== tok) return;
+    const page = parseInt(pg.dataset.page, 10) || 1;
+    try { out = out.concat(acScanPage(pg, page, colors, inputs.concat(flds).filter(o => (+o.page || 1) === page))); } catch (e) { console.warn('ac', e); }
+  }
+  if (state.signToken !== tok) return;
+  state.acCells = out.sort(acOrder).slice(0, 40).map((a, i) => ({ ...a, id: 'ac' + (i + 1) }));
+  acPaint();
+  renderSignSteps();
+  cfProgress();
+}
+// 문서 위 같은 색 칸 — 덧칠하지 않고(문서의 노란 칸 그대로) 칸 이름만 옅게, □ 칸은 「체크」 표시
+function acPaint() {
+  document.querySelectorAll('#signPdfEditor .cf-box.ac').forEach(el => el.remove());
+  (state.acCells || []).forEach(a => {
+    const pg = cfPage(a.page);
+    if (!pg || acDone(a)) return;
+    if (a.type === 'text' && acMarkIn(a, 'text').length) return;   // 쓰고 있는 칸
+    const W = pg.offsetWidth, H = pg.offsetHeight;
+    const el = document.createElement('div');
+    el.className = 'cf-box ac empty' + (a.type === 'choice' ? ' is-choice' : '');
+    el.dataset.ac = a.id;
+    el.style.cssText = 'left:' + (a.x * W) + 'px;top:' + (a.y * H) + 'px;width:' + (a.w * W) + 'px;height:' + (a.h * H) + 'px;';
+    if (a.type === 'choice') a.opts.forEach(o => {
+      const b = document.createElement('div');
+      b.className = 'cf-opt';
+      b.style.cssText = 'left:' + ((o.x - a.x) * W) + 'px;top:' + ((o.y - a.y) * H) + 'px;width:' + (o.w * W) + 'px;height:' + (o.h * H) + 'px;';
+      el.appendChild(b);
+    });
+    pg.appendChild(el);
+    if (a.type === 'text') cfPaint(el, '', a.label);
+    else cfTagChoice(el, pg, a.page, { x: a.x * W, y: a.y * H, w: a.w * W, h: a.h * H }, a.opts);
+  });
+}
+// 「체크」 표시를 □ 칸 안 빈 자리에 (글자와 겹치지 않는 곳: 칸 오른쪽 위 → 오른쪽 아래 → 첫 □ 위)
+function cfTagChoice(el, pg, page, cell, opts) {
+  const W = pg.offsetWidth, H = pg.offsetHeight;
+  const fs = Math.max(8, Math.min(11, W * 0.02));
+  const txt = st('tag_check');
+  const tw = cfTextW(txt) * fs / 100 * 1.08 + fs * 2.3, th = fs * 1.5;
+  const bs = opts.map(o => ({ x: o.x * W, y: o.y * H, w: o.w * W, h: o.h * H }));
+  const T = (state.signTexts?.[page] || []).map(it => ({ x: it.x * W, y: it.y * H, w: it.w * W, h: it.h * H }));
+  const hit = (r, o) => r.x < o.x + o.w && r.x + r.w > o.x && r.y < o.y + o.h && r.y + r.h > o.y;
+  const b0 = bs[0];
+  const cands = [];
+  if (cell) cands.push({ x: cell.x + cell.w - tw - 2, y: cell.y + 2 }, { x: cell.x + cell.w - tw - 2, y: cell.y + cell.h - th - 2 });
+  cands.push({ x: b0.x, y: b0.y - th - 1 });
+  const p = cands.find(q => { const r = { ...q, w: tw, h: th }; return (!cell || q.y >= cell.y) && !T.some(o => hit(r, o)) && !bs.some(o => hit(r, o)); }) || cands[cands.length - 1];
+  const L = parseFloat(el.style.left) || 0, Tp = parseFloat(el.style.top) || 0;
+  const tag = document.createElement('span');
+  tag.className = 'cf-tag';
+  tag.style.cssText = 'left:' + (p.x - L) + 'px;top:' + (p.y - Tp) + 'px;font-size:' + fs + 'px;';
+  tag.innerHTML = ic('square-check') + esc(txt);
+  el.appendChild(tag);
+}
+// 같은 색 칸 열기 — 글자 칸은 그 칸 크기의 글자 칸을 열고, □ 칸은 그 자리를 보여 준다
+function acOpen(a) {
+  const pg = cfPage(a.page);
+  if (!pg) return;
+  const W = pg.offsetWidth, H = pg.offsetHeight;
+  if (a.type === 'choice') {
+    if (state.cf) cfClose();
+    const el = document.querySelector('#signPdfEditor .cf-box.ac[data-ac="' + a.id + '"]');
+    (el || pg).scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (el) { el.classList.remove('ss-flash'); void el.offsetWidth; el.classList.add('ss-flash'); }
+    showToast(st('ac_tap_box'));
+    return;
+  }
+  const ex = acMarkIn(a, 'text')[0];
+  if (ex) { cfOpen({ type: 'mark', m: ex }); return; }
+  if ((state.myMarks || []).length >= 50) { showToast(st('mk_save_fail') + 'MAX 50'); return; }
+  const r = cfClip(pg, a.page, { x: a.x * W, y: a.y * H, w: a.w * W, h: a.h * H });
+  const m = { key: 'k' + Math.random().toString(36).slice(2), kind: 'text', page: a.page, ...cfRatio(pg, r), value: '',
+    cell: { x: a.x, y: a.y, w: a.w, h: a.h }, label: a.label };
+  state.myMarks = (state.myMarks || []).concat(m);
+  renderMyMarks();
+  cfOpen({ type: 'mark', m });
+  renderSignMarksBox();
+}
+// 같은 색 □ 칸의 보기 i 체크 · 지우기 (체크는 직접 추가한 체크와 같다)
+function acToggle(a, i) {
+  const o = a.opts[i], pg = cfPage(a.page);
+  if (!o || !pg) return;
+  const on = (state.myMarks || []).filter(m => m.kind === 'check' && (+m.page || 1) === a.page && acCtrIn(m, o, 0.6));
+  if (on.length) state.myMarks = state.myMarks.filter(m => !on.includes(m));
+  else {
+    if ((state.myMarks || []).length >= 50) { showToast(st('mk_save_fail') + 'MAX 50'); return; }
+    const W = pg.offsetWidth, H = pg.offsetHeight, sz = Math.max(o.w * W, o.h * H) * 1.3;
+    const r = cfClip(pg, a.page, { x: (o.x + o.w / 2) * W - sz / 2, y: (o.y + o.h / 2) * H - sz / 2, w: sz, h: sz });
+    state.myMarks = (state.myMarks || []).concat({ key: 'k' + Math.random().toString(36).slice(2), kind: 'check', page: a.page, ...cfRatio(pg, r), value: '' });
+  }
+  if (state.cf) cfClose();
+  renderMyMarks(); renderSignMarksBox();
+  scheduleSignDraftSave();
+}
+// 서명 전 — 비어 있는 같은 색 칸을 열어 준다
+function checkAutoCells() {
+  const a = acMissing();
+  if (!a) return true;
+  showToast(st('ac_fill'));
+  acOpen(a);
+  return false;
 }
 // ---------- 서명 순서 — 작성 → 체크 → 서명 → 제출 ----------
 // 서명할 곳: 요청자가 놓은 서명란 + 내가 넣은 서명 자리 (문서 순서). 날짜란은 서명하면 자동으로 들어가서 따로 센다
@@ -15685,13 +16001,16 @@ function mySigSpots() {
 }
 // 작성(글자 칸) · 체크(선택형) 상태. bad = 필수인데 비었거나 형식이 틀린 칸
 function signStepInfo() {
-  const all = myInputs();
-  const part = list => ({
-    list, total: list.length,
-    bad: list.filter(f => signInputError(f, signInputVal(f))),
-    done: list.filter(f => { const v = signInputVal(f); return (f.mode === 'choice' ? choiceIdx(f, v).length : String(v).trim()) && !signInputError(f, v); }).length
+  const all = myInputs(), acs = state.acCells || [];
+  // 요청자가 놓은 칸 + 같은 색 칸 (문서 순서)
+  const part = (list, ac) => ({
+    list: list.concat(ac).sort(acOrder), total: list.length + ac.length,
+    bad: list.filter(f => signInputError(f, signInputVal(f))).concat(ac.filter(a => !acDone(a))).sort(acOrder),
+    done: list.filter(f => { const v = signInputVal(f); return (f.mode === 'choice' ? choiceIdx(f, v).length : String(v).trim()) && !signInputError(f, v); }).length +
+      ac.filter(acDone).length
   });
-  return { fill: part(all.filter(f => f.mode !== 'choice')), check: part(all.filter(f => f.mode === 'choice')), ...mySigSpots() };
+  return { fill: part(all.filter(f => f.mode !== 'choice'), acs.filter(a => a.type === 'text')),
+    check: part(all.filter(f => f.mode === 'choice'), acs.filter(a => a.type === 'choice')), ...mySigSpots() };
 }
 // 서명할 곳의 쪽 (한 쪽짜리 문서는 쓰지 않는다)
 function ssPages(spots) {
@@ -15747,8 +16066,8 @@ function renderSignSteps() {
 function ssGo(k) {
   if (k === 'fill' || k === 'check') {
     const p = signStepInfo()[k];
-    const f = p.bad[0] || p.list.find(x => !String(signInputVal(x)).trim()) || p.list[0];
-    if (f) cfOpen({ type: 'input', f });
+    const f = p.bad[0] || p.list.find(x => x.ac ? !acDone(x) : !String(signInputVal(x)).trim()) || p.list[0];
+    if (f) f.ac ? acOpen(f) : cfOpen({ type: 'input', f });
     return;
   }
   goSignFromField();
@@ -17938,6 +18257,23 @@ function feTextSlice(it, x0, x1, W) {
   }
   return out;
 }
+// 색 안내 네모인지 — 속이 색칠되어 있고(흰색 · 회색 아님) 테두리 바깥 바탕과 색이 다르다 (「■ 블로거 작성」 같은 범례)
+function feSwatch(c, reg) {
+  const { W, data: d } = c;
+  const cy = Math.round((reg.minY + reg.maxY) / 2), cx = Math.round((reg.minX + reg.maxX) / 2);
+  const i0 = (cy * W + cx) * 4, inC = [d[i0], d[i0 + 1], d[i0 + 2]];
+  if (!cdChroma(inC)) return false;
+  // 왼쪽 테두리(어두운 선)를 지나 밝은 점이 둘 이어진 곳의 색 (선 가장자리의 흐린 점은 건너뛴다). 테두리가 없으면 범례가 아니다
+  const x0 = Math.max(0, reg.minX - Math.ceil(8 * c.sx));
+  let x = reg.minX - 1;
+  while (x >= x0 && cdLum(d, cy * W + x) >= CD_LIGHT) x--;
+  if (x < x0) return false;
+  while (x >= x0 && cdLum(d, cy * W + x) < CD_LIGHT) x--;
+  x -= Math.max(1, Math.round(c.sx * 0.5));
+  if (x < x0 || cdLum(d, cy * W + x) < CD_LIGHT) return false;
+  const i = (cy * W + x) * 4;
+  return !cdSameCol([d[i], d[i + 1], d[i + 2]], inC, CD_TOL);
+}
 // 한 페이지에서 찾기. 돌려주는 rect · opts 는 화면 px
 function feScanPage(pg, page, TT) {
   const c = cdImage(pg);
@@ -17969,7 +18305,7 @@ function feScanPage(pg, page, TT) {
   const cells = [], boxes = [];
   for (const reg of regs) {
     const aw = reg.maxX - reg.minX + 1, ah = reg.maxY - reg.minY + 1;
-    if (cdIsBox(c, reg, W)) { boxes.push(toCss(reg)); continue; }
+    if (cdIsBox(c, reg, W)) { if (!feSwatch(c, reg)) boxes.push(toCss(reg)); continue; }
     const r = toCss(reg);
     if (r.w < W * 0.04 || r.w > W * 0.97 || r.h < minH || r.h > maxH || r.w < r.h * 1.3) continue;
     if (reg.count / (aw * ah) < 0.6) continue;   // 네모난 칸이 아니다 (글자 사이 빈 곳 등)
@@ -17979,12 +18315,16 @@ function feScanPage(pg, page, TT) {
     cells.push({ reg, r, ink, texts, empty: ink <= 0.004 && !texts.length });
   }
   const out = [];
+  // 같은 줄 바로 왼쪽에 붙은, 글자가 든 칸
+  const leftOf = cell => cells.filter(o => o !== cell && o.texts.length && o.r.x + o.r.w <= cell.r.x + 2 && cell.r.x - (o.r.x + o.r.w) < W * 0.05 &&
+    Math.abs((o.r.y + o.r.h / 2) - (cell.r.y + cell.r.h / 2)) < Math.max(cell.r.h, o.r.h) / 2)
+    .sort((a, b) => (b.r.x + b.r.w) - (a.r.x + a.r.w))[0];
   const labelOf = cell => {
     const r = cell.r;
-    // 같은 줄 바로 왼쪽 칸의 글자 (표의 「성명 | ____」)
-    const left = cells.filter(o => o !== cell && o.texts.length && o.r.x + o.r.w <= r.x + 2 && r.x - (o.r.x + o.r.w) < W * 0.05 &&
-      Math.abs((o.r.y + o.r.h / 2) - (r.y + r.h / 2)) < Math.max(r.h, o.r.h) / 2)
-      .sort((a, b) => (b.r.x + b.r.w) - (a.r.x + a.r.w))[0];
+    // 같은 줄 바로 왼쪽 칸의 글자 (표의 「성명 | ____」).
+    // 「구분 | 갑 값 | 을 칸」처럼 왼쪽 칸 왼쪽에도 글자 칸이 붙어 있으면 그 줄 맨 왼쪽 칸 (항목 이름)
+    let left = leftOf(cell);
+    for (let k = 0, l2; left && k < 4 && (l2 = leftOf(left)) && l2.r.h <= left.r.h * 1.6; k++) left = l2;   // 여러 줄을 묶은 큰 칸(「을 정보」)은 넘지 않는다
     if (left) return feCleanLabel(left.texts.slice().sort((a, b) => (Math.abs(a.y - b.y) > 0.004 ? a.y - b.y : a.x - b.x)).map(t => t.s).join(' '));
     // 칸이 아닌 곳의 왼쪽 글자 묶음
     const ll = feLeftLabel(page, ratio(r), TT);
@@ -18015,6 +18355,7 @@ function feScanPage(pg, page, TT) {
     const end = Math.max(...cell.texts.map(t => (t.x + t.w) * W));
     const free = r.x + r.w - end;
     if (txt.replace(/\s/g, '').length > 16 || free < Math.max(r.w * 0.4, W * 0.08) || cell.texts.some(t => t.y * H > r.y + r.h * 0.75)) continue;
+    if (/^[—–\-~·.\s]+$/.test(txt)) continue;   // 「—」 = 해당 없음으로 미리 채운 칸
     const fx0 = Math.round((end + 4) * sx);
     if (inkIn(cell.reg, fx0, cell.reg.minY + 2, cell.reg.maxX - 2, cell.reg.maxY - 2) > 0.004) continue;
     const label = feCleanLabel(txt);
@@ -18041,7 +18382,9 @@ function feScanPage(pg, page, TT) {
     // 질문 — 왼쪽 칸의 글자, 없으면 같은 줄 왼쪽 글자
     const lc = cells.filter(o => o.texts.length && o.r.x + o.r.w <= f0.x + 2 && f0.x - (o.r.x + o.r.w) < W * 0.08 &&
       f0.y + f0.h / 2 >= o.r.y && f0.y + f0.h / 2 <= o.r.y + o.r.h).sort((a, b) => (b.r.x + b.r.w) - (a.r.x + a.r.w))[0];
-    let label = lc ? feCleanLabel(lc.texts.map(t => t.s).join(' ')) : '';
+    let qc = lc;   // 「구분 | 갑 값 | □ 칸」이면 그 줄 맨 왼쪽 칸 (항목 이름)
+    for (let k = 0, l2; qc && k < 4 && (l2 = leftOf(qc)) && l2.r.h <= qc.r.h * 1.6; k++) qc = l2;
+    let label = qc ? feCleanLabel(qc.texts.map(t => t.s).join(' ')) : '';
     if (!label) label = feCleanLabel(T.filter(it => {
       const cy = (it.y + it.h / 2) * H;
       return cy >= f0.y - f0.h * 0.6 && cy <= f0.y + f0.h * 1.6 && it.x * W < f0.x;
@@ -18955,6 +19298,7 @@ function goSignFromField() {
   if (state.signData?.signer?.status === 'signed') return;
   if (!checkSignInputs()) return;   // 빠진 칸을 문서에서 열어 준다
   if (!checkSignMarks()) return;
+  if (!checkAutoCells()) return;    // 비어 있는 같은 색 칸 (노란 칸)
   if (state.cf) cfClose();
   const cb = document.getElementById('consentCheckbox');
   if (cb && !cb.checked) { openConsentModal(); return; }
@@ -18965,6 +19309,7 @@ function openSignPad() {
   if (state.signPreview) { showToast('미리보기에서는 서명할 수 없습니다.'); return; }
   if (!checkSignInputs()) return;   // 작성할 항목부터
   if (!checkSignMarks()) return;    // 비어 있는 텍스트 상자
+  if (!checkAutoCells()) return;
   document.getElementById('sigModal').classList.add('active');
   state.currentSigMethod = 0;
   switchSigTab(0);
