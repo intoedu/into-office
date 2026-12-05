@@ -1808,7 +1808,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
       </div>
       <div class="lp-nav-cta">
         <button class="lp-btn lp-btn-ghost lp-install" onclick="openInstallGuide()"><svg class="ico" aria-hidden="true"><use href="#i-monitor-down"/></svg> PC · 앱 설치</button>
-        <button class="lp-btn lp-btn-ghost" onclick="goLogin()">로그인</button>
+        <button class="lp-btn lp-btn-ghost lp-login-btn" onclick="goLogin()">로그인</button>
         <button class="lp-btn lp-btn-primary" onclick="goSignup()">무료로 시작하기</button>
       </div>
     </div>
@@ -2164,7 +2164,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
           <button onclick="openLegal('terms')">이용약관</button>
           <button onclick="openLegal('privacy')"><b style="color:#fff;">개인정보처리방침</b></button>
           <button onclick="openLegal('refund')">환불규정</button>
-          <button onclick="goLogin()">로그인</button>
+          <button class="lp-login-btn" onclick="goLogin()">로그인</button>
         </div>
       </div>
       <!-- ※ 사업자 정보 블록 — 카카오 비즈니스(비즈 앱) 심사에서 「운영 주체」 확인 근거입니다.
@@ -2549,20 +2549,23 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
     <div class="pending-wrap">
       <div class="pi" id="pendIcon"><svg class="ico" aria-hidden="true"><use href="#i-hourglass"/></svg></div>
       <h2 style="font-size:19px;margin-bottom:10px;" id="pendTitle">승인 대기 중입니다</h2>
-      <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;" id="pendMsg">
-        가입 신청이 접수되었습니다.<br>관리자 승인 후 서비스를 이용하실 수 있습니다.
+      <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;word-break:keep-all;" id="pendMsg">
+        가입 신청이 접수되었습니다.<br>관리자 승인이 끝나면 <b>30일 무료 체험</b>으로 바로 이용하실 수 있습니다.<br>승인 여부는 아래 「새로고침」으로 확인하실 수 있습니다.
       </p>
-      <div id="pendJoin" class="pf" style="display:none;">
-        <div class="pf-head">팀 초대 코드가 있으신가요?</div>
-        <div class="pf-sub">조직장에게 받은 코드를 입력하면 그 팀으로 합류해 바로 이용할 수 있습니다.</div>
-        <div style="display:flex;gap:8px;">
-          <input type="text" id="pendInvite" maxlength="20" placeholder="초대 코드" style="flex:1;min-width:0;padding:11px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:14px;letter-spacing:1.5px;text-transform:uppercase;">
-          <button class="btn-mini primary" style="white-space:nowrap;padding:0 18px;font-size:13.5px;" onclick="joinFromPending()">합류하기</button>
-        </div>
-      </div>
       <div id="pendPay"></div>
       <button class="btn-secondary" style="margin-top:22px;width:100%;" onclick="location.reload()">새로고침</button>
       <button class="btn-secondary" style="margin-top:8px;width:100%;" onclick="goLanding()">홈으로 돌아가기</button>
+      <!-- 팀 초대 코드는 조직장에게 코드를 받은 사람만 쓴다 — 접어 두고 한 줄로 -->
+      <div id="pendJoin" style="display:none;">
+        <button type="button" class="link-forgot" style="width:100%;" id="pendJoinToggle" onclick="togglePendJoin()">팀 초대 코드가 있으신가요?</button>
+        <div class="pf" id="pendJoinBox" style="display:none;margin-top:12px;padding-top:16px;">
+          <div class="pf-sub">조직장에게 받은 코드를 입력하면 그 팀으로 합류해 바로 이용할 수 있습니다.</div>
+          <div style="display:flex;gap:8px;">
+            <input type="text" id="pendInvite" maxlength="20" placeholder="초대 코드" style="flex:1;min-width:0;padding:11px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:14px;letter-spacing:1.5px;text-transform:uppercase;">
+            <button class="btn-mini primary" style="white-space:nowrap;padding:0 18px;font-size:13.5px;" onclick="joinFromPending()">합류하기</button>
+          </div>
+        </div>
+      </div>
       <button class="btn-logout" style="color:var(--text-muted);width:100%;margin-top:8px;" onclick="doLogout()">로그아웃</button>
     </div>
   </div>
@@ -4305,7 +4308,8 @@ function togglePw(id, btn) {
   btn.style.opacity = show ? '1' : '.55';
 }
 
-function goSignup() {
+async function goSignup() {
+  if (await hasSession()) return goMyAccount();   // 이미 가입 · 로그인한 사람은 지금 상태 화면으로
   ['suUser','suEmail','suPw1','suPw2','suName','suBirth','suPhone','suBizName'].forEach(i => {
     const el = document.getElementById(i); if (el) el.value = '';
   });
@@ -4575,6 +4579,14 @@ async function joinFromPending() {
     showPage('dashPage'); await loadDocuments();
   }
 }
+// 승인 대기 화면의 「팀 초대 코드가 있으신가요?」 — 누르면 입력 칸을 펼친다 (open 을 주면 그 상태로)
+function togglePendJoin(open) {
+  const box = document.getElementById('pendJoinBox');
+  if (!box) return;
+  const show = typeof open === 'boolean' ? open : box.style.display === 'none';
+  box.style.display = show ? '' : 'none';
+  if (show) document.getElementById('pendInvite')?.focus();
+}
 
 // 프로필 상태에 따른 화면 분기
 async function routeByProfile() {
@@ -4611,7 +4623,7 @@ async function routeByProfile() {
   if (!data.approved) {
     const st = data.profile.status;
     const cfg = {
-      pending:   ['<svg class="ico" aria-hidden="true"><use href="#i-hourglass"/></svg>','승인 대기 중입니다','가입 신청이 접수되었습니다.<br>관리자 승인 후 서비스를 이용하실 수 있습니다.'],
+      pending:   ['<svg class="ico" aria-hidden="true"><use href="#i-hourglass"/></svg>','승인 대기 중입니다','가입 신청이 접수되었습니다.<br>관리자 승인이 끝나면 <b>30일 무료 체험</b>으로 바로 이용하실 수 있습니다.<br>승인 여부는 아래 「새로고침」으로 확인하실 수 있습니다.'],
       suspended: ['<svg class="ico" aria-hidden="true"><use href="#i-ban"/></svg>','이용이 정지된 계정입니다','자세한 사항은 관리자에게 문의해주세요.'],
       rejected:  ['<svg class="ico" aria-hidden="true"><use href="#i-circle-x"/></svg>','가입이 승인되지 않았습니다','자세한 사항은 관리자에게 문의해주세요.']
     }[st] || ['<svg class="ico" aria-hidden="true"><use href="#i-hourglass"/></svg>','승인 대기 중입니다',''];
@@ -4625,6 +4637,7 @@ async function routeByProfile() {
     // 승인 대기 회원은 초대 코드로 팀에 합류하거나, 유료 요금제를 결제해 바로 시작할 수 있다 (거절 · 정지는 제외)
     const pj = document.getElementById('pendJoin');
     if (pj) pj.style.display = st === 'pending' ? '' : 'none';
+    togglePendJoin(false);   // 초대 코드 칸은 접어 둔다
     if (st === 'pending') renderPendingPay();
     return false;
   }
@@ -4651,7 +4664,7 @@ async function routeByProfile() {
 // ============================================================
 const SB_FN_ADMIN = SB_URL + '/functions/v1/esign-admin';
 const APP_URL = shareBase();
-const BUILD = '2026-12-04.10';   // 배포 확인용. 화면 하단과 콘솔에 표시된다.
+const BUILD = '2026-12-04.11';   // 배포 확인용. 화면 하단과 콘솔에 표시된다.
 
 
 // ============================================================
@@ -11163,7 +11176,22 @@ function renderLandingForms(cat) {
 }
 
 function goLanding() { showPage('landingPage'); window.scrollTo(0, 0); }
-function goLogin()   { showPage('loginPage'); }
+// 이미 로그인한 사람은 로그인 · 가입 화면 대신 지금 상태 화면으로 (승인 대기 · 대시보드 · 서명자 내 정보)
+async function hasSession() {
+  try { const { data } = await sb.auth.getSession(); return !!data?.session; } catch (e) { return false; }
+}
+async function goMyAccount() {
+  if (await routeByProfile()) { showPage('dashPage'); await loadDocuments(); }
+}
+async function goLogin() {
+  if (await hasSession()) return goMyAccount();
+  showPage('loginPage');
+}
+// 소개 페이지의 「로그인」 버튼: 로그인한 채로 오면 「내 계정」 (홈으로 와도 로그아웃된 것처럼 보이지 않게)
+async function refreshLandingAuth() {
+  const on = await hasSession();
+  document.querySelectorAll('.lp-login-btn').forEach(b => { b.textContent = on ? '내 계정' : '로그인'; });
+}
 
 // ===== 약관 · 방침 =====
 function openLegal(kind) {
@@ -12016,6 +12044,7 @@ function showPage(id) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   if (id !== 'signPage') hidePromoBar();
+  if (id === 'landingPage') refreshLandingAuth();   // 「로그인」 ↔ 「내 계정」
   if (state.cf) cfClose();   // 서명 화면의 아래 입력줄
   // 서명 화면이 아니면 주소에서 토큰 제거
   if (id !== 'signPage' && location.search.includes('s=')) {
@@ -19721,7 +19750,7 @@ async function handleRoute() {
     }
   } else if (qInvite) {
     // 초대받은 사람은 바로 가입 화면으로 (이미 회원이면 「로그인」으로 이동)
-    goSignup();
+    await goSignup();
     renderInviteNotice();
   } else {
     showPage('landingPage');
