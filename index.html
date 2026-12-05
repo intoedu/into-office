@@ -1800,11 +1800,11 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
     <div class="lp-nav-inner">
       <img id="lpLogo" alt="INTO OFFICE">
       <div class="lp-nav-menu">
-        <a href="#lpFeatures">기능</a>
-        <a href="#lpForms">문서 양식</a>
-        <a href="#lpPricing">요금제</a>
-        <a href="#lpCompare">타사 비교</a>
-        <a href="#lpFaq">자주 묻는 질문</a>
+        <a href="#lpFeatures" onclick="lpScroll('lpFeatures');return false;">기능</a>
+        <a href="#lpForms" onclick="lpScroll('lpForms');return false;">문서 양식</a>
+        <a href="#lpPricing" onclick="lpScroll('lpPricing');return false;">요금제</a>
+        <a href="#lpCompare" onclick="lpScroll('lpCompare');return false;">타사 비교</a>
+        <a href="#lpFaq" onclick="lpScroll('lpFaq');return false;">자주 묻는 질문</a>
       </div>
       <div class="lp-nav-cta">
         <button class="lp-btn lp-btn-ghost lp-install" onclick="openInstallGuide()"><svg class="ico" aria-hidden="true"><use href="#i-monitor-down"/></svg> PC · 앱 설치</button>
@@ -4664,7 +4664,7 @@ async function routeByProfile() {
 // ============================================================
 const SB_FN_ADMIN = SB_URL + '/functions/v1/esign-admin';
 const APP_URL = shareBase();
-const BUILD = '2026-12-04.11';   // 배포 확인용. 화면 하단과 콘솔에 표시된다.
+const BUILD = '2026-12-05.1';   // 배포 확인용. 화면 하단과 콘솔에 표시된다.
 
 
 // ============================================================
@@ -19682,6 +19682,13 @@ async function handleRoute() {
   if (document.getElementById('pvOverlay')?.classList.contains('active')) { closePdfOverlay(true); return; }
   if (state.signPreview) { leaveSignPreview(); return; }
   const hash = location.hash;
+
+  // 소개 페이지 안에서 섹션으로 내려가는 주소(#lpFeatures 등)는 화면 이동이 아니다.
+  // 로그인한 사람이 소개 페이지를 보고 있을 때 승인 대기 · 대시보드로 끌려가지 않게 그 자리에서 스크롤만 한다.
+  if (/^#lp[A-Z]\w*$/.test(hash) && document.getElementById('landingPage')?.classList.contains('active')) {
+    lpScroll(hash.slice(1));
+    return;
+  }
 
   // 비밀번호 복구 링크 진입
   if (isRecoveryEntry()) {
