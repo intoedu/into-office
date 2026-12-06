@@ -4665,7 +4665,7 @@ async function routeByProfile() {
 // ============================================================
 const SB_FN_ADMIN = SB_URL + '/functions/v1/esign-admin';
 const APP_URL = shareBase();
-const BUILD = '2026-12-06.2';   // 배포 확인용. 화면 하단과 콘솔에 표시된다.
+const BUILD = '2026-12-06.3';   // 배포 확인용. 화면 하단과 콘솔에 표시된다.
 
 
 // ============================================================
@@ -18360,21 +18360,27 @@ function feTextSlice(it, x0, x1, W) {
   return out;
 }
 // 색 안내 네모인지 — 속이 색칠되어 있고(흰색 · 회색 아님) 테두리 바깥 바탕과 색이 다르다 (「■ 블로거 작성」 같은 범례)
-function feSwatch(c, reg) {
-  const { W, data: d } = c;
+function feSwatch(c, reg, glyph) {
+  const { W, H, sx, data: d } = c;
   const cy = Math.round((reg.minY + reg.maxY) / 2), cx = Math.round((reg.minX + reg.maxX) / 2);
   const i0 = (cy * W + cx) * 4, inC = [d[i0], d[i0 + 1], d[i0 + 2]];
   if (!cdChroma(inC)) return false;
-  // 왼쪽 테두리(어두운 선)를 지나 밝은 점이 둘 이어진 곳의 색 (선 가장자리의 흐린 점은 건너뛴다). 테두리가 없으면 범례가 아니다
-  const x0 = Math.max(0, reg.minX - Math.ceil(8 * c.sx));
-  let x = reg.minX - 1;
-  while (x >= x0 && cdLum(d, cy * W + x) >= CD_LIGHT) x--;
-  if (x < x0) return false;
-  while (x >= x0 && cdLum(d, cy * W + x) < CD_LIGHT) x--;
-  x -= Math.max(1, Math.round(c.sx * 0.5));
-  if (x < x0 || cdLum(d, cy * W + x) < CD_LIGHT) return false;
-  const i = (cy * W + x) * 4;
-  return !cdSameCol([d[i], d[i + 1], d[i + 2]], inC, CD_TOL);
+  if (glyph) return false;   // 글자 층의 □ 글자 — 색칠된 칸 안의 진짜 체크 칸
+  // 네모 둘레 바깥(테두리 · 흐린 가장자리를 지나서)의 밝은 점들이 네모 속 색과 다르면 색 안내 상자.
+  // 테두리가 옅은 색(금색 등)이어도, 화면이 작아 상자가 □ 만큼 작아져도 같게 본다. 어두운 점(글자 · 선)은 세지 않는다
+  let same = 0, diff = 0;
+  const bw = reg.maxX - reg.minX, bh = reg.maxY - reg.minY;
+  for (const k of [Math.round(1.5 * sx) + 2, Math.round(2.5 * sx) + 3]) for (const f of [0.25, 0.5, 0.75]) {
+    const xs = reg.minX + bw * f, ys = reg.minY + bh * f;
+    for (const [x, y] of [[reg.minX - k, ys], [reg.maxX + k, ys], [xs, reg.minY - k], [xs, reg.maxY + k]]) {
+      const X = Math.round(x), Y = Math.round(y);
+      if (X < 0 || Y < 0 || X >= W || Y >= H) continue;
+      const p = Y * W + X;
+      if (cdLum(d, p) < CD_LIGHT) continue;
+      if (cdSameCol([d[p * 4], d[p * 4 + 1], d[p * 4 + 2]], inC, CD_TOL)) same++; else diff++;
+    }
+  }
+  return diff > same;
 }
 // 한 페이지에서 찾기. 돌려주는 rect · opts 는 화면 px
 function feScanPage(pg, page, TT) {
@@ -18407,7 +18413,12 @@ function feScanPage(pg, page, TT) {
   const cells = [], boxes = [];
   for (const reg of regs) {
     const aw = reg.maxX - reg.minX + 1, ah = reg.maxY - reg.minY + 1;
-    if (cdIsBox(c, reg, W)) { if (!feSwatch(c, reg)) boxes.push(toCss(reg)); continue; }
+    if (cdIsBox(c, reg, W)) {
+      const b = toCss(reg), gx = (b.x + b.w / 2) / W, gy = (b.y + b.h / 2) / H;
+      const glyph = (TT?.[page] || []).some(it => /[□☐▢]/.test(it.s) && gx >= it.x && gx <= it.x + it.w && gy >= it.y && gy <= it.y + it.h);
+      if (!feSwatch(c, reg, glyph)) boxes.push(b);
+      continue;
+    }
     const r = toCss(reg);
     if (r.w < W * 0.04 || r.w > W * 0.97 || r.h < minH || r.h > maxH || r.w < r.h * 1.3) continue;
     if (reg.count / (aw * ah) < 0.6) continue;   // 네모난 칸이 아니다 (글자 사이 빈 곳 등)
@@ -18692,7 +18703,7 @@ function feOptLabels(page, rects, W, H, TT) {
       const cy = (it.y + it.h / 2) * H;
       return cy >= b.y - b.h * 0.6 && cy <= b.y + b.h * 1.6 && (it.x + it.w) * W > b.x + b.w && it.x * W < nx;
     }).sort((a, c) => a.x - c.x).map(it => feTextSlice(it, b.x + b.w * 0.6, nx - 1, W)).join(' ').trim();
-    return feCleanLabel(t.split(/[□☐▢]|\s{3,}/)[0].replace(/[■☑✓✔]/g, '')).slice(0, 30);
+    return feCleanLabel(t.split(/[□☐▢]|\s{3,}/)[0].replace(/[■☑✓✔]/g, '')).replace(/[\s(（:：]+$/, '').slice(0, 30);   // 「있음 (번호: )」 → 「있음」
   });
 }
 function feChoiceStart() {
