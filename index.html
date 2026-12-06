@@ -539,12 +539,12 @@ input,select,textarea { font-family:inherit; }
 .fs-foot .btn-primary { width:auto; padding:10px 18px; }
 .fs-foot .btn-primary:disabled { opacity:.5; }
 @media (max-width:640px) { .fe-scan { right:0; left:0; bottom:0; width:100%; max-height:62vh; border-radius:14px 14px 0 0; } }
-.fe-copt { position:absolute; z-index:5; pointer-events:none; border:2px solid var(--s1); background:rgba(4,183,221,.22); border-radius:2px; }
-.fe-copt[data-signer="1"] { border-color:var(--s2); background:rgba(124,58,237,.2); }
-.fe-copt > b, .fe-opt > b { position:absolute; right:-8px; top:-9px; min-width:15px; height:15px; border-radius:8px; background:var(--navy); color:#fff; font-size:9.5px; line-height:15px; text-align:center; padding:0 3px; }
+.fe-copt { position:absolute; z-index:5; pointer-events:none; background:var(--s1); border-radius:2px; color:#fff; }
+.fe-copt[data-signer="1"] { background:var(--s2); }
+/* 보기 번호는 □ 안에 — 칸 밖(윗줄 칸 · 글자)으로 넘치지 않게 */
+.fe-copt > b, .fe-opt > b { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:800; line-height:1; }
 .sig-field.input-field.choice-field { border:0; background:transparent; overflow:visible; pointer-events:none; cursor:default; padding:0; }
-.choice-field .fe-opt { position:absolute; border:2px solid currentColor; background:rgba(4,183,221,.14); border-radius:2px; pointer-events:auto; }
-.choice-field[data-signer="1"] .fe-opt { background:rgba(124,58,237,.14); }
+.choice-field .fe-opt { position:absolute; background:currentColor; border-radius:2px; pointer-events:auto; box-shadow:0 0 0 1px rgba(255,255,255,.9); }
 .choice-field .fe-ctag { position:absolute; left:0; bottom:calc(100% + 4px); display:flex; align-items:center; gap:4px; white-space:nowrap; padding:2px 8px; border-radius:6px; font-size:11px; font-weight:600;
   background:var(--card); border:1.5px dotted currentColor; pointer-events:auto; }
 .choice-field .fe-ctag .edit-field, .choice-field .fe-ctag .remove-field { position:static; opacity:1; width:16px; height:16px; flex:none; }
@@ -4665,7 +4665,7 @@ async function routeByProfile() {
 // ============================================================
 const SB_FN_ADMIN = SB_URL + '/functions/v1/esign-admin';
 const APP_URL = shareBase();
-const BUILD = '2026-12-06.1';   // 배포 확인용. 화면 하단과 콘솔에 표시된다.
+const BUILD = '2026-12-06.2';   // 배포 확인용. 화면 하단과 콘솔에 표시된다.
 
 
 // ============================================================
@@ -17997,6 +17997,7 @@ function renderField(f, pageEl) {
   el.querySelector('.resize-handle').addEventListener('mousedown', startResize);
   el.querySelector('.resize-handle').addEventListener('touchstart', startResize, { passive: false });
   pageEl.appendChild(el);
+  feTagSoon();
 }
 
 function startDrag(e) {
@@ -18045,6 +18046,7 @@ function stopDrag(e) {
   if (el) feSelect(el);
   feHov = null; feGhost(null);
   state.dragField = null;
+  if (el) feTagSoon();
   document.removeEventListener('mousemove', onDrag);
   document.removeEventListener('mouseup', stopDrag);
   document.removeEventListener('touchmove', onDrag);
@@ -18074,6 +18076,7 @@ function startResize(e) {
   }
   function stopResize() {
     state.resizeField = null;
+    feTagSoon();
     document.removeEventListener('mousemove', onResize);
     document.removeEventListener('mouseup', stopResize);
     document.removeEventListener('touchmove', onResize);
@@ -18091,6 +18094,7 @@ function removeField(id) {
   const wasArea = state.fields.some(f => f.id === id && f.type === 'markarea');
   state.fields = state.fields.filter(f => f.id !== id);
   if (wasArea) renderMarkPerms();
+  feTagSoon();
 }
 
 // ===== 칸에 맞춰 놓기 =====
@@ -18099,7 +18103,7 @@ function removeField(id) {
 const feTexts = () => state.feTexts?.[feId()] || null;
 function feLoadTexts(editorId, pdf) {
   (state.feTexts ||= {})[editorId] = {};
-  if (pdf) loadPdfTexts(pdf, state.feTexts[editorId]);
+  if (pdf) loadPdfTexts(pdf, state.feTexts[editorId]).then(feTagSoon);   // 글자를 읽은 뒤 선택형 이름표를 다시 놓는다
 }
 const fePageEl = n => document.querySelector('#' + feId() + ' .pdf-page[data-page="' + (n || 1) + '"]');
 function fePoint(pg, e) {
@@ -18732,7 +18736,7 @@ function feChoiceMarks(pg) {
     const el = document.createElement('div');
     el.className = 'fe-copt';
     el.dataset.signer = feSignerIdx('input');
-    el.style.cssText = `left:${o.x * W}px;top:${o.y * H}px;width:${o.w * W}px;height:${o.h * H}px;`;
+    el.style.cssText = feOptCss(o, W, H);
     el.innerHTML = '<b>' + (i + 1) + '</b>';
     pg.appendChild(el);
   });
@@ -18769,7 +18773,12 @@ function feOptsBox(opts, W, H) {
   const x1 = Math.max(...opts.map(o => o.x + o.w)) * W, y1 = Math.max(...opts.map(o => o.y + o.h)) * H;
   return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
 }
-// 문서 위 선택형 — □ 자리마다 번호 네모, 위에 이름표(고치기 · 지우기). 끌어 옮기지 않는다 (□ 자리에 고정)
+// □ 자리 번호 네모 — □ 가 작으면 번호가 읽히도록 가운데 기준으로 조금 키운다. ox, oy: 부모 기준
+function feOptCss(o, W, H, ox = 0, oy = 0) {
+  const w = o.w * W, h = o.h * H, s = Math.max(w, h, Math.min(11, W * 0.02)), cx = o.x * W + w / 2, cy = o.y * H + h / 2;   // 작은 화면에서는 덜 키운다
+  return `left:${cx - s / 2 - ox}px;top:${cy - s / 2 - oy}px;width:${s}px;height:${s}px;font-size:${Math.min(11, s * 0.78)}px;`;
+}
+// 문서 위 선택형 — □ 자리마다 번호 네모, 이름표(고치기 · 지우기)는 다른 칸 · 글자와 겹치지 않는 곳에. 끌어 옮기지 않는다 (□ 자리에 고정)
 function renderChoiceField(f, pageEl) {
   const W = pageEl.offsetWidth, H = pageEl.offsetHeight;
   Object.assign(f, feOptsBox(f.opts, W, H));
@@ -18782,8 +18791,78 @@ function renderChoiceField(f, pageEl) {
     '<div class="fe-ctag">' + inputFieldLabel(f) + (f.multi ? ' · 여러 개' : '') +
       `<span class="edit-field" onclick="openInputDef('${f.id}')" title="질문 · 보기 이름 고치기"><svg class="ico" aria-hidden="true"><use href="#i-pencil"/></svg></span>` +
       `<span class="remove-field" onclick="removeField('${f.id}')"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></span></div>` +
-    f.opts.map((o, i) => `<div class="fe-opt" title="${esc(o.label)}" style="left:${o.x * W - f.x}px;top:${o.y * H - f.y}px;width:${o.w * W}px;height:${o.h * H}px;"><b>${i + 1}</b></div>`).join('');
+    f.opts.map((o, i) => `<div class="fe-opt" title="${esc(o.label)}" style="${feOptCss(o, W, H, f.x, f.y)}"><b>${i + 1}</b></div>`).join('');
   pageEl.appendChild(el);
+  feTagSoon();
+}
+// 선택형 이름표 자리 — 칸을 놓거나 옮기거나 지울 때마다 모든 선택형 이름표를 다시 놓는다 (한 화면에 한 번)
+let feTagRaf = 0;
+function feTagSoon() {
+  if (feTagRaf) return;
+  feTagRaf = requestAnimationFrame(() => {
+    feTagRaf = 0;
+    document.querySelectorAll('#' + feId() + ' .choice-field').forEach(el => {
+      const f = state.fields.find(v => v.id === el.id);
+      if (f?.opts?.length && el.parentElement) feTagChoice(el, f, el.parentElement);
+    });
+  });
+}
+const FE_CELL = new WeakMap();   // 선택형 → □ 가 든 표 칸 (비율 좌표 · 한 번 찾으면 기억)
+// 찾는 순서: □ 위(칸 안) → 칸 안 빈 곳 → 칸 위 → □ 아래(칸 안) → 칸 아래 → 칸 테두리에 걸쳐 → 칸 오른쪽 · 왼쪽.
+// 다른 칸 · 이름표, □, 문서 글자(글자 층 · 그림의 어두운 점 — 테두리 선은 빼고)를 피한다.
+// 글자까지 피할 자리가 없으면 다른 칸 · □ 는 피하면서 글자를 가장 덜 가리는 자리, 그것도 없으면 처음 자리(□ 위)
+function feTagChoice(el, f, pg) {
+  const tag = el.querySelector('.fe-ctag');
+  if (!tag) return;
+  tag.style.left = tag.style.top = tag.style.bottom = '';
+  const tw = tag.offsetWidth, th = tag.offsetHeight;
+  if (!tw || !th) return;   // 화면에 안 보이는 편집기
+  const W = pg.offsetWidth, H = pg.offsetHeight, page = parseInt(pg.dataset.page, 10) || f.page || 1;
+  const B = { x: f.x, y: f.y, w: f.w, h: f.h };
+  let c = FE_CELL.get(f);
+  if (c === undefined && cdImage(pg)) {
+    const o0 = f.opts[0], o1 = f.opts[1];
+    const px = o1 ? ((o0.x + o0.w) + o1.x) / 2 * W : (o0.x + o0.w * 2) * W, py = (o0.y + o0.h / 2) * H;
+    c = null;
+    try { const d = cdDetect(pg, px, py, { boxes: false }); if (d?.kind === 'cell') c = cfRatio(pg, d.cell); } catch (e) { /* 칸이 없으면 □ 둘레 */ }
+    FE_CELL.set(f, c);
+  }
+  const R = c ? { x: c.x * W, y: c.y * H, w: c.w * W, h: c.h * H } : B;
+  const rect = o => ({ x: o.offsetLeft, y: o.offsetTop, w: o.offsetWidth, h: o.offsetHeight });
+  const obs = [];
+  [...pg.children].forEach(o => {
+    if (o === el || !o.classList.contains('sig-field') || o.classList.contains('mark-area')) return;   // 직접 추가 영역은 덮어도 된다
+    if (!o.classList.contains('choice-field')) { obs.push(rect(o)); return; }
+    o.querySelectorAll('.fe-opt, .fe-ctag').forEach(k => { const r = rect(k); obs.push({ ...r, x: r.x + o.offsetLeft, y: r.y + o.offsetTop }); });
+  });
+  el.querySelectorAll('.fe-opt').forEach(k => { const r = rect(k); obs.push({ x: r.x + B.x - 2, y: r.y + B.y - 2, w: r.w + 4, h: r.h + 4 }); });
+  const T = (feTexts()?.[page] || []).map(it => ({ x: it.x * W, y: it.y * H, w: Math.max(it.w * W, 2), h: it.h * H }));
+  const hit = (r, o, k = 0) => r.x < o.x + o.w - k && r.x + r.w > o.x + k && r.y < o.y + o.h - k && r.y + r.h > o.y + k;
+  const inPage = r => r.x >= 0 && r.y >= 0 && r.x + r.w <= W && r.y + r.h <= H;
+  const xs = [B.x, R.x + 2, R.x + R.w - tw - 2];
+  // 칸 안 빈 곳 (보기 줄 오른쪽 등) — 오른쪽부터 · 칸이 이름표보다 낮으면 칸 가운데 줄
+  const inner = [];
+  const ys = R.h - 4 >= th ? Array.from({ length: Math.floor((R.h - 4 - th) / 3) + 1 }, (_, i) => R.y + 2 + i * 3) : [R.y + (R.h - th) / 2];
+  for (let x = R.x + R.w - tw - 2; x >= R.x + 2; x -= 8) ys.forEach(y => inner.push({ x, y }));
+  const cands = [
+    ...xs.map(x => ({ x, y: B.y - th - 3, inCell: true })),
+    ...inner,
+    ...xs.map(x => ({ x, y: R.y - th - 2 })),
+    ...xs.map(x => ({ x, y: B.y + B.h + 3, inCell: true })),
+    ...xs.map(x => ({ x, y: R.y + R.h + 2 })),
+    ...xs.map(x => ({ x, y: R.y + R.h - th / 2 })), ...xs.map(x => ({ x, y: R.y - th / 2 })),   // 테두리에 걸쳐
+    { x: R.x + R.w + 4, y: R.y }, { x: R.x - tw - 4, y: R.y },
+  ].filter(p => !p.inCell || (p.y >= R.y && p.y + th <= R.y + R.h)).map(p => ({ x: p.x, y: p.y, w: tw, h: th })).filter(inPage);
+  const noField = r => !obs.some(o => hit(r, o));
+  // 글자를 가리는 넓이 (그림의 어두운 점은 절반 넓이로 친다)
+  const cover = r => T.reduce((n, o) => n + Math.max(0, Math.min(r.x + r.w, o.x + o.w) - Math.max(r.x, o.x)) * Math.max(0, Math.min(r.y + r.h, o.y + o.h) - Math.max(r.y, o.y)), 0) + (cdInkAt(pg, r) ? tw * th * 0.5 : 0);
+  const ok = cands.filter(noField);
+  let p = ok.find(r => !T.some(o => hit(r, o, 0.5)) && !cdInkAt(pg, r));
+  if (!p && ok.length) p = ok.map(r => ({ r, n: cover(r) })).sort((a, b) => a.n - b.n)[0].r;   // 덜 가리는 자리
+  if (!p) return;   // 처음 자리 (CSS: □ 위)
+  tag.style.bottom = 'auto';
+  tag.style.left = (p.x - B.x) + 'px';
+  tag.style.top = (p.y - B.y) + 'px';
 }
 
 // ===== CREATE DOCUMENT =====
