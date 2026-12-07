@@ -660,6 +660,26 @@ html[data-theme="white"] .btn-theme { color:var(--text-secondary); border-color:
 .boot-spin { width:34px; height:34px; border:3px solid #d6eef6; border-top-color:var(--cyan); border-radius:50%; animation:convSpin .9s linear infinite; }
 .draft-bar { display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap; padding:10px 14px; margin:0 0 14px; border-radius:10px; background:#ecfdf5; border:1px solid #a7f3d0; color:#065f46; font-size:13px; line-height:1.6; }
 .draft-bar button { border:1.5px solid #6ee7b7; background:#fff; color:#065f46; border-radius:8px; padding:6px 12px; font-size:12.5px; font-weight:700; cursor:pointer; font-family:inherit; }
+/* 복사해서 새로 보내기 */
+.copy-bar { background:#eff8ff; border-color:#bae6fd; color:#0c4a6e; }
+.copy-bar button { border-color:#7dd3fc; color:#0c4a6e; }
+.copy-entry { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-top:14px; padding:12px 14px; border:1.5px dashed var(--border); border-radius:10px; font-size:13px; color:var(--text-secondary); line-height:1.6; }
+.copy-entry .btn-pick { flex-shrink:0; }
+.copy-entry span { flex:1; min-width:200px; }
+.signer-slot { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; margin:-4px 0 10px 12px; padding:6px 10px; border-left:3px solid var(--sc, var(--cyan)); background:var(--bg-light, #f8fafc); border-radius:0 8px 8px 0; font-size:12px; color:var(--text-secondary); line-height:1.5; }
+.signer-slot b { color:var(--text); font-weight:700; }
+.signer-slot .ss-prev { color:var(--text-muted); }
+.signer-slot .ss-use { border:1.5px solid var(--cyan); background:#fff; color:#0369a1; border-radius:6px; padding:3px 10px; font-size:12px; font-weight:700; cursor:pointer; font-family:inherit; }
+.signer-slot .ss-same { color:#047857; font-weight:700; display:inline-flex; align-items:center; gap:3px; }
+.cp-search { width:100%; padding:10px 12px; border:1.5px solid var(--border); border-radius:8px; font-size:14px; margin-bottom:10px; outline:none; font-family:inherit; }
+.cp-search:focus { border-color:var(--cyan); }
+.cp-list { display:flex; flex-direction:column; gap:8px; max-height:min(56vh, 460px); overflow:auto; }
+.cp-item { display:grid; grid-template-columns:1fr auto; gap:2px 12px; text-align:left; padding:11px 14px; border:1.5px solid var(--border); border-radius:10px; background:#fff; cursor:pointer; font-family:inherit; color:var(--text); }
+.cp-item:hover { border-color:var(--cyan); box-shadow:var(--shadow-sm, 0 1px 3px rgba(0,0,0,.08)); }
+.cp-t { font-size:14px; font-weight:700; min-width:0; overflow-wrap:anywhere; }
+.cp-m { grid-column:1; font-size:12px; color:var(--text-muted); min-width:0; overflow-wrap:anywhere; }
+.cp-go { grid-column:2; grid-row:1 / span 2; align-self:center; font-size:12.5px; font-weight:700; color:#0369a1; white-space:nowrap; }
+@media (max-width:600px) { .cp-item { grid-template-columns:1fr; } .cp-go { grid-column:1; grid-row:auto; } .signer-slot { margin-left:4px; } }
 .conv-box { display:flex; gap:14px; align-items:center; padding:18px; border:1.5px dashed var(--cyan); border-radius:var(--radius-lg); background:#f0fbfe; }
 .conv-box b { display:block; font-size:14.5px; color:var(--navy); }
 .conv-box span { font-size:12.5px; color:var(--text-secondary); }
@@ -928,6 +948,10 @@ html[data-theme="white"] .btn-theme { color:var(--text-secondary); border-color:
 /* ===== MODAL ===== */
 .modal-overlay { display:none; position:fixed; inset:0; background:rgba(14,45,77,0.5); z-index:1000; align-items:center; justify-content:center; padding:20px; }
 .modal-overlay.active { display:flex; }
+/* 창이 화면보다 길면(휴대폰 · 서명자가 많을 때) 위에서부터 보이고 끝까지 굴릴 수 있게. 짧으면 지금처럼 가운데 */
+.modal-overlay { overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; }
+.modal-overlay.active { align-items:flex-start; }
+.modal-overlay > .modal { margin:auto 0; }
 .modal { background:var(--card); border-radius:var(--radius-lg); width:480px; max-width:100%; box-shadow:var(--shadow-lg); overflow:hidden; }
 .modal-header { padding:20px 24px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
 .modal-header h3 { font-size:17px; font-weight:600; }
@@ -1680,6 +1704,13 @@ html[data-mode="dark"] .pi-st.bad { background:#371515; }
 html[data-mode="dark"] .no-link-note { background:#1e262f; }
 html[data-mode="dark"] .draft-bar { background:#153727; border:1px solid #295b44; color:#a6f2dd; }
 html[data-mode="dark"] .draft-bar button { background:#171d25; color:#a6f2dd; }
+html[data-mode="dark"] .copy-bar { background:#11283a; border-color:#1e4a66; color:#bae6fd; }
+html[data-mode="dark"] .copy-bar button { background:#171d25; color:#bae6fd; border-color:#2b6a8f; }
+html[data-mode="dark"] .signer-slot { background:#1a212b; }
+html[data-mode="dark"] .signer-slot .ss-use, html[data-mode="dark"] .cp-item { background:#171d25; color:#e2e8f0; }
+html[data-mode="dark"] .signer-slot .ss-use, html[data-mode="dark"] .cp-go { color:#7dd3fc; }
+html[data-mode="dark"] .signer-slot .ss-same { color:#6ee7b7; }
+html[data-mode="dark"] .cp-search { background:#171d25; color:#e2e8f0; }
 html[data-mode="dark"] .conv-box { background:#153037; }
 html[data-mode="dark"] .conv-box b { color:var(--navy-text); }
 html[data-mode="dark"] .conv-spin { border:3px solid #284b5d; }
@@ -1790,7 +1821,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
 </head>
 <body>
 <!-- 선 아이콘 스프라이트 — Lucide (https://lucide.dev) · ISC License · Copyright (c) Lucide Icons and Contributors. 쓸 때: <svg class="ico"><use href="#i-이름"/></svg> 또는 JS ic('이름') -->
-<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="i-alarm-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/><path d="M6.38 18.7 4 21"/><path d="M17.64 18.67 20 21"/></symbol><symbol id="i-baby" viewBox="0 0 24 24"><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M15 12h.01"/><path d="M19.38 6.813A9 9 0 0 1 20.8 10.2a2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/><path d="M9 12h.01"/></symbol><symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M4.929 4.929 19.07 19.071"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol><symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></symbol><symbol id="i-book-user" viewBox="0 0 24 24"><path d="M15 13a3 3 0 1 0-6 0"/><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/><circle cx="12" cy="8" r="2"/></symbol><symbol id="i-briefcase-business" viewBox="0 0 24 24"><path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol><symbol id="i-building-2" viewBox="0 0 24 24"><path d="M10 12h4"/><path d="M10 8h4"/><path d="M14 21v-3a2 2 0 0 0-4 0v3"/><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"/><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/></symbol><symbol id="i-bus" viewBox="0 0 24 24"><path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2s-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/></symbol><symbol id="i-bus-front" viewBox="0 0 24 24"><path d="M4 6 2 7"/><path d="M10 6h4"/><path d="m22 7-2-1"/><rect width="16" height="16" x="4" y="3" rx="2"/><path d="M4 11h16"/><path d="M8 15h.01"/><path d="M16 15h.01"/><path d="M6 19v2"/><path d="M18 21v-2"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></symbol><symbol id="i-car-front" viewBox="0 0 24 24"><path d="m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8"/><path d="M7 14h.01"/><path d="M17 14h.01"/><rect width="18" height="8" x="3" y="10" rx="2"/><path d="M5 18v2"/><path d="M19 18v2"/></symbol><symbol id="i-cctv" viewBox="0 0 24 24"><path d="M16.75 12h3.632a1 1 0 0 1 .894 1.447l-2.034 4.069a1 1 0 0 1-1.708.134l-2.124-2.97"/><path d="M17.106 9.053a1 1 0 0 1 .447 1.341l-3.106 6.211a1 1 0 0 1-1.342.447L3.61 12.3a2.92 2.92 0 0 1-1.3-3.91L3.69 5.6a2.92 2.92 0 0 1 3.92-1.3z"/><path d="M2 19h3.76a2 2 0 0 0 1.8-1.1L9 15"/><path d="M2 21v-4"/><path d="M7 9h.01"/></symbol><symbol id="i-chart-column" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></symbol><symbol id="i-circle-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol><symbol id="i-clipboard-list" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol><symbol id="i-clock-9" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6H8"/></symbol><symbol id="i-coins" viewBox="0 0 24 24"><path d="M13.744 17.736a6 6 0 1 1-7.48-7.48"/><path d="M15 6h1v4"/><path d="m6.134 14.768.866-.5 2 3.464"/><circle cx="16" cy="8" r="6"/></symbol><symbol id="i-credit-card" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/><path d="M6 14h2"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></symbol><symbol id="i-file-lock" viewBox="0 0 24 24"><path d="M4 9.8V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2h-3"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M9 17v-2a2 2 0 0 0-4 0v2"/><rect width="8" height="5" x="3" y="17" rx="1"/></symbol><symbol id="i-file-pen-line" viewBox="0 0 24 24"><path d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z"/><path d="M14.487 7.858A1 1 0 0 1 14 7V2"/><path d="M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516"/><path d="M8 18h1"/></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol><symbol id="i-folder-open" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol><symbol id="i-graduation-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol><symbol id="i-hand-coins" viewBox="0 0 24 24"><path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17"/><path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 16 6 6"/><circle cx="16" cy="9" r="2.9"/><circle cx="6" cy="5" r="3"/></symbol><symbol id="i-hand-heart" viewBox="0 0 24 24"><path d="M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m14.45 13.39 5.05-4.694C20.196 8 21 6.85 21 5.75a2.75 2.75 0 0 0-4.797-1.837.276.276 0 0 1-.406 0A2.75 2.75 0 0 0 11 5.75c0 1.2.802 2.248 1.5 2.946L16 11.95"/><path d="m2 15 6 6"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a1 1 0 0 0-2.75-2.91"/></symbol><symbol id="i-handshake" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></symbol><symbol id="i-hash" viewBox="0 0 24 24"><line x1="4" x2="20" y1="9" y2="9"/><line x1="4" x2="20" y1="15" y2="15"/><line x1="10" x2="8" y1="3" y2="21"/><line x1="16" x2="14" y1="3" y2="21"/></symbol><symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol><symbol id="i-import" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m8 11 4 4 4-4"/><path d="M8 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-4"/></symbol><symbol id="i-inbox" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol><symbol id="i-key-round" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></symbol><symbol id="i-landmark" viewBox="0 0 24 24"><path d="M10 18v-7"/><path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/></symbol><symbol id="i-laptop" viewBox="0 0 24 24"><path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z"/><path d="M20.054 15.987H3.946"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13"/><path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11"/><path d="m9 15 6-6"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol><symbol id="i-lock-keyhole" viewBox="0 0 24 24"><circle cx="12" cy="16" r="1"/><rect x="3" y="10" width="18" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></symbol><symbol id="i-mails" viewBox="0 0 24 24"><path d="M17 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 1-1.732"/><path d="m22 5.5-6.419 4.179a2 2 0 0 1-2.162 0L7 5.5"/><rect x="7" y="3" width="15" height="12" rx="2"/></symbol><symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14"/><path d="M8 6v8"/></symbol><symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></symbol><symbol id="i-monitor-down" viewBox="0 0 24 24"><path d="M12 13V7"/><path d="m15 10-3 3-3-3"/><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M12 17v4"/><path d="M8 21h8"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></symbol><symbol id="i-notepad-text" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M12 2v4"/><path d="M16 2v4"/><rect width="16" height="18" x="4" y="4" rx="2"/><path d="M8 10h6"/><path d="M8 14h8"/><path d="M8 18h5"/></symbol><symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></symbol><symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/></symbol><symbol id="i-party-popper" viewBox="0 0 24 24"><path d="M10 2.015a3 3 0 0 1 .836 3.216"/><path d="M14.53 8.849c0-.798.37-1.596 1.755-1.596 1.126 0 1.855-.515 1.855-1.684C18.153 2.948 20.6 2 22 2"/><path d="M15 2h.01"/><path d="M21 16h.01"/><path d="M22 11.764a3 3 0 0 0-4.246.247"/><path d="M22 7h.01"/><path d="M3.828 15.828 8.13 20.13"/><path d="m5.46 11.462 7.001 7"/><path d="M6 3h.01"/><path d="M6.591 8.465a1 1 0 0 1 1.585-.249l7.595 7.454a1 1 0 0 1-.341 1.646l-12.134 4.68A1 1 0 0 1 2 20.713L6.54 8.579z"/></symbol><symbol id="i-pen-tool" viewBox="0 0 24 24"><path d="m18 13-.654-4.736a4 4 0 0 0-2.756-3.266l-9.163-2.9a2 2 0 0 0-2.017.493l-.82.819a2 2 0 0 0-.492 2.017l2.9 9.163a4 4 0 0 0 3.266 2.756L13 18"/><path d="M18.648 12.352a1.205 1.205 0 0 1 1.704 0l1.296 1.296a1.205 1.205 0 0 1 0 1.704l-6.296 6.296a1.205 1.205 0 0 1-1.704 0l-1.296-1.296a1.205 1.205 0 0 1 0-1.704z"/><path d="m3 3 6.586 6.586"/><circle cx="11" cy="11" r="2"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></symbol><symbol id="i-pill" viewBox="0 0 24 24"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7"/><path d="m8.5 8.5 7 7"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></symbol><symbol id="i-plane" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2"/></symbol><symbol id="i-plane-takeoff" viewBox="0 0 24 24"><path d="M2 22h20"/><path d="M6.36 17.4 4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.4 2.4 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z"/></symbol><symbol id="i-pointer" viewBox="0 0 24 24"><path d="M22 14a8 8 0 0 1-8 8"/><path d="M18 11v-1a2 2 0 0 0-2-2 2 2 0 0 0-2 2"/><path d="M14 10V9a2 2 0 0 0-2-2 2 2 0 0 0-2 2v1"/><path d="M10 9.5V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v10"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></symbol><symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></symbol><symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/></symbol><symbol id="i-receipt" viewBox="0 0 24 24"><path d="M12 17V7"/><path d="M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8"/><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z"/></symbol><symbol id="i-rotate-cw" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"/><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M7 21h10"/></symbol><symbol id="i-scroll-text" viewBox="0 0 24 24"><path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"/><path d="M20.7 3.3 9.34 14.66"/></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-signature" viewBox="0 0 24 24"><path d="m21 17-2.156-1.868A.5.5 0 0 0 18 15.5v.5a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1c0-2.545-3.991-3.97-8.5-4a1 1 0 0 0 0 5c4.153 0 4.745-11.295 5.708-13.5a2.5 2.5 0 1 1 3.31 3.284"/><path d="M3 21h18"/></symbol><symbol id="i-smartphone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2" ry="2"/><path d="M12 18h.01"/></symbol><symbol id="i-square-check" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="m16 9-5.5 5.5L8 12"/></symbol><symbol id="i-square-dashed" viewBox="0 0 24 24"><path d="M5 3a2 2 0 0 0-2 2"/><path d="M19 3a2 2 0 0 1 2 2"/><path d="M21 19a2 2 0 0 1-2 2"/><path d="M5 21a2 2 0 0 1-2-2"/><path d="M9 3h1"/><path d="M9 21h1"/><path d="M14 3h1"/><path d="M14 21h1"/><path d="M3 9v1"/><path d="M21 9v1"/><path d="M3 14v1"/><path d="M21 14v1"/></symbol><symbol id="i-square-plus" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M8 12h8"/><path d="M12 8v8"/></symbol><symbol id="i-stamp" viewBox="0 0 24 24"><path d="M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-6 0c0 2 1 2 1 3.5V13"/><path d="M20 15.5a2.5 2.5 0 0 0-2.5-2.5h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1z"/><path d="M5 22h14"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></symbol><symbol id="i-tent" viewBox="0 0 24 24"><path d="M3.5 21 14 3"/><path d="M20.5 21 10 3"/><path d="M15.5 21 12 15l-3.5 6"/><path d="M2 21h20"/></symbol><symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol><symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol><symbol id="i-type" viewBox="0 0 24 24"><path d="M12 4v16"/><path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2"/><path d="M9 20h6"/></symbol><symbol id="i-undo-2" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol></svg>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="i-alarm-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/><path d="M6.38 18.7 4 21"/><path d="M17.64 18.67 20 21"/></symbol><symbol id="i-baby" viewBox="0 0 24 24"><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M15 12h.01"/><path d="M19.38 6.813A9 9 0 0 1 20.8 10.2a2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/><path d="M9 12h.01"/></symbol><symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M4.929 4.929 19.07 19.071"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol><symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></symbol><symbol id="i-book-user" viewBox="0 0 24 24"><path d="M15 13a3 3 0 1 0-6 0"/><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/><circle cx="12" cy="8" r="2"/></symbol><symbol id="i-briefcase-business" viewBox="0 0 24 24"><path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol><symbol id="i-building-2" viewBox="0 0 24 24"><path d="M10 12h4"/><path d="M10 8h4"/><path d="M14 21v-3a2 2 0 0 0-4 0v3"/><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"/><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/></symbol><symbol id="i-bus" viewBox="0 0 24 24"><path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2s-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/></symbol><symbol id="i-bus-front" viewBox="0 0 24 24"><path d="M4 6 2 7"/><path d="M10 6h4"/><path d="m22 7-2-1"/><rect width="16" height="16" x="4" y="3" rx="2"/><path d="M4 11h16"/><path d="M8 15h.01"/><path d="M16 15h.01"/><path d="M6 19v2"/><path d="M18 21v-2"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></symbol><symbol id="i-car-front" viewBox="0 0 24 24"><path d="m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8"/><path d="M7 14h.01"/><path d="M17 14h.01"/><rect width="18" height="8" x="3" y="10" rx="2"/><path d="M5 18v2"/><path d="M19 18v2"/></symbol><symbol id="i-cctv" viewBox="0 0 24 24"><path d="M16.75 12h3.632a1 1 0 0 1 .894 1.447l-2.034 4.069a1 1 0 0 1-1.708.134l-2.124-2.97"/><path d="M17.106 9.053a1 1 0 0 1 .447 1.341l-3.106 6.211a1 1 0 0 1-1.342.447L3.61 12.3a2.92 2.92 0 0 1-1.3-3.91L3.69 5.6a2.92 2.92 0 0 1 3.92-1.3z"/><path d="M2 19h3.76a2 2 0 0 0 1.8-1.1L9 15"/><path d="M2 21v-4"/><path d="M7 9h.01"/></symbol><symbol id="i-chart-column" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></symbol><symbol id="i-circle-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol><symbol id="i-clipboard-list" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol><symbol id="i-clock-9" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6H8"/></symbol><symbol id="i-coins" viewBox="0 0 24 24"><path d="M13.744 17.736a6 6 0 1 1-7.48-7.48"/><path d="M15 6h1v4"/><path d="m6.134 14.768.866-.5 2 3.464"/><circle cx="16" cy="8" r="6"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol><symbol id="i-credit-card" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/><path d="M6 14h2"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></symbol><symbol id="i-file-lock" viewBox="0 0 24 24"><path d="M4 9.8V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2h-3"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M9 17v-2a2 2 0 0 0-4 0v2"/><rect width="8" height="5" x="3" y="17" rx="1"/></symbol><symbol id="i-file-pen-line" viewBox="0 0 24 24"><path d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z"/><path d="M14.487 7.858A1 1 0 0 1 14 7V2"/><path d="M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516"/><path d="M8 18h1"/></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol><symbol id="i-folder-open" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol><symbol id="i-graduation-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol><symbol id="i-hand-coins" viewBox="0 0 24 24"><path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17"/><path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 16 6 6"/><circle cx="16" cy="9" r="2.9"/><circle cx="6" cy="5" r="3"/></symbol><symbol id="i-hand-heart" viewBox="0 0 24 24"><path d="M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m14.45 13.39 5.05-4.694C20.196 8 21 6.85 21 5.75a2.75 2.75 0 0 0-4.797-1.837.276.276 0 0 1-.406 0A2.75 2.75 0 0 0 11 5.75c0 1.2.802 2.248 1.5 2.946L16 11.95"/><path d="m2 15 6 6"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a1 1 0 0 0-2.75-2.91"/></symbol><symbol id="i-handshake" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></symbol><symbol id="i-hash" viewBox="0 0 24 24"><line x1="4" x2="20" y1="9" y2="9"/><line x1="4" x2="20" y1="15" y2="15"/><line x1="10" x2="8" y1="3" y2="21"/><line x1="16" x2="14" y1="3" y2="21"/></symbol><symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol><symbol id="i-import" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m8 11 4 4 4-4"/><path d="M8 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-4"/></symbol><symbol id="i-inbox" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol><symbol id="i-key-round" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></symbol><symbol id="i-landmark" viewBox="0 0 24 24"><path d="M10 18v-7"/><path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/></symbol><symbol id="i-laptop" viewBox="0 0 24 24"><path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z"/><path d="M20.054 15.987H3.946"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13"/><path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11"/><path d="m9 15 6-6"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol><symbol id="i-lock-keyhole" viewBox="0 0 24 24"><circle cx="12" cy="16" r="1"/><rect x="3" y="10" width="18" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></symbol><symbol id="i-mails" viewBox="0 0 24 24"><path d="M17 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 1-1.732"/><path d="m22 5.5-6.419 4.179a2 2 0 0 1-2.162 0L7 5.5"/><rect x="7" y="3" width="15" height="12" rx="2"/></symbol><symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14"/><path d="M8 6v8"/></symbol><symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></symbol><symbol id="i-monitor-down" viewBox="0 0 24 24"><path d="M12 13V7"/><path d="m15 10-3 3-3-3"/><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M12 17v4"/><path d="M8 21h8"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></symbol><symbol id="i-notepad-text" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M12 2v4"/><path d="M16 2v4"/><rect width="16" height="18" x="4" y="4" rx="2"/><path d="M8 10h6"/><path d="M8 14h8"/><path d="M8 18h5"/></symbol><symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></symbol><symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/></symbol><symbol id="i-party-popper" viewBox="0 0 24 24"><path d="M10 2.015a3 3 0 0 1 .836 3.216"/><path d="M14.53 8.849c0-.798.37-1.596 1.755-1.596 1.126 0 1.855-.515 1.855-1.684C18.153 2.948 20.6 2 22 2"/><path d="M15 2h.01"/><path d="M21 16h.01"/><path d="M22 11.764a3 3 0 0 0-4.246.247"/><path d="M22 7h.01"/><path d="M3.828 15.828 8.13 20.13"/><path d="m5.46 11.462 7.001 7"/><path d="M6 3h.01"/><path d="M6.591 8.465a1 1 0 0 1 1.585-.249l7.595 7.454a1 1 0 0 1-.341 1.646l-12.134 4.68A1 1 0 0 1 2 20.713L6.54 8.579z"/></symbol><symbol id="i-pen-tool" viewBox="0 0 24 24"><path d="m18 13-.654-4.736a4 4 0 0 0-2.756-3.266l-9.163-2.9a2 2 0 0 0-2.017.493l-.82.819a2 2 0 0 0-.492 2.017l2.9 9.163a4 4 0 0 0 3.266 2.756L13 18"/><path d="M18.648 12.352a1.205 1.205 0 0 1 1.704 0l1.296 1.296a1.205 1.205 0 0 1 0 1.704l-6.296 6.296a1.205 1.205 0 0 1-1.704 0l-1.296-1.296a1.205 1.205 0 0 1 0-1.704z"/><path d="m3 3 6.586 6.586"/><circle cx="11" cy="11" r="2"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></symbol><symbol id="i-pill" viewBox="0 0 24 24"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7"/><path d="m8.5 8.5 7 7"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></symbol><symbol id="i-plane" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2"/></symbol><symbol id="i-plane-takeoff" viewBox="0 0 24 24"><path d="M2 22h20"/><path d="M6.36 17.4 4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.4 2.4 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z"/></symbol><symbol id="i-pointer" viewBox="0 0 24 24"><path d="M22 14a8 8 0 0 1-8 8"/><path d="M18 11v-1a2 2 0 0 0-2-2 2 2 0 0 0-2 2"/><path d="M14 10V9a2 2 0 0 0-2-2 2 2 0 0 0-2 2v1"/><path d="M10 9.5V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v10"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></symbol><symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></symbol><symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/></symbol><symbol id="i-receipt" viewBox="0 0 24 24"><path d="M12 17V7"/><path d="M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8"/><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z"/></symbol><symbol id="i-rotate-cw" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"/><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M7 21h10"/></symbol><symbol id="i-scroll-text" viewBox="0 0 24 24"><path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"/><path d="M20.7 3.3 9.34 14.66"/></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-signature" viewBox="0 0 24 24"><path d="m21 17-2.156-1.868A.5.5 0 0 0 18 15.5v.5a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1c0-2.545-3.991-3.97-8.5-4a1 1 0 0 0 0 5c4.153 0 4.745-11.295 5.708-13.5a2.5 2.5 0 1 1 3.31 3.284"/><path d="M3 21h18"/></symbol><symbol id="i-smartphone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2" ry="2"/><path d="M12 18h.01"/></symbol><symbol id="i-square-check" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="m16 9-5.5 5.5L8 12"/></symbol><symbol id="i-square-dashed" viewBox="0 0 24 24"><path d="M5 3a2 2 0 0 0-2 2"/><path d="M19 3a2 2 0 0 1 2 2"/><path d="M21 19a2 2 0 0 1-2 2"/><path d="M5 21a2 2 0 0 1-2-2"/><path d="M9 3h1"/><path d="M9 21h1"/><path d="M14 3h1"/><path d="M14 21h1"/><path d="M3 9v1"/><path d="M21 9v1"/><path d="M3 14v1"/><path d="M21 14v1"/></symbol><symbol id="i-square-plus" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M8 12h8"/><path d="M12 8v8"/></symbol><symbol id="i-stamp" viewBox="0 0 24 24"><path d="M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-6 0c0 2 1 2 1 3.5V13"/><path d="M20 15.5a2.5 2.5 0 0 0-2.5-2.5h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1z"/><path d="M5 22h14"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></symbol><symbol id="i-tent" viewBox="0 0 24 24"><path d="M3.5 21 14 3"/><path d="M20.5 21 10 3"/><path d="M15.5 21 12 15l-3.5 6"/><path d="M2 21h20"/></symbol><symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol><symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol><symbol id="i-type" viewBox="0 0 24 24"><path d="M12 4v16"/><path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2"/><path d="M9 20h6"/></symbol><symbol id="i-undo-2" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol></svg>
 
 <!-- ===== LANDING PAGE (비로그인 공개 영역) ===== -->
 <!-- 처음 여는 동안 (로그인 확인 전) — 소개 페이지가 잠깐 보였다 사라지지 않게 -->
@@ -2929,6 +2960,10 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
         </div>
         <input type="file" id="fileInput" accept=".pdf,.hwp,.hwpx,.docx,.xlsx,.pptx,.jpg,.jpeg,.png" style="display:none" onchange="handleFileSelect(event)">
         <div id="filePreview" style="display:none"></div>
+        <div class="copy-entry" id="copyEntry">
+          <button type="button" class="btn-secondary btn-pick" onclick="openCopyPicker()"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg> 보낸 문서에서 불러오기</button>
+          <span>같은 계약서 · 동의서를 다른 분께 보낼 때 — 이미 보낸 문서의 <b>서명란 · 기입 항목 설정을 그대로</b> 가져와 서명자만 바꿔 보냅니다.</span>
+        </div>
         <div class="form-actions">
           <button class="btn-action" id="btnToStep2" disabled onclick="goStep(2)">다음 단계 →</button>
         </div>
@@ -3244,6 +3279,7 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
       <p class="no-link-note"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg> 서명 링크는 <b>서명자 본인에게 알림톡으로만</b> 전달됩니다. 다른 사람이 대신 서명하지 못하도록 요청자 화면에는 링크를 보여 주지 않습니다.</p>
     </div>
     <div class="modal-footer">
+      <button class="btn-secondary" id="shareAgainBtn" style="display:none;" onclick="copyLastSetup()"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg> 같은 문서로 한 건 더 보내기</button>
       <button class="btn-action navy" onclick="closeShareModal();goDash();">완료</button>
     </div>
   </div>
@@ -4094,6 +4130,7 @@ function openDocMenu(ev, id) {
     it('marks','<svg class="ico" aria-hidden="true"><use href="#i-square-plus"/></svg>','서명자 추가 내용 확인', true) +
     it('labels','<svg class="ico" aria-hidden="true"><use href="#i-tag"/></svg>','라벨 편집', !!state.labelsReady) +
     '<div class="rm-sep"></div><div class="rm-label">발송</div>' +
+    it('copy','<svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg>','복사해서 새로 보내기 (서명자만 바꾸기)', !!d.file_path) +
     it('remind','<svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg>','서명 리마인드', canRemind) +
     it('extend','<svg class="ico" aria-hidden="true"><use href="#i-alarm-clock"/></svg>','서명 기한 연장', canExtend) +
     it('rerequest','<svg class="ico" aria-hidden="true"><use href="#i-rotate-cw"/></svg>','재요청하기 (고칠 곳 알려 주기)', canRerequest) +
@@ -4119,6 +4156,7 @@ function rmAct(id, act) {
     remind:  () => openRemind(id),
     extend:  () => openExtend([id], null),
     rerequest: () => openRerequest(id),
+    copy:    () => copySetupFromDoc(id),
     afternote: () => openAfterNote(id),
     send:    () => openSendDone(id),
     signedview: () => previewSignedDoc(id),
@@ -4665,7 +4703,7 @@ async function routeByProfile() {
 // ============================================================
 const SB_FN_ADMIN = SB_URL + '/functions/v1/esign-admin';
 const APP_URL = shareBase();
-const BUILD = '2026-12-06.3';   // 배포 확인용. 화면 하단과 콘솔에 표시된다.
+const BUILD = '2026-12-07.1';   // 배포 확인용. 화면 하단과 콘솔에 표시된다.
 
 
 // ============================================================
@@ -16613,6 +16651,8 @@ function resetCreate() {
   document.getElementById('filePreview').style.display = 'none';
   document.getElementById('btnToStep2').disabled = true;
   document.getElementById('uploadZone').style.display = '';
+  const ce = document.getElementById('copyEntry'); if (ce) ce.style.display = '';
+  document.getElementById('copyBar')?.remove();
   goStep(1);
 }
 
@@ -16686,8 +16726,11 @@ function goStep(n) {
     const dup = nums.findIndex((n, i) => nums.indexOf(n) !== i);
     if (dup >= 0 && !confirm('서명자 ' + (nums.indexOf(nums[dup]) + 1) + '번과 ' + (dup + 1) + '번의 휴대전화 번호가 같습니다.\n' +
         '한 사람이 두 번 서명하는 것이 맞나요?\n\n[확인] 그대로 진행  ·  [취소] 번호 고치기')) { goStep(2); return; }
+    cpTitleNames();
     populateFieldSignerSelect();
     renderMarkPerms();
+    // 서명란 · 날짜란 · 영역 이름표는 지금 서명자 이름으로 (복사해 온 칸 · 이름을 바꾼 뒤)
+    state.fields.forEach(f => { if (f.type !== 'input') f.label = feSignerName(f.signerIdx || 0) + ' ' + CP_SUFFIX(f.type); });
     renderPdf().then(() => {
       state.fields.forEach(f => {
         // 되살린 서명란: 저장해 둔 비율 → 지금 화면 크기의 위치
@@ -17139,7 +17182,7 @@ function renderSignerList() {
       Object.keys(SIGN_LANGS).map(k => '<option value="'+k+'"'+((s.lang||'ko')===k?' selected':'')+'>'+(k==='ko'?'한국어':SIGN_LANGS[k])+'</option>').join('') +
     '</select>' +
     (state.signers.length > 2 ? '<button class="btn-remove-signer" onclick="removeSigner('+i+')"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>' : '<span></span>') +
-    '</div>'
+    '</div>' + signerSlotHtml(s, i)
   ).join('');
   const btn = document.getElementById('btnAddSigner');
   if (btn) {
@@ -17154,8 +17197,15 @@ function addSigner() {
 }
 function removeSigner(i) {
   if (state.signers.length <= 2) return;
+  // 그 서명자에게 놓아 둔 칸은 함께 지우고, 뒤 서명자의 칸은 한 자리씩 당긴다
+  const mine = (state.fields || []).filter(f => (f.signerIdx || 0) === i);
+  if (mine.length && !confirm((i + 1) + '번 서명자에게 놓아 둔 칸 ' + mine.length + '개(서명란 · 날짜란 · 기입 항목 · 직접 추가 영역)도 함께 지울까요?')) return;
+  mine.forEach(f => document.getElementById(f.id)?.remove());
+  state.fields = (state.fields || []).filter(f => !mine.includes(f));
+  state.fields.forEach(f => { if ((f.signerIdx || 0) > i) f.signerIdx = (f.signerIdx || 0) - 1; });
   state.signers.splice(i, 1);
   renderSignerList();
+  scheduleDraftSave();
 }
 function populateFieldSignerSelect() {
   const sel = document.getElementById('fieldSignerSelect');
@@ -17381,6 +17431,7 @@ function handleFileSelect(e) {
   reader.onload = function(ev) {
     state.currentPdfData = new Uint8Array(ev.target.result);
     document.getElementById('uploadZone').style.display = 'none';
+    const ce = document.getElementById('copyEntry'); if (ce) ce.style.display = 'none';
     const sizeStr = file.size > 1024*1024 ? (file.size/1024/1024).toFixed(1)+'MB' : Math.round(file.size/1024)+'KB';
     document.getElementById('filePreview').style.display = '';
     document.getElementById('filePreview').innerHTML = `
@@ -17523,6 +17574,268 @@ async function restoreCreateDraft(d) {
   document.addEventListener(ev, e => { if (e.target?.closest?.('#createPage') && e.target.id !== 'docAccessCode') scheduleDraftSave(); }, true));
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveCreateDraft(); });
 
+// ===== 복사해서 새로 보내기 =====
+// 보낸 문서(또는 방금 보낸 요청)의 파일 · 서명란 · 날짜란 · 기입 항목(선택형 보기 포함) · 직접 추가 허용 · 영역 · 라벨 · 서명 후 안내를
+// 새 서명 요청으로 그대로 가져온다. 서명자 자리(1번 · 2번 …)와 그 자리에 놓인 칸은 그대로 두고 이름 · 휴대전화만 비운다.
+// 이전 사람은 자리마다 「이전: 홍길동」으로 보여 주고 「그대로 쓰기」로 다시 넣을 수 있다 (늘 같은 사람 — 예: 원장님).
+// 접근 암호 · 예약 시각은 가져오지 않는다 (문서마다 새로 정한다). 원본 문서는 바뀌지 않는다.
+const CP_SUFFIX = t => t === 'date' ? '날짜' : t === 'markarea' ? '직접 추가 영역' : '서명';
+const cpDigits = v => String(v || '').replace(/\D/g, '');
+const cpRatio = r => ({ x: +r.x || 0, y: +r.y || 0, w: +r.w || 0, h: +r.h || 0 });
+
+// 서버에 있는 문서 → 복사할 설정
+async function docSetupSnapshot(docId) {
+  const doc = state.documents.find(x => x.id === docId);
+  if (!doc) throw new Error('문서를 찾을 수 없습니다. 목록을 새로 고친 뒤 다시 해 주세요.');
+  if (!doc.file_path) throw new Error('이 문서에는 원본 파일이 없어 복사할 수 없습니다.');
+  const sgs = (doc.signers || []).slice().sort((a, b) => (a.order_index || 0) - (b.order_index || 0));
+  const call = async (fn, args) => {
+    try { const { data, error } = await sb.rpc(fn, args); return (!error && data?.ok) ? data : null; } catch (e) { return null; }
+  };
+  const [sd, di, dm, an, per] = await Promise.all([
+    call('esign_get_signed_document', { p_document_id: docId }),
+    call('esign_doc_inputs', { p_document_id: docId }),
+    call('esign_doc_marks', { p_document_id: docId }),
+    call('esign_get_after_note', { p_document_id: docId }),
+    // 서명자별: 기입 항목(글자 수 제한 · 언어) · 직접 추가 허용과 영역 — 읽기만 한다 (열람 기록이 남지 않는다)
+    Promise.all(sgs.map(s => s.sign_token
+      ? Promise.all([call('esign_sign_inputs', { p_token: s.sign_token }), call('esign_sign_marks', { p_token: s.sign_token })])
+      : Promise.resolve([null, null])))
+  ]);
+  if (!sd?.document) throw new Error('문서 정보를 불러오지 못했습니다. 잠시 후 다시 해 주세요.');
+
+  // 서버 서명자 id → 자리(0부터). 서명자 본인 항목 → 직접 추가 기록의 순번 → 이름(+번호) → 남은 자리 순서
+  const idIdx = {}, taken = new Set();
+  const put = (id, i) => { if (id && idIdx[id] == null && i >= 0 && i < sgs.length && !taken.has(i)) { idIdx[id] = i; taken.add(i); } };
+  per.forEach(([si, sm], i) => {
+    (si?.fields || []).forEach(f => { if (f.mine) put(f.signer_id, i); });
+    (sm?.marks || []).forEach(m => { if (m.mine) put(m.signer_id, i); });
+  });
+  (dm?.marks || []).forEach(m => put(m.signer_id, sgs.findIndex(s => (s.order_index || 0) === m.signer_index)));
+  const sdSigners = sd.signers || [];
+  sdSigners.forEach(s => {
+    if (idIdx[s.id] != null) return;
+    const nm = String(s.name || '').trim(), ph = cpDigits(s.phone);
+    const c = sgs.map((x, i) => i).filter(i => !taken.has(i) && String(sgs[i].name || '').trim() === nm &&
+                                               (!ph || !cpDigits(sgs[i].phone) || cpDigits(sgs[i].phone) === ph));
+    if (c.length === 1) put(s.id, c[0]);
+  });
+  sdSigners.forEach(s => { if (idIdx[s.id] == null) put(s.id, sgs.findIndex((x, i) => !taken.has(i))); });
+
+  let n = 0;
+  const fid = () => 'field_' + (++n);
+  const fields = [];
+  (sd.fields || []).forEach(f => {
+    if (!['signature', 'date'].includes(f.field_type)) return;
+    const i = idIdx[f.signer_id];
+    if (i == null) return;
+    fields.push({ id: fid(), type: f.field_type, page: f.page || 1, signerIdx: i, label: '', _r: cpRatio(f) });
+  });
+  // 기입 항목: 서명자별로 읽은 것(글자 수 제한까지 있음)이 먼저, 못 읽은 서명자는 문서 전체 목록에서
+  const inputOf = (f, i) => {
+    const k = INPUT_KINDS[f.kind];
+    const o = { id: fid(), type: 'input', page: f.page || 1, signerIdx: i, kind: f.kind, label: f.label || k?.label || '항목',
+      purpose: f.purpose || '', mode: f.mode || k?.mode || 'mixed', required: f.required !== false,
+      maxLen: +f.max_len || k?.max || 100, _r: cpRatio(f) };
+    if (f.kind === 'choice') {
+      o.multi = !!f.multi;
+      o.opts = (Array.isArray(f.options) ? f.options : []).map(p => ({ label: p.label || '', ...cpRatio(p) }));
+      if (!o.opts.length) return null;
+    }
+    return o;
+  };
+  sgs.forEach((s, i) => {
+    const si = per[i]?.[0];
+    const list = si ? (si.fields || []).filter(f => f.mine) : (di?.fields || []).filter(f => idIdx[f.signer_id] === i);
+    list.forEach(f => { const o = inputOf(f, i); if (o) fields.push(o); });
+  });
+  // 직접 추가 영역
+  sgs.forEach((s, i) => {
+    (per[i]?.[1]?.areas || []).forEach(a => {
+      if (a && a.w > 0 && a.h > 0) fields.push({ id: fid(), type: 'markarea', page: a.page || 1, signerIdx: i, label: '', _r: cpRatio(a) });
+    });
+  });
+
+  const d = sd.document;
+  const ext = String(d.file_type || doc.file_type || 'pdf').toLowerCase();
+  let fname = String(d.file_name || '').trim();
+  if (!fname || fname.split('.').pop().toLowerCase() !== ext) fname = (safeName(d.title || doc.title || '문서') || '문서') + '.' + ext;
+  showToast('원본 파일을 불러오는 중...');
+  const blob = await fileBlob(d.file_path);
+  return {
+    srcTitle: d.title || doc.title || '',
+    title: d.title || doc.title || '',
+    file: new File([blob], fname, { type: blob.type || '' }), fileType: ext,
+    signers: sgs.map((s, i) => ({
+      prev: { name: String(s.name || '').trim(), phone: s.phone || '', lang: per[i]?.[0]?.lang || 'ko' },
+      allowMarks: !!per[i]?.[1]?.allow
+    })),
+    reqMode: fields.some(f => f.type === 'input') ? 'fill' : 'sign',
+    fields, fieldIdCounter: n,
+    labels: (state.docLabels || {})[docId] || [],
+    afterNote: { note: an?.note || '', link: an?.link || '' },
+    partial: !di && !per.some(p => p[0])   // 기입 항목을 하나도 읽지 못했다
+  };
+}
+
+// 지금 작성 화면(방금 보낸 요청) → 복사할 설정
+function setupFromCurrent(srcTitle) {
+  const m = createDraftMeta();
+  return {
+    srcTitle, title: m.title, file: state.uploadedFile, fileType: m.fileType, convertedFrom: m.convertedFrom,
+    signers: state.signers.map(s => ({
+      prev: String(s.name || '').trim() ? { name: String(s.name).trim(), phone: s.phone || '', lang: s.lang || 'ko' } : null,
+      allowMarks: !!s.allowMarks
+    })),
+    reqMode: m.reqMode, fields: JSON.parse(JSON.stringify(m.fields || [])), fieldIdCounter: m.fieldIdCounter,
+    dl: m.dl, labels: m.labels || [], afterNote: m.afterNote
+  };
+}
+
+// 복사한 설정으로 새 서명 요청을 연다 → 2단계(서명자 정보)에서 시작
+async function applyCopiedSetup(snap) {
+  if (!snap?.file) { showToast('복사할 문서 파일이 없습니다.'); return false; }
+  const old = await loadCreateDraft();
+  if (old && (old.fileName || (old.title || '').trim()) &&
+      !confirm('작성하던 서명 요청이 있습니다.\n「' + (old.title || old.fileName || '제목 없음') + '」 · ' + fmtDraftAt(old.at) + ' 저장\n\n' +
+               '복사해서 새로 작성하면 작성하던 내용은 지워집니다.\n\n[확인] 복사해서 새로 작성\n[취소] 그만두기')) return false;
+  clearCreateDraft();
+  goCreate({ fresh: true });
+  state.currentPdfData = null; state.currentPdfHash = null;
+  handleFileSelect({ target: { files: [snap.file] } });
+  if (state.uploadedFile !== snap.file) return false;   // 형식 · 크기 때문에 받지 않았다 (안내는 이미 나갔다)
+  for (let i = 0; i < 200 && !(state.currentPdfData && state.currentPdfHash); i++) await new Promise(r => setTimeout(r, 50));
+  if (!state.currentPdfData) { showToast('문서 파일을 열지 못했습니다. 파일을 직접 올려 주세요.'); return false; }
+  if (snap.convertedFrom) state.convertedFrom = snap.convertedFrom;
+
+  state.signers = (snap.signers || []).slice(0, 5).map(s => ({ name: '', phone: '', lang: 'ko', allowMarks: !!s.allowMarks, prev: s.prev || null }));
+  while (state.signers.length < 2) state.signers.push({ name: '', phone: '' });
+  const t = document.getElementById('docTitle'); if (t) t.value = snap.title || '';
+  if (snap.reqMode === 'fill') setReqMode('fill');
+  state.fields = JSON.parse(JSON.stringify(snap.fields || [])).filter(f => (f.signerIdx || 0) < state.signers.length);
+  state.fieldIdCounter = Math.max(snap.fieldIdCounter || 0, ...state.fields.map(f => parseInt(String(f.id).replace(/\D/g, ''), 10) || 0));
+  state.dlChoice.create = snap.dl || '1w';
+  renderDeadlineChips('create');
+  if (snap.labels?.length) setLabelsDraft('lblCreate', snap.labels);
+  const an = document.getElementById('anCreateNote'), al = document.getElementById('anCreateLink');
+  if (an) { an.value = snap.afterNote?.note || ''; anCount('Create'); }
+  if (al) al.value = snap.afterNote?.link || '';
+  goStep(2);
+
+  const cnt = t => state.fields.filter(f => f.type === t).length;
+  const parts = [['signature', '서명란'], ['date', '날짜란'], ['input', '기입 항목'], ['markarea', '직접 추가 영역']]
+    .map(([k, l]) => cnt(k) ? l + ' ' + cnt(k) + '개' : '').filter(Boolean).join(' · ');
+  document.getElementById('draftBar')?.remove();
+  document.getElementById('copyBar')?.remove();
+  const card = document.querySelector('#createPage .create-container');
+  if (card) card.insertAdjacentHTML('afterbegin', '<div class="draft-bar copy-bar" id="copyBar"><span><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg> ' +
+    '「' + esc(snap.srcTitle || snap.title || '') + '」 문서를 복사했습니다' + (parts ? ' — ' + parts + '가 같은 자리에 그대로 들어 있습니다' : '') + '.<br>' +
+    '<b>서명자 이름 · 휴대전화만 새로 넣고</b> 문서 제목을 확인한 뒤 「다음 단계」로 가세요. 3단계에서 칸 위치를 한 번 더 확인할 수 있습니다. ' +
+    '접근 암호 · 예약 발송은 새로 정합니다.' +
+    (snap.partial ? '<br><b style="color:#b45309;">기입 항목을 불러오지 못했습니다. 3단계에서 확인해 주세요.</b>' : '') + '</span>' +
+    '<button type="button" onclick="if(confirm(\'복사한 내용을 지우고 새로 작성할까요?\')){clearCreateDraft();goCreate({fresh:true});}">새로 작성</button></div>');
+  scheduleDraftSave();
+  setTimeout(() => document.querySelector('#signerList input')?.focus(), 60);
+  return true;
+}
+
+// 문서 메뉴 · 불러오기 창에서
+async function copySetupFromDoc(docId) {
+  closeCopyPicker();
+  showToast('문서 설정을 불러오는 중...');
+  let snap;
+  try { snap = await docSetupSnapshot(docId); }
+  catch (e) { showToast(e.message || '문서 설정을 불러오지 못했습니다.'); return; }
+  if (await applyCopiedSetup(snap)) showToast('설정을 그대로 가져왔습니다. 서명자만 새로 넣으세요.', true);
+}
+// 발송 완료 창: 방금 보낸 요청을 그대로
+async function copyLastSetup() {
+  if (!state.lastSetup) return;
+  closeShareModal();
+  if (await applyCopiedSetup(state.lastSetup)) showToast('같은 문서로 새로 작성합니다. 서명자만 새로 넣으세요.', true);
+}
+
+// 복사해 온 제목에 이전 서명자 이름이 남아 있으면 (예: 「수강 계약서 (김학생)」) 그 자리의 새 이름으로 바꿀지 묻는다
+function cpTitleNames() {
+  const el = document.getElementById('docTitle');
+  if (!el) return;
+  const t0 = el.value;
+  let t = t0;
+  const pairs = [];
+  state.signers.forEach(s => {
+    const p = s.prev?.name, n = String(s.name || '').trim();
+    if (p && p.length >= 2 && n && n !== p && t.includes(p)) { t = t.split(p).join(n); pairs.push(p + ' → ' + n); }
+  });
+  if (!pairs.length || t === t0 || state.cpTitleKept === t0) return;
+  if (confirm('문서 제목에 이전 서명자 이름이 그대로 있습니다.\n\n지금: ' + t0 + '\n바꾸면: ' + t + '\n\n[확인] 이렇게 바꾸기\n[취소] 제목 그대로 두기')) el.value = t;
+  else state.cpTitleKept = t0;
+}
+
+// 서명자 자리: 이 자리에 놓인 칸 · 이전 사람
+function signerSlotHtml(s, i) {
+  const fs = (state.fields || []).filter(f => (f.signerIdx || 0) === i);
+  const what = [['signature', '서명란'], ['date', '날짜란'], ['input', '기입 항목'], ['markarea', '직접 추가 영역']]
+    .map(([k, l]) => { const c = fs.filter(f => f.type === k).length; return c ? l + ' ' + c : ''; }).filter(Boolean).join(' · ');
+  const p = s.prev;
+  if (!what && !p?.name) return '';
+  const same = p?.name && String(s.name || '').trim() === p.name && cpDigits(s.phone) === cpDigits(p.phone);
+  const tail = cpDigits(p?.phone).slice(-4);
+  return '<div class="signer-slot" style="--sc:' + SIGNER_COLORS[i] + '">' +
+    (what ? '<span class="ss-what">' + (i + 1) + '번 자리 칸: <b>' + what + '</b></span>' : '') +
+    (p?.name ? '<span class="ss-prev">이전: ' + esc(p.name) + (tail ? ' (끝자리 ' + tail + ')' : '') + '</span>' +
+      (same ? '<span class="ss-same"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> 같은 분</span>'
+            : '<button type="button" class="ss-use" onclick="usePrevSigner(' + i + ')">그대로 쓰기</button>') : '') +
+    '</div>';
+}
+function usePrevSigner(i) {
+  const s = state.signers[i], p = s?.prev;
+  if (!p?.name) return;
+  s.name = p.name; s.phone = fmtPhone(p.phone || ''); s.lang = p.lang || s.lang || 'ko';
+  renderSignerList();
+  scheduleDraftSave();
+}
+
+// 불러오기 창: 보낸 문서 고르기
+async function openCopyPicker() {
+  let ov = document.getElementById('cpModal');
+  if (!ov) {
+    ov = document.createElement('div');
+    ov.id = 'cpModal'; ov.className = 'modal-overlay';
+    ov.onclick = e => { if (e.target === ov) closeCopyPicker(); };
+    document.body.appendChild(ov);
+  }
+  ov.innerHTML = '<div class="modal" style="width:640px;max-width:100%;"><div class="modal-header"><h3><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg> 보낸 문서에서 불러오기</h3>' +
+      '<button class="modal-close" onclick="closeCopyPicker()"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>' +
+    '<div class="modal-body">' +
+      '<p class="bulk-hint" style="margin:0 0 10px;">고른 문서의 <b>파일 · 서명란 · 날짜란 · 기입 항목 · 직접 추가 영역 · 라벨 · 서명 후 안내</b>를 그대로 가져옵니다. ' +
+        '<b>서명자 이름과 휴대전화만</b> 새로 넣으면 됩니다. 고른 문서는 바뀌지 않습니다.</p>' +
+      '<input type="search" id="cpSearch" class="cp-search" placeholder="문서 제목 · 서명자 이름 · 라벨로 찾기" oninput="renderCopyPicker()" autocomplete="off">' +
+      '<div class="cp-list" id="cpList"><div class="empty-sm">불러오는 중...</div></div>' +
+    '</div><div class="modal-footer"><button class="btn-secondary" onclick="closeCopyPicker()">닫기</button></div></div>';
+  ov.classList.add('active');
+  if (!state.documents?.length) { try { await loadDocuments(); } catch (e) {} }
+  renderCopyPicker();
+  setTimeout(() => document.getElementById('cpSearch')?.focus(), 50);
+}
+function closeCopyPicker() { document.getElementById('cpModal')?.classList.remove('active'); }
+function renderCopyPicker() {
+  const box = document.getElementById('cpList');
+  if (!box) return;
+  const q = (document.getElementById('cpSearch')?.value || '').trim().toLowerCase();
+  const stKo = { scheduled: '예약', waiting: '서명 대기', progress: '진행 중', complete: '완료', expired: '만료', cancelled: '취소' };
+  const all = (state.documents || []).filter(d => d.file_path);
+  const hit = all.filter(d => !q || (d.title || '').toLowerCase().includes(q) || (d.signer || '').toLowerCase().includes(q) ||
+    ((state.docLabels || {})[d.id] || []).some(l => l.toLowerCase().includes(q)));
+  if (!all.length) { box.innerHTML = '<div class="empty-sm">아직 보낸 문서가 없습니다. 첫 문서는 파일을 올려 만들어 주세요.</div>'; return; }
+  if (!hit.length) { box.innerHTML = '<div class="empty-sm">찾는 문서가 없습니다.</div>'; return; }
+  box.innerHTML = hit.slice(0, 100).map(d =>
+    '<button type="button" class="cp-item" onclick="copySetupFromDoc(\'' + d.id + '\')">' +
+      '<span class="cp-t">' + esc(d.title || '제목 없음') + ((state.docLabels || {})[d.id] || []).map(l => ' <span class="doc-label">' + esc(l) + '</span>').join('') + '</span>' +
+      '<span class="cp-m">' + esc(d.signer || '') + ' · ' + esc(d.date || '') + ' · ' + (stKo[d.status] || '') + ' · 서명자 ' + (d.signers || []).length + '명</span>' +
+      '<span class="cp-go">이 문서로 새로 쓰기 →</span></button>').join('') +
+    (hit.length > 100 ? '<div class="empty-sm">최근 100건만 보입니다. 제목으로 찾아 주세요.</div>' : '');
+}
+
 // ===== 대량발송 작성 중 자동 저장 (이 브라우저에만) =====
 // 명단 · PDF · 제목 · 갑(이름 · 연락처 · 서명) · 서명란 · 기입 항목 · 설정. 접근 암호는 저장하지 않는다.
 const bulkDraftKey = () => 'bulk:' + (state.session?.user?.id || 'anon');
@@ -17649,6 +17962,7 @@ function removeFile() {
   state.convertedFrom = null;
   document.getElementById('filePreview').style.display = 'none';
   document.getElementById('uploadZone').style.display = '';
+  const ce = document.getElementById('copyEntry'); if (ce) ce.style.display = '';
   document.getElementById('btnToStep2').disabled = true;
   document.getElementById('fileInput').value = '';
 }
@@ -18981,6 +19295,7 @@ async function createDocument() {
     }
 
     state.lastCreated = data;
+    try { state.lastSetup = setupFromCurrent(title); } catch (e) { state.lastSetup = null; }   // 「같은 문서로 한 건 더」
     clearCreateDraft();   // 보냈으니 작성 중 내용은 지운다
     const createLabels = getLabels('lblCreate');
     if (createLabels.length) await setDocLabels([data.document_id], createLabels);
@@ -19018,6 +19333,8 @@ async function createDocument() {
           '</strong> 부터 링크가 열립니다.<br>그 전에 보내면 서명자에게 대기 안내가 표시됩니다.';
       } else { sn.style.display = 'none'; }
     }
+    const sa = document.getElementById('shareAgainBtn');
+    if (sa) sa.style.display = state.lastSetup ? '' : 'none';
     document.getElementById('shareModal').classList.add('active');
     await loadDocuments();
   } catch (e) {
