@@ -605,6 +605,41 @@ input,select,textarea { font-family:inherit; }
 .mk-perm-item:has(input:checked) { border-color:#7c3aed; background:#f3edff; color:#5b21b6; font-weight:600; }
 .mk-perm-item input { width:16px; height:16px; accent-color:#7c3aed; }
 .mk-perm-item .mk-ac { font-size:11.5px; color:#7c3aed; font-weight:700; }
+/* 서명자 화면 「작성할 항목」 목록에 보일 칸 — 요청자 설정 */
+.card-pref { border:1.5px dashed #c5d3e3; border-radius:10px; padding:12px; margin:-6px 0 16px; background:#f7f9fc; }
+.card-pref .ip-title { font-size:14px; }
+.card-pref .ip-title span:not(.sec-tag) { display:block; margin:4px 0 0; color:var(--text); font-size:12.5px; line-height:1.6; }
+.card-pref .ip-title b { font-weight:800; }
+.cpf-seg { display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; margin-top:10px; }
+.cpf-opt { display:flex; align-items:center; justify-content:center; gap:5px; padding:8px 6px; border:1.5px solid var(--border); border-radius:9px; background:var(--card); font:inherit; font-size:12.5px; font-weight:600; color:var(--text); cursor:pointer; text-align:center; line-height:1.3; }
+.cpf-opt span { white-space:nowrap; }
+.cpf-opt small { font-size:10.5px; font-weight:600; color:var(--text-muted); }
+@media (max-width:560px) { .cpf-opt { flex-direction:column; gap:1px; padding:8px 4px; } .cpf-opt .ico { display:none; } }
+.cpf-opt:hover { border-color:var(--cyan); }
+.cpf-opt.active { border-color:var(--cyan); background:rgba(4,183,221,.08); color:#0369a1; box-shadow:0 0 0 2px rgba(4,183,221,.14); }
+.cpf-opt.active small { color:#0284c7; }
+.cpf-body { margin-top:10px; font-size:12.5px; line-height:1.6; color:var(--text-secondary); }
+.cpf-note { display:flex; gap:6px; align-items:flex-start; }
+.cpf-note .ico { flex:none; margin-top:3px; color:var(--text-muted); }
+.cpf-note b { color:var(--navy); }
+.cpf-group { border:1px solid var(--border); border-radius:9px; background:var(--card); padding:9px 11px; margin-top:8px; }
+.cpf-gh { display:flex; align-items:center; gap:7px; font-weight:700; color:var(--navy); font-size:13px; margin-bottom:4px; }
+.cpf-gh small { font-weight:500; color:var(--text-muted); font-size:11.5px; }
+.cpf-kind { margin-top:6px; }
+.cpf-kind + .cpf-kind, .cpf-kind + .cpf-sig { border-top:1px dashed var(--border); padding-top:6px; }
+.cpf-all, .cpf-item { display:flex; align-items:center; gap:7px; cursor:pointer; font-size:13px; color:var(--text); min-height:30px; }
+.cpf-all { font-weight:700; }
+.cpf-all small, .cpf-item small { font-size:11px; color:var(--text-muted); font-weight:500; }
+.cpf-all input, .cpf-item input { width:17px; height:17px; accent-color:var(--cyan); flex:none; cursor:pointer; }
+.cpf-items { display:flex; flex-direction:column; padding-left:24px; }
+.cpf-row { display:flex; align-items:center; gap:4px; }
+.cpf-row .cpf-item { flex:1; min-width:0; }
+.cpf-item .cpf-lab { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; }
+.cpf-item:not(:has(input:checked)) .cpf-lab { color:var(--text-muted); text-decoration:line-through; text-decoration-color:rgba(100,116,139,.5); }
+.cpf-loc { margin-left:auto; flex:none; border:none; background:none; color:var(--text-muted); cursor:pointer; padding:4px 6px; border-radius:6px; font:inherit; font-size:11.5px; display:inline-flex; align-items:center; gap:3px; }
+.cpf-loc:hover { background:rgba(4,183,221,.1); color:var(--cyan); }
+.cpf-sum { margin-top:8px; font-size:12px; color:var(--text-muted); }
+.cpf-sum b { color:var(--navy); }
 .mk-area-tools { display:flex; gap:10px; align-items:flex-start; margin-top:10px; flex-wrap:wrap; }
 .mk-area-tools .btn-tool { border-color:#7c3aed; color:#5b21b6; font-weight:700; white-space:nowrap; }
 .mk-area-tools span { flex:1 1 240px; font-size:12.5px; line-height:1.6; color:var(--text-secondary); }
@@ -901,6 +936,8 @@ html[data-theme="white"] .btn-theme { color:var(--text-secondary); border-color:
 .si-prog.all { color:#047857; background:#d1fae5; }
 .si-prog:empty { display:none; }
 .si-tap { font-size:12.5px; color:#0369a1; background:#f0f9ff; border-radius:8px; padding:7px 10px; margin:-4px 0 12px; line-height:1.55; }
+.si-tap.si-more { color:#92400e; background:#fffbeb; border:1px solid #fde68a; }
+.si-tap + .si-tap { margin-top:-6px; }
 .si-lrow { display:flex; align-items:baseline; gap:8px; margin-bottom:4px; }
 .si-lrow > label { font-size:13.5px; font-weight:700; }
 .si-lrow > label em { color:var(--danger); font-style:normal; }
@@ -1704,6 +1741,11 @@ html[data-mode="dark"] .input-palette { border:1.5px dashed #2b5059; background:
 html[data-mode="dark"] .ip-title { color:var(--navy-text); }
 html[data-mode="dark"] .fe-bar button { border:1.5px solid #2a3441; background:#171d25; color:var(--navy-text); }
 html[data-mode="dark"] .fs-kind-fixed { color:var(--navy-text); }
+html[data-mode="dark"] .card-pref { border:1.5px dashed #2c3a4b; background:#161d27; }
+html[data-mode="dark"] .card-pref .ip-title { color:var(--navy-text); }
+html[data-mode="dark"] .cpf-opt.active { background:rgba(4,183,221,.14); color:#7dd3fc; }
+html[data-mode="dark"] .cpf-opt.active small { color:#7dd3fc; }
+html[data-mode="dark"] .cpf-note b, html[data-mode="dark"] .cpf-gh, html[data-mode="dark"] .cpf-sum b { color:var(--navy-text); }
 html[data-mode="dark"] .mk-perm { border:1.5px dashed #39285d; background:#221537; }
 html[data-mode="dark"] .mk-perm .ip-title { color:#c5aaee; }
 html[data-mode="dark"] .mk-perm .ip-title b { color:#c4a9ef; }
@@ -1770,6 +1812,7 @@ html[data-mode="dark"] .cf-inp { background:#171d25; color:#a9cbef; }
 html[data-mode="dark"] .si-prog { color:#a6d7f2; background:#152a37; }
 html[data-mode="dark"] .si-prog.all { color:#a6f2dc; background:#153726; }
 html[data-mode="dark"] .si-tap { color:#a6d7f2; background:#152a37; }
+html[data-mode="dark"] .si-tap.si-more { color:#f5d48a; background:#2e2614; border-color:#5a4718; }
 html[data-mode="dark"] .ss-box { border:1.5px solid #31285d; }
 html[data-mode="dark"] .ss-list > li + li::before { background:#1b1537; }
 html[data-mode="dark"] .ss-n { background:#20252d; color:#c2cad6; }
@@ -3074,6 +3117,16 @@ html[data-mode="dark"] .legal-badge { color:#a6f2dc; }
         <div class="input-palette" id="inputPalette" style="display:none;">
           <div class="ip-title">기입 항목<span id="ipHint">위에서 고른 서명자에게 받을 정보를 고른 뒤 문서의 칸을 누르세요 · <svg class="ico" aria-hidden="true"><use href="#i-pencil"/></svg> 로 이름 · 필수 여부를 고칠 수 있습니다</span></div>
           <div class="ip-chips" id="ipChips"></div>
+        </div>
+        <div class="card-pref" id="cardPref" style="display:none;">
+          <div class="ip-title"><svg class="ico" aria-hidden="true"><use href="#i-clipboard-list"/></svg> 서명자 화면 「작성할 항목」 목록 <span class="sec-tag">선택</span>
+            <span>서명자 화면 아래 「작성할 항목」 목록에 어떤 칸을 보일지 고릅니다. 목록에서 뺀 칸도 <b>문서에는 그대로 있고</b>, 서명자가 <b>문서의 칸을 눌러</b> 채웁니다. <b>필수 칸은 그대로 필수</b>입니다.</span></div>
+          <div class="cpf-seg" id="cpSeg" role="radiogroup" aria-label="「작성할 항목」 목록에 보일 칸">
+            <button type="button" class="cpf-opt" data-mode="all" role="radio" onclick="setCardMode('all')"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg> <span>전부 보이기</span> <small>기본</small></button>
+            <button type="button" class="cpf-opt" data-mode="pick" role="radio" onclick="setCardMode('pick')"><svg class="ico" aria-hidden="true"><use href="#i-square-check"/></svg> <span>골라서 보이기</span></button>
+            <button type="button" class="cpf-opt" data-mode="none" role="radio" onclick="setCardMode('none')"><svg class="ico" aria-hidden="true"><use href="#i-eye-off"/></svg> <span>모두 숨기기</span></button>
+          </div>
+          <div class="cpf-body" id="cpBody"></div>
         </div>
         <div class="mk-perm" id="mkPerm">
           <div class="ip-title"><svg class="ico" aria-hidden="true"><use href="#i-square-plus"/></svg> 서명자 직접 추가 허용 <span class="sec-tag">선택</span>
@@ -4725,7 +4778,7 @@ async function routeByProfile() {
 // ============================================================
 const SB_FN_ADMIN = SB_URL + '/functions/v1/esign-admin';
 const APP_URL = shareBase();
-const BUILD = '2026-12-08.2';   // 배포 확인용. 화면 하단과 콘솔에 표시된다.
+const BUILD = '2026-12-09.1';   // 배포 확인용. 화면 하단과 콘솔에 표시된다.
 
 
 // ============================================================
@@ -6267,6 +6320,7 @@ function bulkResetCore(show) {
   state.bulkPair = true;
   renderBulkPartyA();
   state.bulkAllowMarks = false;
+  state.bulkCardPrefs = cardPrefsNew();
   clearAfterNote('Bulk');
   if (state.feBulk) { state.fields = []; setReqMode('sign'); renderMarkPerms(); }
   const w = document.getElementById('bulkWizard');
@@ -6633,7 +6687,7 @@ function moveFieldTools(toBulk) {
 async function bulkEnterEditor(fresh) {
   state.feBulk = true;
   state.fields = fresh ? [] : (state.bulkFieldsSaved || state.fields || []);
-  if (fresh) { state.bulkReqMode = 'sign'; state.bulkAllowMarks = false; }
+  if (fresh) { state.bulkReqMode = 'sign'; state.bulkAllowMarks = false; state.bulkCardPrefs = cardPrefsNew(); }
   moveFieldTools(true);
   setReqMode(state.bulkReqMode || 'sign');
   renderMarkPerms();
@@ -6713,7 +6767,10 @@ async function bulkSend() {
       return;
     }
     if (!(rd.version >= inputsNeedVer(inputs))) { showToast(inputVerMsg(inputs, rd.version)); return; }
+    if (!cardPrefsDefault(inputs) && !(rd.version >= CARD_PREF_VER)) { showToast(CARD_V6_MSG); document.getElementById('cardPref')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
   }
+  const cardSigOff = cardSigOffIdx(inputs).length > 0;
+  const cardLine = cardPrefLine(inputs);
   const fields = placed.map(f => ({ field_type: f.type, signer_index: pair ? (f.signerIdx === 0 ? 0 : 1) : 0, ...fieldRatio(f) }));
   const inputBase = inputs.map(inputPayload);
 
@@ -6721,6 +6778,7 @@ async function bulkSend() {
       rows.length + '명에게 「' + title + '」 문서를 발송합니다.\n' +
       '서명란 ' + placed.filter(f => f.type === 'signature').length + '개 · 날짜란 ' + placed.filter(f => f.type === 'date').length + '개' +
       (inputs.length ? ' · 기입 항목 ' + inputs.length + '개' : '') + (allowMarks ? ' · 서명자 직접 추가 허용' + (markAreas.length ? ' (영역 ' + markAreas.length + '개 안에서만)' : '') : '') +
+      (cardLine ? '\n' + cardLine : '') +
       (afterNote.note || afterNote.link ? '\n서명 후 안내: ' + (afterNote.note ? afterNote.note.slice(0, 40) + (afterNote.note.length > 40 ? '…' : '') : '') + (afterNote.link ? ' (링크 포함)' : '') : '') +
       '\n\n서명 기한: ' + fmtDeadlineKo(deadlineFor('bulk')) + '까지 (보내는 시각부터 ' + dlOpt(state.dlChoice.bulk).label + ')' +
       '\n\n계속하시겠습니까?')) return;
@@ -6775,7 +6833,7 @@ async function bulkSend() {
         warn = '서명란 · 날짜란 ' + fields.length + '개 중 ' + (sd.fields || []).length + '개만 저장되었습니다.';
     } catch (e) { /* 확인 실패는 발송을 막지 않는다 */ }
     // 기입 항목 · 직접 추가 허용은 문서마다 붙인다 (알림톡보다 먼저)
-    const ex = await bulkApplyExtras(items, inputBase, allowMarks, btn, markAreas, afterNote);
+    const ex = await bulkApplyExtras(items, inputBase, allowMarks, btn, markAreas, afterNote, cardSigOff);
     if (ex.fail) warn += (warn ? '\n' : '') + '기입 항목 · 직접 추가 · 서명 후 안내 설정을 ' + ex.fail + '건에 적용하지 못했습니다.';
 
     showBulkResult(data, title, !!code);
@@ -6792,7 +6850,7 @@ async function bulkSend() {
 }
 
 // 대량발송 문서마다 기입 항목 · 직접 추가 허용을 붙인다 (동시에 6건씩)
-async function bulkApplyExtras(items, inputBase, allowMarks, btn, markAreas, afterNote) {
+async function bulkApplyExtras(items, inputBase, allowMarks, btn, markAreas, afterNote, cardSigOff) {
   const hasNote = !!(afterNote && (afterNote.note || afterNote.link));
   if (!items.length || (!inputBase.length && !allowMarks && !hasNote)) return { fail: 0 };
   let next = 0, done = 0, fail = 0;
@@ -6809,6 +6867,11 @@ async function bulkApplyExtras(items, inputBase, allowMarks, btn, markAreas, aft
     if (allowMarks) {
       const { data: r, error } = await sb.rpc('esign_set_signer_perms', {
         p_document_id: it.document_id, p_perms: [{ sign_token: it.sign_token, allow_marks: true, ...(markAreas?.length ? { areas: markAreas } : {}) }] });
+      if (error || !r?.ok) throw new Error(r?.error || error?.message);
+    }
+    if (cardSigOff && inputBase.length) {   // 서명자 화면 「작성할 항목」에서 「서명할 곳」 줄을 뺀다
+      const { data: r, error } = await sb.rpc('esign_set_signer_card', {
+        p_document_id: it.document_id, p_cards: [{ sign_token: it.sign_token, card_sig: false }] });
       if (error || !r?.ok) throw new Error(r?.error || error?.message);
     }
   };
@@ -12465,6 +12528,7 @@ const SL = {
     in_progress: '{n} / {m} 작성',
     in_goto: '문서에서 쓰기',
     in_tap: '문서의 칸을 눌러도 바로 쓸 수 있습니다. 쓰는 글자가 그 칸에 맞춰 들어갑니다.',
+    in_card_more: '이 목록에 없는 칸 {n}개는 문서에서 그 칸을 눌러 채워 주세요. 위쪽 순서 안내를 누르면 남은 칸으로 바로 갑니다.',
     field_date_auto: '날짜는 서명하면 자동으로 들어갑니다.',
     cs_go: '동의하고 서명하기',
     ss_aria: '서명 순서', ss_fill: '작성', ss_check: '체크', ss_sign: '서명', ss_submit: '제출',
@@ -12724,6 +12788,7 @@ const SL = {
     in_progress: '{n} / {m} done',
     in_goto: 'Fill on document',
     in_tap: 'You can also tap a cell on the document to fill it in. Your text fits the cell.',
+    in_card_more: '{n} more field(s) are not listed here — tap them on the document to fill them in. Tap the steps above to jump to the remaining fields.',
     field_date_auto: 'The date is filled in automatically when you sign.',
     cs_go: 'Agree and sign',
     ss_aria: 'Steps to sign', ss_fill: 'Fill in', ss_check: 'Check', ss_sign: 'Sign', ss_submit: 'Submit',
@@ -12982,6 +13047,7 @@ const SL = {
     in_progress: '已填 {n} / {m}',
     in_goto: '在文件中填写',
     in_tap: '也可以直接点击文件中的栏位填写，文字会按栏位大小填入。',
+    in_card_more: '另有 {n} 个栏位未列在此处，请在文件中点按该栏位填写。点按上方的步骤即可跳到剩余栏位。',
     field_date_auto: '签名后会自动填入日期。',
     cs_go: '同意并签名',
     ss_aria: '签名步骤', ss_fill: '填写', ss_check: '勾选', ss_sign: '签名', ss_submit: '提交',
@@ -13240,6 +13306,7 @@ const SL = {
     in_progress: '{n} / {m} 入力済み',
     in_goto: '文書で入力',
     in_tap: '文書の欄を押して直接入力することもできます。文字は欄に合わせて入ります。',
+    in_card_more: 'この一覧にない欄が{n}件あります。文書の欄をタップして入力してください。上の手順を押すと残りの欄へ移動します。',
     field_date_auto: '日付は署名すると自動で入ります。',
     cs_go: '同意して署名する',
     ss_aria: '署名の手順', ss_fill: '記入', ss_check: 'チェック', ss_sign: '署名', ss_submit: '提出',
@@ -13498,6 +13565,7 @@ const SL = {
     in_progress: 'Đã điền {n} / {m}',
     in_goto: 'Điền trên tài liệu',
     in_tap: 'Bạn cũng có thể chạm vào ô trên tài liệu để điền. Chữ sẽ vừa với ô.',
+    in_card_more: 'Còn {n} ô không có trong danh sách này — hãy chạm vào ô đó trên tài liệu để điền. Chạm vào các bước ở trên để đến ô còn lại.',
     field_date_auto: 'Ngày sẽ được điền tự động khi bạn ký.',
     cs_go: 'Đồng ý và ký',
     ss_aria: 'Các bước ký', ss_fill: 'Điền', ss_check: 'Chọn', ss_sign: 'Ký', ss_submit: 'Gửi',
@@ -14150,11 +14218,12 @@ async function becomeMember() {
 // ===== 서명자 기입 항목 =====
 // 서명 전에는 내 항목만, 문서가 완료되면 전원 항목(완료본 합성용)이 온다. 기능이 없는 서버면 빈 목록.
 async function loadSignInputs(token) {
-  state.signInputs = [];
+  state.signInputs = []; state.cardSig = true; state.cardForce = new Set();
   try {
     const { data, error } = await sb.rpc('esign_sign_inputs', { p_token: token });
     if (error || !data?.ok) return null;
     state.signInputs = data.fields || [];
+    state.cardSig = data.card_sig !== false;   // 서버 6: 요청자가 「서명할 곳」 줄을 뺐으면 false
     return data;
   } catch (e) { return null; }
 }
@@ -14167,6 +14236,13 @@ function signLangChosen() {
 const myInputs = () => (state.signInputs || []).filter(f => f.mine)
   .sort((a, b) => ((+a.page || 1) - (+b.page || 1)) || (Math.abs(a.y - b.y) > 0.004 ? a.y - b.y : a.x - b.x));
 const signInputVal = f => String(state.signInputVals?.[f.id] ?? f.value ?? '');
+// 「작성할 항목」 목록에 보일 칸 — 요청자가 뺀 칸(in_card === false)은 문서에서 눌러 채운다.
+// 문서에 그리지 못한 칸은 채울 곳이 없으니 목록에 다시 넣는다 (cardForce)
+const signCardIn = f => f.in_card !== false || !!state.cardForce?.has(f.id);
+const signCardRows = () => myInputs().filter(signCardIn);
+const signCardSigOn = () => state.cardSig !== false && mySigSpots().spots.length > 0;
+// 목록(카드)이 보이는지 — 내 기입 칸이 있고, 보일 칸이나 「서명할 곳」 줄이 하나라도 있을 때
+const signCardShown = () => myInputs().length > 0 && state.signData?.signer?.status !== 'signed' && (signCardRows().length > 0 || signCardSigOn());
 // 기본 기입 방법 이름은 서명자 언어로, 요청자가 바꾼 이름 · 직접 만든 항목은 그대로
 function inputLabel(f) {
   const k = INPUT_KINDS[f.kind];
@@ -14289,9 +14365,8 @@ function renderSignInputsBox() {
   const box = document.getElementById('signInputsBox');
   if (!box) return;
   const mine = myInputs();
-  if (!mine.length || state.signData?.signer?.status === 'signed') {
-    box.style.display = 'none'; box.innerHTML = ''; return;
-  }
+  if (!signCardShown()) { box.style.display = 'none'; box.innerHTML = ''; return; }
+  const rows = mine.filter(signCardIn), hidden = mine.length - rows.length;
   const attr = f => 'id="si_' + f.id + '" data-fid="' + f.id + '" oninput="onSignInput(this)" autocomplete="off"';
   const ctl = f => {
     const v = signInputVal(f);
@@ -14322,9 +14397,10 @@ function renderSignInputsBox() {
   box.style.display = '';
   box.innerHTML =
     '<h4>' + ic('file-pen-line') + ' ' + st('in_title') + '<span class="si-prog" id="siProg"></span></h4><p class="si-desc">' + st('in_desc') + '</p>' + signDraftNoteHtml() +
-    '<p class="si-tap">' + ic('pointer') + ' ' + st('in_tap') + '</p>' +
+    (rows.length ? '<p class="si-tap">' + ic('pointer') + ' ' + st('in_tap') + '</p>' : '') +
+    (hidden ? '<p class="si-tap si-more">' + ic('pointer') + ' ' + st('in_card_more', { n: hidden }) + '</p>' : '') +
     (state.signerAcct?.complete ? '<label class="sa-save"><input type="checkbox" id="saSave" checked> ' + st('sa_save') + '</label>' : '') +
-    mine.map(f =>
+    rows.map(f =>
       '<div class="si-row' + (state.autoFilled?.has(f.id) ? ' auto' : '') + '" id="sirow_' + f.id + '">' +
         '<div class="si-lrow"><label for="si_' + f.id + '">' + esc(inputLabel(f)) +
           (f.required ? ' <em>*</em>' : ' <small>' + st('in_optional') + '</small>') + '</label>' +
@@ -14477,6 +14553,9 @@ function renderSignInputOverlays(editorId) {
     cfPaintInput(f);
   });
   if (!signed) cfTagInputs();
+  // 목록에서 뺀 칸인데 문서에 그리지 못했으면 — 채울 곳이 없으니 목록에 다시 넣는다
+  const lost = signed ? [] : myInputs().filter(f => !signCardIn(f) && !document.getElementById('sio_' + f.id));
+  if (lost.length) { lost.forEach(f => (state.cardForce ||= new Set()).add(f.id)); renderSignInputsBox(); }
 }
 // 선택형 기입 칸의 「체크」 표시 — 글자 층을 읽은 뒤 다시 놓는다 (글자와 겹치지 않게)
 function cfTagInputs() {
@@ -14745,6 +14824,7 @@ function resetSignDraft(fromPrompt) {
 function renderMarkPerms() {
   const box = document.getElementById('mkPermList');
   if (!box) return;
+  cardPrefSoon();   // 직접 추가 허용 → 「서명할 곳」 줄이 생기거나 없어진다
   const ac = n => n ? ' <span class="mk-ac"><svg class="ico" aria-hidden="true"><use href="#i-square-dashed"/></svg> 영역 ' + n + '개</span>' : '';
   if (state.feBulk) {   // 대량발송: 명단 전원에게 같은 설정
     box.innerHTML = '<label class="mk-perm-item"><input type="checkbox"' + (state.bulkAllowMarks ? ' checked' : '') +
@@ -14811,7 +14891,7 @@ function renderSignMarksBox() {
   box.innerHTML =
     '<h4>' + ic('square-plus') + ' ' + st('mk_title') + '<span class="mk-count">' + st('mk_count', { n: (state.myMarks || []).length }) + '</span></h4>' +
     '<p class="mk-desc mk-tapnote">' + ic('pointer') + ' ' + st('mk_tapnote') + '</p>' +
-    (myInputs().length ? '' : signDraftNoteHtml()) +   // 작성할 항목이 있으면 그 상자에 한 번만
+    (signCardShown() ? '' : signDraftNoteHtml()) +   // 「작성할 항목」 목록이 보이면 그 상자에 한 번만
     (mkAreas().length ? '<p class="mk-desc mk-area-note">' + ic('square-dashed') + ' ' + st('mk_area_only') + '</p>' : '') +
     // 안내는 서명자가 접거나 펼친 그대로 둔다
     '<details' + (state.mkGuideOpen ? ' open' : '') + ' ontoggle="state.mkGuideOpen=this.open"><summary>' + st('mk_how') + '</summary><ol>' +
@@ -15488,6 +15568,7 @@ function cfOpen(t, opt = {}) {
   const el = cfEl(t);
   if (!el && t.type === 'input') {   // 문서에 그리지 못한 칸 — 아래 「작성할 항목」에서 입력
     state.cf = null;
+    if (!document.getElementById('si_' + t.f.id) && !signCardIn(t.f)) { (state.cardForce ||= new Set()).add(t.f.id); renderSignInputsBox(); }
     const i = document.getElementById('si_' + t.f.id);
     if (i) { i.scrollIntoView({ behavior: 'smooth', block: 'center' }); i.focus({ preventScroll: true }); }
     return;
@@ -16216,6 +16297,13 @@ function renderSignSteps() {
   if (!box) return;
   const sd = state.signData;
   const live = !!sd?.signer && sd.signer.status !== 'signed' && !['complete', 'cancelled', 'expired'].includes(sd.document?.status);
+  if (live) {   // 목록에 「서명할 곳」 줄만 있는 카드 — 서명할 곳이 생기거나 없어지면 카드를 다시 그린다
+    const ib = document.getElementById('signInputsBox');
+    if (ib && myInputs().length && !signCardRows().length && signCardShown() !== (ib.style.display !== 'none' && !!ib.innerHTML)) {
+      renderSignInputsBox();   // 카드를 그리면 cfProgress → renderSignSteps 로 다시 들어와 끝까지 그린다
+      if (ib.style.display !== 'none') return;
+    }
+  }
   const sig = document.getElementById('siSig');
   if (!live) { box.style.display = 'none'; box.innerHTML = ''; if (sig) sig.innerHTML = ''; return; }
   const I = signStepInfo(), missing = I.fill.bad.length + I.check.bad.length;
@@ -16243,7 +16331,7 @@ function renderSignSteps() {
       (I.spots.length ? ' <button type="button" class="ss-loc" onclick="ssGoSig()">' + ic('eye') + ' ' + esc(st('ss_goto')) + '</button>' : '') + '</p>' +
     (sub ? '<p class="ss-sub">' + esc(sub) + '</p>' : '');
   // 「작성할 항목」 카드 끝: 서명할 곳
-  if (sig) sig.innerHTML = !I.spots.length ? '' :
+  if (sig) sig.innerHTML = !I.spots.length || state.cardSig === false ? '' :
     '<div class="si-lrow"><label>' + ic('signature') + ' ' + esc(st('ss_sig_title')) + ' <small>' + esc([ssCount(I.spots.length), ssPages(I.spots)].filter(Boolean).join(' · ')) + '</small></label>' +
     '<button type="button" class="si-go" onclick="ssGoSig()">' + ic('eye') + ' ' + esc(st('ss_goto')) + '</button></div>' +
     '<div class="si-purpose">' + esc(st('ss_once')) + (I.dates ? ssSep() + esc(st('ss_hint_date', { n: I.dates })) : '') + '</div>';
@@ -16694,6 +16782,7 @@ function resetCreate() {
   state.fields = [];
   state.fieldIdCounter = 0;
   state.currentSigMethod = 0;
+  state.cardPrefs = cardPrefsNew();
   setReqMode('sign');
   state.sigUploadedImage = null;
   const st = document.getElementById('schedToggle');
@@ -17547,6 +17636,7 @@ function createDraftMeta() {
     fileHash: state.currentPdfHash || '', convertedFrom: state.convertedFrom || null,
     signers: state.signers, title: document.getElementById('docTitle')?.value || '',
     reqMode: state.reqMode || 'sign', fields, fieldIdCounter: state.fieldIdCounter || 0,
+    cardPrefs: normCardPrefs(state.cardPrefs),
     dl: state.dlChoice?.create || '1w',
     sched: { on: !!document.getElementById('schedToggle')?.checked, at: document.getElementById('schedAt')?.value || '' },
     labels: getLabels('lblCreate'),
@@ -17601,6 +17691,7 @@ async function restoreCreateDraft(d) {
   }
   state.signers = (d.signers && d.signers.length >= 2) ? d.signers : state.signers;
   const t = document.getElementById('docTitle'); if (t) t.value = d.title || '';
+  state.cardPrefs = normCardPrefs(d.cardPrefs);
   if (d.reqMode === 'fill') setReqMode('fill');
   state.fields = (d.fields || []).map(f => ({ ...f }));
   state.fieldIdCounter = d.fieldIdCounter || state.fields.length;
@@ -17728,6 +17819,7 @@ async function docSetupSnapshot(docId) {
     const o = { id: fid(), type: 'input', page: f.page || 1, signerIdx: i, kind: f.kind, label: f.label || k?.label || '항목',
       purpose: f.purpose || '', mode: f.mode || k?.mode || 'mixed', required: f.required !== false,
       maxLen: +f.max_len || k?.max || 100, _r: cpRatio(f) };
+    if (f.in_card === false) o.inCard = false;   // 서명자 화면 목록에서 뺀 칸
     if (f.kind === 'choice') {
       o.multi = !!f.multi;
       o.opts = (Array.isArray(f.options) ? f.options : []).map(p => ({ label: p.label || '', ...cpRatio(p), ...(p.must === true ? { must: true } : {}) }));
@@ -17741,6 +17833,16 @@ async function docSetupSnapshot(docId) {
     const list = si ? (si.fields || []).filter(f => f.mine) : (di?.fields || []).filter(f => idIdx[f.signer_id] === i);
     list.forEach(f => { const o = inputOf(f, i); if (o) fields.push(o); });
   });
+  // 서명자 화면 「작성할 항목」 목록 설정: 뺀 칸 · 서명할 곳을 뺀 서명자 → 골라서 보이기 (전부 뺐으면 모두 숨기기)
+  const sigOff = {};
+  per.forEach((p, i) => { if (p?.[0]?.card_sig === false) sigOff[i] = false; });
+  (di?.signers || []).forEach(x => { const i = idIdx[x.id]; if (i != null && x.card_sig === false && !per[i]?.[0]) sigOff[i] = false; });
+  const cpIn = fields.filter(f => f.type === 'input');
+  const cpOwners = [...new Set(cpIn.map(f => f.signerIdx))];
+  const cpHidden = cpIn.filter(f => f.inCard === false).length;
+  const cardSnap = !cpIn.length || (!cpHidden && !cpOwners.some(i => sigOff[i] === false)) ? cardPrefsNew()
+    : (cpHidden === cpIn.length && cpOwners.every(i => sigOff[i] === false)) ? { mode: 'none', sig: {} }
+    : { mode: 'pick', sig: sigOff };
   // 직접 추가 영역
   sgs.forEach((s, i) => {
     (per[i]?.[1]?.areas || []).forEach(a => {
@@ -17763,7 +17865,7 @@ async function docSetupSnapshot(docId) {
       allowMarks: !!per[i]?.[1]?.allow
     })),
     reqMode: fields.some(f => f.type === 'input') ? 'fill' : 'sign',
-    fields, fieldIdCounter: n,
+    fields, fieldIdCounter: n, cardPrefs: cardSnap,
     labels: (state.docLabels || {})[docId] || [],
     afterNote: { note: an?.note || '', link: an?.link || '' },
     partial: !di && !per.some(p => p[0])   // 기입 항목을 하나도 읽지 못했다
@@ -17780,7 +17882,7 @@ function setupFromCurrent(srcTitle) {
       allowMarks: !!s.allowMarks
     })),
     reqMode: m.reqMode, fields: JSON.parse(JSON.stringify(m.fields || [])), fieldIdCounter: m.fieldIdCounter,
-    dl: m.dl, labels: m.labels || [], afterNote: m.afterNote
+    cardPrefs: m.cardPrefs, dl: m.dl, labels: m.labels || [], afterNote: m.afterNote
   };
 }
 
@@ -17803,6 +17905,7 @@ async function applyCopiedSetup(snap) {
   state.signers = (snap.signers || []).slice(0, 5).map(s => ({ name: '', phone: '', lang: 'ko', allowMarks: !!s.allowMarks, prev: s.prev || null }));
   while (state.signers.length < 2) state.signers.push({ name: '', phone: '' });
   const t = document.getElementById('docTitle'); if (t) t.value = snap.title || '';
+  state.cardPrefs = normCardPrefs(snap.cardPrefs);
   if (snap.reqMode === 'fill') setReqMode('fill');
   state.fields = JSON.parse(JSON.stringify(snap.fields || [])).filter(f => (f.signerIdx || 0) < state.signers.length);
   state.fieldIdCounter = Math.max(snap.fieldIdCounter || 0, ...state.fields.map(f => parseInt(String(f.id).replace(/\D/g, ''), 10) || 0));
@@ -17950,6 +18053,7 @@ function bulkDraftMeta() {
     fileName: state.bulkPdf?.name || '', fileSize: state.bulkPdf?.size || 0,
     reqMode: state.feBulk ? (state.reqMode || 'sign') : (state.bulkReqMode || 'sign'),
     allowMarks: !!state.bulkAllowMarks, fields, fieldIdCounter: state.fieldIdCounter || 0,
+    cardPrefs: normCardPrefs(state.bulkCardPrefs),
     dl: state.dlChoice?.bulk || '1w', labels: getLabels('lblBulk'),
     afterNote: { note: document.getElementById('anBulkNote')?.value || '', link: document.getElementById('anBulkLink')?.value || '' }
   };
@@ -17989,6 +18093,7 @@ async function restoreBulkDraft(d) {
   state.bulkRows = (d.rows || []).map(r => ({ name: r.name || '', phone: r.phone || '' }));
   document.getElementById('bulkTitle').value = d.title || '';
   state.bulkPair = d.pair !== false;
+  state.bulkCardPrefs = normCardPrefs(d.cardPrefs);
   if (d.partyA) state.bulkA = { who: d.partyA.who || 'me', name: d.partyA.name || '', phone: d.partyA.phone || '', sig: d.partyA.sig || null };
   renderBulkPartyA();
   state.dlChoice.bulk = d.dl || '1w';
@@ -18249,6 +18354,163 @@ function setReqMode(mode) {
   const pal = document.getElementById('inputPalette');
   if (pal) pal.style.display = mode === 'fill' ? '' : 'none';
   if (mode === 'fill') renderInputPalette();
+  renderCardPref();
+}
+
+// ===== 서명자 화면 「작성할 항목」 목록에 보일 칸 (요청자 설정) =====
+// mode: all(기본 — 전부 보인다) · pick(골라서) · none(목록을 아예 숨긴다).
+// 목록에서 뺀 칸도 문서에는 그대로 있고, 서명자는 문서의 칸을 눌러 채운다. 필수 칸은 그대로 필수(서버가 막는다).
+// 칸마다: f.inCard === false 면 뺀다(pick 일 때만 본다). 서명할 곳: sig[서명자 자리] === false 면 뺀다.
+// 일반 발송은 state.cardPrefs, 대량발송은 state.bulkCardPrefs (편집 도구를 같이 쓴다)
+const CARD_PREF_VER = 6;
+const CARD_V6_MSG = '서명자 화면 「작성할 항목」 표시 설정은 서버 준비가 아직 끝나지 않았습니다. 「전부 보이기」로 바꾸고 보내 주세요.';
+const CARD_MODES = { all: '전부 보이기', pick: '골라서 보이기', none: '모두 숨기기' };
+const cardPrefsNew = () => ({ mode: 'all', sig: {} });
+function normCardPrefs(p) {
+  const sig = {};
+  if (p && p.sig && typeof p.sig === 'object') Object.entries(p.sig).forEach(([k, v]) => { if (v === false) sig[k] = false; });
+  return { mode: CARD_MODES[p?.mode] ? p.mode : 'all', sig };
+}
+function cardPrefs() {
+  const k = state.feBulk ? 'bulkCardPrefs' : 'cardPrefs';
+  if (!state[k] || typeof state[k] !== 'object') state[k] = cardPrefsNew();
+  if (!state[k].sig) state[k].sig = {};
+  return state[k];
+}
+const cardIn = f => { const p = cardPrefs(); return p.mode === 'all' ? true : p.mode === 'none' ? false : f.inCard !== false; };
+const cardSigOn = i => { const p = cardPrefs(); return p.mode === 'all' ? true : p.mode === 'none' ? false : p.sig[i] !== false; };
+const cardIsCheck = f => f.kind === 'choice' || f.mode === 'choice';
+// 기입 항목을 받는 서명자 자리 — 대량발송은 명단의 사람(2인 문서면 을) 한 자리
+const cardRowIdx = () => state.bulkPair ? 1 : 0;
+const cardOwner = f => state.feBulk ? cardRowIdx() : (f.signerIdx || 0);
+const cardDocOrder = (a, b) => (a.page || 1) - (b.page || 1) || (a.y || 0) - (b.y || 0) || (a.x || 0) - (b.x || 0);
+// 서명자별 묶음: 작성할 칸 · 체크할 칸 · 서명란 수 · 직접 추가 허용(직접 넣는 서명도 「서명할 곳」에 들어간다)
+function cardGroups(inputs) {
+  const by = new Map();
+  inputs.slice().sort(cardDocOrder).forEach(f => {
+    const i = cardOwner(f);
+    if (!by.has(i)) by.set(i, { idx: i, fill: [], check: [] });
+    by.get(i)[cardIsCheck(f) ? 'check' : 'fill'].push(f);
+  });
+  return [...by.values()].sort((a, b) => a.idx - b.idx).map(g => {
+    const sigs = (state.fields || []).filter(f => f.type === 'signature' &&
+      (state.feBulk ? (!state.bulkPair || f.signerIdx === 1) : (f.signerIdx || 0) === g.idx)).length;
+    const marks = state.feBulk ? (!!state.bulkAllowMarks || markAreasOf(-1).length > 0)
+                               : (!!state.signers[g.idx]?.allowMarks || markAreasOf(g.idx).length > 0);
+    return { ...g, sigs, marks, hasSig: sigs > 0 || marks };
+  });
+}
+// 기본(전부 보이기)과 같은지 — 다르면 서버 6 이 있어야 보낸다
+function cardPrefsDefault(inputs) {
+  return !inputs.some(f => !cardIn(f)) && !cardGroups(inputs).some(g => g.hasSig && !cardSigOn(g.idx));
+}
+// 「서명할 곳」을 목록에서 뺄 서명자 자리
+const cardSigOffIdx = inputs => cardGroups(inputs).filter(g => g.hasSig && !cardSigOn(g.idx)).map(g => g.idx);
+// 보내기 전 확인 창에 붙일 한 줄
+function cardPrefLine(inputs) {
+  if (!inputs.length || cardPrefsDefault(inputs)) return '';
+  const p = cardPrefs();
+  if (p.mode === 'none') return '서명자 화면 「작성할 항목」 목록: 모두 숨기기 (문서의 칸을 눌러 채웁니다)';
+  return '서명자 화면 「작성할 항목」 목록: 골라서 보이기 (칸 ' + inputs.filter(cardIn).length + ' / ' + inputs.length + '개' +
+    (cardSigOffIdx(inputs).length ? ' · 서명할 곳 숨김' : '') + ')';
+}
+function cardGroupHead(g) {
+  if (state.feBulk) {
+    return state.bulkPair
+      ? '<span class="signer-num" style="background:' + SIGNER_COLORS[1] + ';width:20px;height:20px;font-size:11px;">을</span>을 <small>명단의 각 사람</small>'
+      : ic('users') + ' 서명자 <small>명단의 각 사람</small>';
+  }
+  return '<span class="signer-num" style="background:' + SIGNER_COLORS[g.idx] + ';width:20px;height:20px;font-size:11px;">' + (g.idx + 1) + '</span>' +
+    esc(state.signers[g.idx]?.name || SIGNER_LABELS[g.idx]);
+}
+function cardKindHtml(g, k, list) {
+  if (!list.length) return '';
+  const on = list.filter(cardIn).length;
+  return '<div class="cpf-kind"><label class="cpf-all"><input type="checkbox"' + (on === list.length ? ' checked' : '') + (on && on < list.length ? ' data-ind="1"' : '') +
+    ' onchange="cardPrefKind(' + g.idx + ',\'' + k + '\',this.checked)"> ' + ic(k === 'fill' ? 'file-pen-line' : 'square-check') + ' ' +
+    (k === 'fill' ? '작성할 항목' : '체크할 항목') + ' <small>' + list.length + '개 중 ' + on + '개 보임</small></label>' +
+    '<div class="cpf-items">' + list.map(f =>
+      '<div class="cpf-row"><label class="cpf-item"><input type="checkbox"' + (cardIn(f) ? ' checked' : '') +
+      ' onchange="cardPrefItem(\'' + f.id + '\',this.checked)"><span class="cpf-lab">' + esc(f.label || '항목') + '</span> <small>' +
+      (f.required !== false ? '필수' : '선택') + '</small></label>' +
+      '<button type="button" class="cpf-loc" onclick="cardPrefLocate(\'' + f.id + '\')" title="문서에서 이 칸 위치 보기">' + ic('eye') + ' 위치</button></div>').join('') +
+    '</div></div>';
+}
+function renderCardPref() {
+  const box = document.getElementById('cardPref');
+  if (!box) return;
+  const fill = state.reqMode === 'fill';
+  box.style.display = fill ? '' : 'none';
+  if (!fill) return;
+  const p = cardPrefs();
+  document.querySelectorAll('#cpSeg .cpf-opt').forEach(b => {
+    const on = b.dataset.mode === p.mode;
+    b.classList.toggle('active', on); b.setAttribute('aria-checked', on ? 'true' : 'false');
+  });
+  const body = document.getElementById('cpBody');
+  if (!body) return;
+  const inputs = state.fields.filter(f => f.type === 'input');
+  const note = (icon, html) => '<div class="cpf-note">' + ic(icon) + '<span>' + html + '</span></div>';
+  if (!inputs.length) { body.innerHTML = note('info', '문서에 기입 항목을 놓으면 여기에서 목록에 보일 칸을 고를 수 있습니다.'); return; }
+  const groups = cardGroups(inputs);
+  const nFill = inputs.filter(f => !cardIsCheck(f)).length, nCheck = inputs.length - nFill;
+  const kinds = [nFill ? '작성할 칸 ' + nFill + '개' : '', nCheck ? '체크할 칸 ' + nCheck + '개' : '', groups.some(g => g.hasSig) ? '서명할 곳' : '']
+    .filter(Boolean).join(' · ');
+  if (p.mode === 'all') {
+    body.innerHTML = note('eye', '서명자 화면 「작성할 항목」에 <b>' + kinds + '</b>' + (kinds.endsWith('곳') ? '이' : '가') + ' 모두 보입니다.');
+  } else if (p.mode === 'none') {
+    body.innerHTML = note('eye-off', '서명자 화면에 「작성할 항목」 목록이 나오지 않습니다. 서명자는 위쪽 순서 안내(<b>작성 → 체크 → 서명 → 제출</b>)를 따라 ' +
+      '<b>문서의 칸을 눌러</b> 채웁니다. 필수 칸을 모두 채워야 서명할 수 있습니다.');
+  } else {
+    const shown = inputs.filter(cardIn).length;
+    const hidReq = inputs.filter(f => !cardIn(f) && f.required !== false).length;
+    body.innerHTML = groups.map(g => '<div class="cpf-group"><div class="cpf-gh">' + cardGroupHead(g) + '</div>' +
+      cardKindHtml(g, 'fill', g.fill) + cardKindHtml(g, 'check', g.check) +
+      (g.hasSig ? '<div class="cpf-kind cpf-sig"><label class="cpf-all"><input type="checkbox"' + (cardSigOn(g.idx) ? ' checked' : '') +
+        ' onchange="cardPrefSig(' + g.idx + ',this.checked)"> ' + ic('signature') + ' 서명할 곳 <small>' +
+        [g.sigs ? '서명란 ' + g.sigs + '곳' : '', g.marks ? '서명자가 직접 넣는 서명 포함' : ''].filter(Boolean).join(' · ') + '</small></label></div>' : '') +
+      '</div>').join('') +
+      '<div class="cpf-sum">목록에 보이는 칸 <b>' + shown + '</b> / 전체 ' + inputs.length + '개' +
+      (hidReq ? ' · 목록에서 뺀 <b>필수 칸 ' + hidReq + '개</b>도 서명 전에 꼭 채워야 합니다 (문서에서 눌러 채움)' : '') + '</div>';
+    body.querySelectorAll('input[data-ind="1"]').forEach(i => { i.indeterminate = true; });
+  }
+}
+let cardPrefTimer = null;
+function cardPrefSoon() {
+  clearTimeout(cardPrefTimer);
+  cardPrefTimer = setTimeout(renderCardPref, 60);
+}
+function cardPrefChanged() {
+  renderCardPref();
+  if (state.feBulk) scheduleBulkDraftSave(); else scheduleDraftSave();
+}
+function setCardMode(m) {
+  cardPrefs().mode = CARD_MODES[m] ? m : 'all';
+  cardPrefChanged();
+}
+const cardSetIn = (f, on) => { if (on) delete f.inCard; else f.inCard = false; };
+function cardPrefItem(id, on) {
+  const f = state.fields.find(x => x.id === id);
+  if (f) cardSetIn(f, on);
+  cardPrefChanged();
+}
+function cardPrefKind(idx, k, on) {
+  const g = cardGroups(state.fields.filter(f => f.type === 'input')).find(x => x.idx === idx);
+  (g?.[k] || []).forEach(f => cardSetIn(f, on));
+  cardPrefChanged();
+}
+function cardPrefSig(idx, on) {
+  const p = cardPrefs();
+  if (on) delete p.sig[idx]; else p.sig[idx] = false;
+  cardPrefChanged();
+}
+// 목록의 칸 → 문서에서 그 칸을 보여 준다
+function cardPrefLocate(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  el.classList.remove('fe-pop'); void el.offsetWidth; el.classList.add('fe-pop');
+  setTimeout(() => el.classList.remove('fe-pop'), 900);
 }
 
 function renderInputPalette() {
@@ -18419,6 +18681,7 @@ function saveInputDef(fieldId) {
 const feId = () => state.feBulk ? 'bulkPdfPane' : 'pdfEditor';
 
 function renderField(f, pageEl) {
+  if (f.type === 'input') cardPrefSoon();
   if (!pageEl) {
     pageEl = document.querySelector('#' + feId() + ' .pdf-page[data-page="' + f.page + '"]');
     if (!pageEl) return;
@@ -18537,6 +18800,7 @@ function removeField(id) {
   state.fields = state.fields.filter(f => f.id !== id);
   if (wasArea) renderMarkPerms();
   feTagSoon();
+  cardPrefSoon();
 }
 
 // ===== 칸에 맞춰 놓기 =====
@@ -19351,6 +19615,7 @@ async function createDocument() {
       return;
     }
     if (!(rd.version >= inputsNeedVer(inputFields))) { showToast(inputVerMsg(inputFields, rd.version)); return; }
+    if (!cardPrefsDefault(inputFields) && !(rd.version >= CARD_PREF_VER)) { showToast(CARD_V6_MSG); document.getElementById('cardPref')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
   }
   // 보내기 전에 이름 · 번호 · 서명 기한을 한 번 더 확인 — 번호가 틀리면 다른 사람에게 알림톡이 간다
   const an = readAfterNote('Create');
@@ -19479,6 +19744,7 @@ function inputPayload(f) {
     kind: f.kind, label: f.label, purpose: f.purpose || '', mode: f.mode,
     required: f.required !== false, max_len: f.maxLen || 100,
     ...fieldRatio(f),
+    ...(cardIn(f) ? {} : { in_card: false }),   // 서명자 화면 「작성할 항목」 목록에서 뺀 칸 (서버 6)
     ...(f.kind === 'choice' ? {
       multi: !!f.multi,
       options: (f.opts || []).map(o => ({ label: o.label, x: +o.x.toFixed(6), y: +o.y.toFixed(6), w: +o.w.toFixed(6), h: +o.h.toFixed(6),
@@ -19562,7 +19828,19 @@ async function attachDocExtras(data, inputFields) {
     const { data: r, error } = await sb.rpc('esign_set_doc_inputs', { p_document_id: data.document_id, p_fields: payload });
     if (error || !r?.ok) err = r?.error || error?.message || '알 수 없는 오류';
   } catch (e) { err = e.message || '알 수 없는 오류'; }
-  if (!err) return true;
+  if (!err) {
+    // 서명자 화면 「작성할 항목」에서 「서명할 곳」 줄을 뺄 서명자 — 못 하면 그 줄이 그대로 보일 뿐이라 보내기는 막지 않는다
+    const cards = cardSigOffIdx(inputFields).map(i => ({ sign_token: tokenOf(i), card_sig: false })).filter(x => x.sign_token);
+    if (cards.length) {
+      try {
+        const { data: r, error } = await sb.rpc('esign_set_signer_card', { p_document_id: data.document_id, p_cards: cards });
+        if (error || !r?.ok) throw new Error(r?.error || error?.message);
+      } catch (e) {
+        showToast('「작성할 항목」의 서명할 곳 숨기기를 저장하지 못해 서명할 곳이 목록에 그대로 보입니다. (' + (e.message || '오류') + ')');
+      }
+    }
+    return true;
+  }
   return confirm('기입 항목을 저장하지 못했습니다. (' + err + ')\n\n' +
     '[확인] 기입 항목 없이 서명만 받는 문서로 그대로 보내기\n' +
     '[취소] 보내지 않기');
