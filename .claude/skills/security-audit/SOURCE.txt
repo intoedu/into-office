@@ -1,0 +1,4 @@
+source: https://github.com/cloudflare/security-audit-skill
+commit: c1c8a8c1471069fb0e188eeaff69b8e8db6564a8
+license: MIT (Copyright (c) 2025-2026 Cloudflare, Inc.)
+installed: 2026-12-09 — 파일을 사람이 읽고 검토한 뒤 그대로 복사. 바꾸지 않음.
