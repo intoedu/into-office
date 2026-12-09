@@ -35,10 +35,13 @@
 <!-- 서명 · 도장 생성용 한글 손글씨 / 명조 서체는 처음부터 불러오지 않는다 (설정 파일만 압축 113KB · 화면 표시를 막음).
      서명 · 도장을 만들거나 그릴 때 ensureHandFonts() 가 불러온다 -->
 <link rel="dns-prefetch" href="https://fonts.googleapis.com">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.9.155/pdf.min.mjs" type="module"></script>
-<script src="https://cdn.jsdelivr.net/npm/signature_pad@5.0.4/dist/signature_pad.umd.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.47.10/dist/umd/supabase.min.js"></script>
+<!-- 외부 스크립트는 integrity(SRI) 로 고정한다 — 해시는 npm 원본 파일과 대조해 맞춘 값(2026-12-09). 버전을 바꾸면 해시도 같이 바꾼다 -->
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.9.155/pdf.min.mjs" type="module" integrity="sha384-Yw4pTrkymyfp/wv+Y5WT8asmcguuLMaa4rVm7i7SRthvUIAq83i8yVCk3nzzihT1" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/signature_pad@5.0.4/dist/signature_pad.umd.min.js" integrity="sha384-sAvQstqOmAfqxD54T2ZBU8/E8IQJJuNT4hEHwUULkoBRze+eTQ7tZNcXEA5yPzhE" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" integrity="sha384-weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI" crossorigin="anonymous"></script>
+<!-- supabase.min.js 는 npm 에 없는 jsDelivr 자동 축소본이라 해시가 고정된다는 보장이 없다 → npm 원본 supabase.js(이미 축소됨) 를 쓴다 -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.47.10/dist/umd/supabase.js" integrity="sha384-8ljL080xacUYrqBXUJRcP68fd1dVCh9qK/xi9QMzxUgOVNycXp0s6mBZAjBMp9W0" crossorigin="anonymous"></script>
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js" integrity="sha384-DKYJZ8NLiK8MN4/C5P2dtSmLQ4KwPaoqAfyA/DfmEc1VDxu4yyC7wy6K1Hs90nka" crossorigin="anonymous"></script>
 <style>
 :root {
@@ -3979,7 +3982,7 @@ async function showAuditTrail(docId) {
     const dev = [e.device_os, e.device_browser].filter(Boolean).join(' / ');
     const detail = [e.signer_name, dev, e.ip_address].filter(Boolean).join(' · ');
     return '<div class="audit-log-item"><div><div class="log-action">' +
-      (labels[e.action]||e.action) + '</div><div class="log-detail">' + detail +
+      (labels[e.action]||esc(e.action)) + '</div><div class="log-detail">' + esc(detail) +
       '</div></div><div class="log-time">' +
       new Date(e.created_at).toLocaleString('ko-KR') + '</div></div>';
   }).join('');
@@ -4015,7 +4018,7 @@ function confirmDelete(docId) {
   if (!d) return;
   state.delTargetId = docId;
   document.getElementById('delMsg').innerHTML =
-    '<strong>' + d.title + '</strong><br>이 문서를 삭제하시겠습니까?';
+    '<strong>' + esc(d.title) + '</strong><br>이 문서를 삭제하시겠습니까?';
   document.getElementById('delModal').classList.add('active');
 }
 
@@ -4778,7 +4781,7 @@ async function routeByProfile() {
 // ============================================================
 const SB_FN_ADMIN = SB_URL + '/functions/v1/esign-admin';
 const APP_URL = shareBase();
-const BUILD = '2026-12-09.1';   // 배포 확인용. 화면 하단과 콘솔에 표시된다.
+const BUILD = '2026-12-09.2';   // 배포 확인용. 화면 하단과 콘솔에 표시된다.
 
 
 // ============================================================
@@ -4919,7 +4922,7 @@ async function loadTrash() {
         (it.days_left > 0 ? it.days_left + '일 후 삭제' : '오늘 삭제 예정') + '</div>' +
       '<div class="act">' +
         '<button class="btn-mini primary" onclick="restoreDoc(\'' + it.id + '\')">되돌리기</button> ' +
-        '<button class="btn-mini" onclick="purgeDoc(\'' + it.id + '\',\'' + esc(it.title || '') + '\')">영구 삭제</button>' +
+        '<button class="btn-mini" onclick="purgeDoc(\'' + escJs(it.id) + '\',\'' + escJs(it.title || '') + '\')">영구 삭제</button>' +
       '</div></div>';
   }).join('');
 }
@@ -5156,7 +5159,7 @@ async function pwHelp(uid, mode) {
         '<div style="display:flex;gap:8px;margin-top:12px;">' +
           '<button class="btn-action navy" style="flex:1;" onclick="copyPwLink()">링크 복사</button>' +
           '<button class="btn-action" style="flex:1;background:#fee500;color:#3c1e1e;" ' +
-            'onclick="sharePwKakao(\'' + esc(m.name || '') + '\')">카톡으로 전달</button>' +
+            'onclick="sharePwKakao(\'' + escJs(m.name || '') + '\')">카톡으로 전달</button>' +
         '</div>' +
         '<div class="warn-box"><p>' + esc(out.expires_hint || '') +
           '<br>링크는 1회만 사용할 수 있으며, 타인에게 노출되지 않도록 주의해주세요.</p></div>';
@@ -5170,7 +5173,7 @@ async function pwHelp(uid, mode) {
         '<div style="display:flex;gap:8px;">' +
           '<button class="btn-action navy" style="flex:1;" onclick="copyTempPw()">비밀번호 복사</button>' +
           '<button class="btn-action" style="flex:1;background:#fee500;color:#3c1e1e;" ' +
-            'onclick="shareTempPwKakao(\'' + esc(m.name || '') + '\',\'' + esc(m.email) + '\')">카톡으로 전달</button>' +
+            'onclick="shareTempPwKakao(\'' + escJs(m.name || '') + '\',\'' + escJs(m.email) + '\')">카톡으로 전달</button>' +
         '</div>' +
         '<div class="warn-box"><p>이 화면을 닫으면 다시 확인할 수 없습니다. 지금 복사해두세요.<br>' +
           '회원에게 로그인 후 비밀번호를 변경하도록 안내해주세요.</p></div>';
@@ -6245,7 +6248,7 @@ function renderVaultInto(box, items, emptyMsg) {
   if (!items.length) { box.innerHTML = '<div class="empty-sm" style="grid-column:1/-1;">' + emptyMsg + '</div>'; return; }
   box.innerHTML = items.map(it =>
     '<div class="vault-card' + (it.is_default ? ' is-default' : '') + '">' +
-      '<div class="vault-thumb"><img src="' + it.image_data + '" alt="' + esc(it.label || '사인') + '"></div>' +
+      '<div class="vault-thumb"><img src="' + esc(it.image_data) + '" alt="' + esc(it.label || '사인') + '"></div>' +
       '<div class="vault-label">' + esc(it.label || (it.kind === 'stamp' ? '도장' : '사인')) + (it.is_default ? ' <svg class="ico ico-star" aria-hidden="true"><use href="#i-star"/></svg>' : '') + '</div>' +
       '<div class="vault-date">' + fmtLocal(it.created_at) + '</div>' +
       '<div class="vault-acts">' +
@@ -6284,7 +6287,7 @@ async function loadSigVaultPicker() {
   state.pickerItems = items;
   grid.innerHTML = items.map((it, i) =>
     '<div class="mk-item" onclick="pickVaultSig(this,' + i + ')" title="' + esc(it.label || '') + '">' +
-    '<img src="' + it.image_data + '" alt="' + esc(it.label || '사인') + '"></div>').join('');
+    '<img src="' + esc(it.image_data) + '" alt="' + esc(it.label || '사인') + '"></div>').join('');
 }
 
 function pickVaultSig(el, idx) {
@@ -6415,6 +6418,7 @@ function loadSheetJs() {
   if (window.XLSX) return Promise.resolve(window.XLSX);
   return new Promise((resolve, reject) => {
     const s = document.createElement('script');
+    s.integrity = 'sha384-vtjasyidUo0kW94K5MXDXntzOJpQgBKXmE7e2Ga4LG0skTTLeBi97eFAXsqewJjw'; s.crossOrigin = 'anonymous';
     s.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
     s.onload = () => resolve(window.XLSX);
     s.onerror = () => reject(new Error('엑셀 라이브러리를 불러오지 못했습니다. CSV 파일로 올려주세요.'));
@@ -6634,7 +6638,7 @@ async function loadPartyAVault() {
     state.paVaultItems = items;
     grid.innerHTML = items.length ? items.map((it, i) =>
       '<div class="' + (state.paVaultPick === i ? 'on' : '') + '" onclick="state.paVaultPick=' + i + ';this.parentElement.querySelectorAll(\'div\').forEach(x=>x.classList.remove(\'on\'));this.classList.add(\'on\')">' +
-      '<img alt="" src="' + it.image_data + '"></div>').join('')
+      '<img alt="" src="' + esc(it.image_data) + '"></div>').join('')
       : '<div class="empty-sm" style="grid-column:1/-1;">저장한 사인 · 도장이 없습니다. 「사인 · 도장」 메뉴에서 미리 만들 수 있습니다.</div>';
   } catch (e) { grid.innerHTML = '<div class="empty-sm">불러오지 못했습니다.</div>'; }
 }
@@ -10097,7 +10101,7 @@ async function loadNotices() {
         '<span class="post-title">' + esc(n.title) + '</span>' +
         (!n.published ? '<span class="post-cat cat-etc">비공개</span>' : '') +
       '</div>' +
-      '<div class="post-meta">' + (n.author || '관리자') + ' · ' + fmtLocal(n.created_at) + '</div>' +
+      '<div class="post-meta">' + esc(n.author || '관리자') + ' · ' + fmtLocal(n.created_at) + '</div>' +
       '<div class="post-body">' + esc(n.content) + '</div>' +
       (state.isAdmin ? '<div class="post-actions">' +
         '<button class="btn-mini" onclick="openNoticeEditor(\'' + n.id + '\')">수정</button>' +
@@ -10109,6 +10113,12 @@ async function loadNotices() {
 function esc(s) {
   return String(s || '').replace(/[&<>"']/g, c =>
     ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+// onclick="f('…')" 처럼 HTML 속성 안의 JS 문자열에 넣는 값은 esc() 대신 escJs() 를 쓴다.
+// 따옴표 · 역슬래시 · 줄바꿈 · <> & 를 \uXXXX 로 바꾼 뒤 esc() 한다.
+function escJs(s) {
+  return esc(String(s ?? '').replace(/[\\'"\n\r\u2028\u2029<>&]/g,
+    c => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0')));
 }
 
 function openNoticeEditor(id) {
@@ -10185,7 +10195,7 @@ async function loadRequests(badgeOnly) {
         '<span class="post-title">' + esc(r.title) + '</span>' +
         '<span class="post-cat st-' + r.status + '">' + (REQ_ST[r.status] || r.status) + '</span>' +
       '</div>' +
-      '<div class="post-meta">' + (r.author || '-') +
+      '<div class="post-meta">' + esc(r.author || '-') +
         (r.author_org ? ' (' + esc(r.author_org) + ')' : '') + ' · ' + fmtLocal(r.created_at) + '</div>' +
       '<div class="post-body">' + esc(r.content) + '</div>' +
       (r.reply ? '<div class="reply-box"><div class="rl"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> 관리자 답변 · ' + fmtLocal(r.replied_at) +
@@ -10288,8 +10298,8 @@ async function openSendDone(docId) {
       '<span class="signer-num" style="background:' + SIGNER_COLORS[i] + '">' + (i+1) + '</span>' +
       '<div class="signer-link-info"><div class="sl-name">' + esc(s.name) + '</div>' +
       '<div class="sl-phone">' + esc(s.phone) + '</div></div>' +
-      '<button class="btn-copy" onclick="copyDoneMsg(\'' + base + '?s=' + s.sign_token + '\',\'' + esc(s.name) + '\')">복사</button>' +
-      '<button class="btn-kakao-sm" onclick="shareDoneKakao(\'' + base + '?s=' + s.sign_token + '\',\'' + esc(s.name) + '\')">카톡</button>' +
+      '<button class="btn-copy" onclick="copyDoneMsg(\'' + escJs(base + '?s=' + s.sign_token) + '\',\'' + escJs(s.name) + '\')">복사</button>' +
+      '<button class="btn-kakao-sm" onclick="shareDoneKakao(\'' + escJs(base + '?s=' + s.sign_token) + '\',\'' + escJs(s.name) + '\')">카톡</button>' +
     '</div>').join('');
 }
 
@@ -10860,7 +10870,7 @@ async function downloadCertificate(docId) {
 
   const signerRows = (data.signers||[]).map(s => `
     <tr>
-      <td>${s.name}</td><td>${s.phone}</td>
+      <td>${esc(s.name)}</td><td>${esc(s.phone)}</td>
       <td>${s.status==='signed'?'서명 완료':'미서명'}</td>
       <td>${({draw:'직접 서명',typed:'이름 자동입력',upload:'도장/사인 업로드'})[s.sig_method]||'-'}</td>
       <td>${s.consent_agreed?'동의':'-'}</td>
@@ -10870,17 +10880,17 @@ async function downloadCertificate(docId) {
   const auditRows = (data.audit_trail||[]).map(a => `
     <tr>
       <td>${fmt(a.created_at)}</td>
-      <td>${labels[a.action]||a.action}</td>
-      <td>${a.signer_name||'-'}</td>
-      <td>${a.ip_address||'-'}</td>
-      <td>${[a.device_os,a.device_browser].filter(Boolean).join(' / ')||'-'}</td>
+      <td>${labels[a.action]||esc(a.action)}</td>
+      <td>${esc(a.signer_name||'-')}</td>
+      <td>${esc(a.ip_address||'-')}</td>
+      <td>${esc([a.device_os,a.device_browser].filter(Boolean).join(' / ')||'-')}</td>
     </tr>`).join('');
 
   const w = window.open('', '_blank', 'width=900,height=1000');
   if (!w) { showToast('팝업이 차단되었습니다. 팝업 허용 후 다시 시도해주세요.'); return; }
 
   w.document.write(`<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
-<title>감사추적인증서_${d.title}</title>
+<title>감사추적인증서_${esc(d.title)}</title>
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
 <style>
   @page { size:A4; margin:16mm; }
@@ -10912,12 +10922,12 @@ async function downloadCertificate(docId) {
 
 <h2>문서 정보</h2>
 <dl class="kv">
-  <dt>문서명</dt><dd>${d.title}</dd>
-  <dt>문서 ID</dt><dd class="hash">${d.id}</dd>
-  <dt>요청자</dt><dd>${d.requester_name||'-'}</dd>
+  <dt>문서명</dt><dd>${esc(d.title)}</dd>
+  <dt>문서 ID</dt><dd class="hash">${esc(d.id)}</dd>
+  <dt>요청자</dt><dd>${esc(d.requester_name||'-')}</dd>
   <dt>생성 일시</dt><dd>${fmt(d.created_at)}</dd>
   <dt>완료 일시</dt><dd>${d.completed_at?fmt(d.completed_at):'미완료'}</dd>
-  <dt>무결성 해시</dt><dd class="hash">SHA-256: ${d.file_hash||'-'}</dd>
+  <dt>무결성 해시</dt><dd class="hash">SHA-256: ${esc(d.file_hash||'-')}</dd>
 </dl>
 
 <h2>서명자 정보</h2>
@@ -11601,7 +11611,7 @@ async function loadTeam() {
           '<div><span class="role-pill role-' + esc(i.role) + '">' +
             ({admin:'관리자', member:'구성원'}[i.role] || i.role) + '</span></div>' +
           '<div style="text-align:right;">' +
-            '<button class="btn-mini" onclick="copyText(\'' + esc(i.code) + '\')">복사</button> ' +
+            '<button class="btn-mini" onclick="copyText(\'' + escJs(i.code) + '\')">복사</button> ' +
             (canManage ? '<button class="btn-mini" onclick="revokeInvite(\'' + i.id + '\')">취소</button>' : '') +
           '</div></div>').join('') +
         '<div style="height:22px;"></div>'
@@ -11619,7 +11629,7 @@ async function loadTeam() {
             (m.role === 'admin' ? 'member' : 'admin') + '\')">' +
             (m.role === 'admin' ? '구성원으로' : '관리자로') + '</button> ' : '') +
         (canManage && m.role !== 'owner'
-          ? '<button class="btn-mini" onclick="removeMember(\'' + m.user_id + '\',\'' + esc(m.name || '') + '\')">제외</button>' : '') +
+          ? '<button class="btn-mini" onclick="removeMember(\'' + escJs(m.user_id) + '\',\'' + escJs(m.name || '') + '\')">제외</button>' : '') +
       '</div></div>').join('') +
     (!data.seat_available
       ? '<p style="font-size:13px;color:var(--danger);margin-top:14px;">' +
@@ -11989,7 +11999,7 @@ async function loadBilling() {
       '<div style="text-align:right;">' +
         (o.purge_at
           ? '<button class="btn-mini" onclick="reactivateOrg(\'' + o.id + '\')">복구</button>'
-          : '<button class="btn-mini" onclick="terminateOrg(\'' + o.id + '\',\'' + esc(o.name) + '\')">해지</button>') +
+          : '<button class="btn-mini" onclick="terminateOrg(\'' + escJs(o.id) + '\',\'' + escJs(o.name) + '\')">해지</button>') +
       '</div></div>').join('');
 
   loadSettings();
@@ -16519,7 +16529,7 @@ function renderMarkReviewOverlays() {
     else if (s?.status === 'signed' && s.sig_method === 'typed') {
       typedSig = parseTypedSig(s.sig_data, s.name);
       inner = '<img alt="" data-typed="1" src="' + typedSigToPng(typedSig.name, w, h, typedSig.font, typedSig.text) + '">';
-    } else if (s?.status === 'signed' && String(s.sig_data || '').startsWith('data:image')) inner = '<img alt="" data-ko="1" src="' + s.sig_data + '">';
+    } else if (s?.status === 'signed' && String(s.sig_data || '').startsWith('data:image')) inner = '<img alt="" data-ko="1" src="' + esc(s.sig_data) + '">';
     else inner = '<span style="margin:auto;"><svg class="ico" aria-hidden="true"><use href="#i-signature"/></svg></span>';
     el.innerHTML = inner + '<span class="no">' + (i + 1) + '</span>';
     el.querySelectorAll('img[data-ko]').forEach(im => knockoutBg(im.src).then(u => { im.src = u; }));
@@ -17354,7 +17364,7 @@ function populateFieldSignerSelect() {
   const sel = document.getElementById('fieldSignerSelect');
   if (!sel) return;
   sel.innerHTML = state.signers.map((s,i) =>
-    '<option value="'+i+'" style="color:'+SIGNER_COLORS[i]+'">' + (s.name || SIGNER_LABELS[i]) + '</option>'
+    '<option value="'+i+'" style="color:'+SIGNER_COLORS[i]+'">' + esc(s.name || SIGNER_LABELS[i]) + '</option>'
   ).join('');
 }
 
@@ -17435,10 +17445,18 @@ const CONV_LIB = {
   h2c: 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'
 };
 const CONV_MAX_PAGES = 80;
+// 나중에 불러오는 외부 스크립트의 integrity(SRI) — npm 원본 파일과 대조한 값(2026-12-09)
+const SRI = {
+  'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js': 'sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG',
+  'https://cdn.jsdelivr.net/npm/docx-preview@0.4.1/dist/docx-preview.min.js': 'sha384-DifWB1GSGsQgwTegPEbGdEMnGZpmfhUsx9A3WuHv+rfQVCFXMhawW/v4AZcP1FzL',
+  'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js': 'sha384-ZZ1pncU3bQe8y31yfZdMFdSpttDoPmOZg2wguVK9almUodir1PghgT0eY7Mrty8H',
+  'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js': 'sha384-vtjasyidUo0kW94K5MXDXntzOJpQgBKXmE7e2Ga4LG0skTTLeBi97eFAXsqewJjw'
+};
 function loadScriptOnce(src) {
   window._loadedScripts = window._loadedScripts || {};
   return window._loadedScripts[src] ??= new Promise((res, rej) => {
     const el = document.createElement('script');
+    if (SRI[src]) { el.integrity = SRI[src]; el.crossOrigin = 'anonymous'; }
     el.src = src; el.async = true;
     el.onload = () => res(); el.onerror = () => { delete window._loadedScripts[src]; rej(new Error('LIB_LOAD_FAILED')); };
     document.head.appendChild(el);
@@ -20604,10 +20622,11 @@ async function handleRoute() {
   }
 
   // 서명 화면에서 카카오 · 구글로 간편 가입하고 돌아온 경우 — 그 서명 화면으로 되돌린다
-  const sret = takeSignerReturn();
-  if (sret) { await finishSignerLogin(sret); return; }
-
+  // 주소에 다른 서명 링크(?s=)가 있으면 그 링크가 먼저다 (남아 있던 되돌림 기록은 버린다)
   const qToken = qs.get('s');
+  const sret = takeSignerReturn();
+  if (sret && (!qToken || qToken === sret)) { await finishSignerLogin(sret); return; }
+
   if (qToken) { await openSignByToken(qToken); return; }
 
   // 서명 화면 안내에서 들어온 방문 (?from=sign) — 가입 경로를 미리 골라 두기 위해 기억한다

@@ -12,17 +12,16 @@ const CORS = {
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 
-/** 프록시 체인을 거친 실제 클라이언트 IP 추출 */
+/** 감사 기록에 남길 접속 IP
+ *  1) cf-connecting-ip  2) 없으면 x-forwarded-for 의 마지막 칸  3) 둘 다 없으면 "unknown".
+ *  IP 모양이 아니면 버린다. */
+const IP_RE = /^[0-9a-fA-F:.]{2,45}$/;
 function getClientIp(req: Request): string {
-  const fwd = req.headers.get("x-forwarded-for");
-  if (fwd) {
-    // 가장 앞쪽이 원본 클라이언트
-    const first = fwd.split(",")[0]?.trim();
-    if (first) return first;
-  }
-  return req.headers.get("cf-connecting-ip")
-      ?? req.headers.get("x-real-ip")
-      ?? "unknown";
+  const cf = req.headers.get("cf-connecting-ip")?.trim();
+  if (cf && IP_RE.test(cf)) return cf;
+  const last = (req.headers.get("x-forwarded-for") ?? "").split(",").pop()?.trim();
+  if (last && IP_RE.test(last)) return last;
+  return "unknown";
 }
 
 /** User-Agent 파싱 */

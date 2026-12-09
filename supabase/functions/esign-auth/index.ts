@@ -36,10 +36,15 @@ Deno.serve(async (req: Request) => {
 
     // 아이디로 입력한 경우 이메일로 변환
     if (!raw.includes("@")) {
+      // 아이디는 영문 · 숫자 · . _ - 만 받는다. 대소문자만 무시하고 글자 그대로 찾는다(_ 는 \_ 로).
+      if (!/^[A-Za-z0-9._-]{1,64}$/.test(raw)) {
+        return json({ ok: false, error: "INVALID_CREDENTIALS" }, 401);
+      }
+      const pattern = raw.replace(/_/g, "\\_");
       const admin = createClient(SB_URL, SERVICE, { auth: { persistSession: false } });
       const { data: prof } = await admin
         .schema("esign").from("profiles")
-        .select("email").ilike("username", raw).maybeSingle();
+        .select("email").ilike("username", pattern).maybeSingle();
 
       if (!prof?.email) {
         // 존재 여부를 구분해 알려주지 않음 (계정 탐색 방지)
