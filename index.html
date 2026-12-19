@@ -4778,7 +4778,7 @@ async function routeByProfile() {
 // ============================================================
 const SB_FN_ADMIN = SB_URL + '/functions/v1/esign-admin';
 const APP_URL = shareBase();
-const BUILD = '2026-12-09.1';   // 배포 확인용. 화면 하단과 콘솔에 표시된다.
+const BUILD = '2026-12-19.1';   // 배포 확인용. 화면 하단과 콘솔에 표시된다.
 
 
 // ============================================================
@@ -12221,6 +12221,7 @@ async function doLogin() {
 }
 
 async function doLogout() {
+  draftOp('readwrite', st => st.delete(ITM_KEY)).catch(() => {});
   clearCreateDraft(); clearBulkDraft();   // 같은 기기를 다른 사람이 쓸 수 있으니 작성 중 내용은 지운다
   await sb.auth.signOut();
   state.user = null; state.session = null; state.documents = [];
@@ -12261,6 +12262,7 @@ async function loadDocuments() {
   await loadDocLabels();
   await loadMarksPending();
   renderDocList();
+  itmOpenIncoming();   // 인투마케팅 어드민에서 넘겨받은 계약서 (로그인 전에 받았으면 여기서 열린다)
 }
 
 function goCreate(opt = {}) {
@@ -17892,7 +17894,8 @@ async function applyCopiedSetup(snap) {
   const old = await loadCreateDraft();
   if (old && (old.fileName || (old.title || '').trim()) &&
       !confirm('작성하던 서명 요청이 있습니다.\n「' + (old.title || old.fileName || '제목 없음') + '」 · ' + fmtDraftAt(old.at) + ' 저장\n\n' +
-               '복사해서 새로 작성하면 작성하던 내용은 지워집니다.\n\n[확인] 복사해서 새로 작성\n[취소] 그만두기')) return false;
+               (snap.from === 'itm' ? '어드민에서 가져온 계약서로 새로 작성하면 작성하던 내용은 지워집니다.\n\n[확인] 가져온 계약서로 새로 작성\n[취소] 그만두기'
+                 : '복사해서 새로 작성하면 작성하던 내용은 지워집니다.\n\n[확인] 복사해서 새로 작성\n[취소] 그만두기'))) return false;
   clearCreateDraft();
   goCreate({ fresh: true });
   state.currentPdfData = null; state.currentPdfHash = null;
@@ -17902,7 +17905,7 @@ async function applyCopiedSetup(snap) {
   if (!state.currentPdfData) { showToast('문서 파일을 열지 못했습니다. 파일을 직접 올려 주세요.'); return false; }
   if (snap.convertedFrom) state.convertedFrom = snap.convertedFrom;
 
-  state.signers = (snap.signers || []).slice(0, 5).map(s => ({ name: '', phone: '', lang: 'ko', allowMarks: !!s.allowMarks, prev: s.prev || null }));
+  state.signers = (snap.signers || []).slice(0, 5).map(s => ({ name: s.name || '', phone: s.phone ? fmtPhone(s.phone) : '', lang: 'ko', allowMarks: !!s.allowMarks, prev: s.prev || null }));
   while (state.signers.length < 2) state.signers.push({ name: '', phone: '' });
   const t = document.getElementById('docTitle'); if (t) t.value = snap.title || '';
   state.cardPrefs = normCardPrefs(snap.cardPrefs);
@@ -17924,14 +17927,93 @@ async function applyCopiedSetup(snap) {
   document.getElementById('copyBar')?.remove();
   const card = document.querySelector('#createPage .create-container');
   if (card) card.insertAdjacentHTML('afterbegin', '<div class="draft-bar copy-bar" id="copyBar"><span><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg> ' +
+    (snap.from === 'itm' ? '인투마케팅 어드민에서 「' + esc(snap.title || '') + '」를 가져왔습니다' + (parts ? ' — ' + parts + '를 자리에 맞춰 놓았습니다' : '') + '.<br>' +
+    '<b>서명자 이름 · 휴대전화와 제목을 확인</b>한 뒤 「다음 단계」로 가세요. 3단계에서 칸 위치를 확인하고 「서명 요청 보내기」를 눌러야 알림톡이 나갑니다.' :
     '「' + esc(snap.srcTitle || snap.title || '') + '」 문서를 복사했습니다' + (parts ? ' — ' + parts + '가 같은 자리에 그대로 들어 있습니다' : '') + '.<br>' +
     '<b>서명자 이름 · 휴대전화만 새로 넣고</b> 문서 제목을 확인한 뒤 「다음 단계」로 가세요. 3단계에서 칸 위치를 한 번 더 확인할 수 있습니다. ' +
-    '접근 암호 · 예약 발송은 새로 정합니다.' +
+    '접근 암호 · 예약 발송은 새로 정합니다.') +
     (snap.partial ? '<br><b style="color:#b45309;">기입 항목을 불러오지 못했습니다. 3단계에서 확인해 주세요.</b>' : '') + '</span>' +
     '<span class="db-acts"><button type="button" onclick="if(confirm(\'복사한 내용을 지우고 새로 작성할까요?\')){clearCreateDraft();goCreate({fresh:true});}">새로 작성</button></span>' + DRAFT_X + '</div>');
   scheduleDraftSave();
   setTimeout(() => document.querySelector('#signerList input')?.focus(), 60);
   return true;
+}
+
+// ===== 인투마케팅 어드민에서 계약서 넘겨받기 =====
+// 어드민의 「인투오피스로 보내기」가 이 사이트를 새 탭(?from=itm)으로 열면, 두 창이 직접(postMessage) 파일을 주고받는다.
+// - 아래 주소에서 · 이 탭을 연 바로 그 창에서 온 것만 받는다. 파일 · 서명자는 주소줄이나 서버에 남지 않는다.
+// - 로그인 전이면 이 브라우저에만 잠깐(30분) 두었다가 로그인 뒤에 연다. 열면 바로 지운다.
+// - 작성 화면을 채우기만 한다. 보내기는 사람이 확인하고 누른다.
+const ITM_ORIGINS = ['https://intomarketing.co.kr'];
+const ITM_KEY = 'incoming:itm', ITM_TTL = 30 * 60000;
+const itmStr = (v, n) => String(v ?? '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n);
+// 넘어온 값은 아는 모양만 골라 담는다
+function itmClean(d) {
+  const buf = d?.pdf;
+  if (!(buf instanceof ArrayBuffer) || buf.byteLength < 100 || buf.byteLength > 10 * 1024 * 1024) return null;
+  if (String.fromCharCode(...new Uint8Array(buf, 0, 5)) !== '%PDF-') return null;
+  const signers = (Array.isArray(d.signers) ? d.signers : []).slice(0, 5).map(x => ({ name: itmStr(x?.name, 20), phone: itmStr(x?.phone, 20) }));
+  const r01 = r => { const q = cpRatio(r || {}); return q.x >= 0 && q.y >= 0 && q.w > 0 && q.h > 0 && q.x + q.w <= 1.001 && q.y + q.h <= 1.001 ? q : null; };
+  const fields = [];
+  (Array.isArray(d.fields) ? d.fields : []).slice(0, 60).forEach(f => {
+    const r = r01(f?._r), i = Number(f?.signerIdx) || 0;
+    if (!r || i < 0 || i >= Math.max(2, signers.length)) return;
+    const b = { id: 'field_' + (fields.length + 1), type: f.type, page: Math.max(1, Math.floor(+f.page || 1)), signerIdx: i, label: '', _r: r };
+    if (f.type === 'signature' || f.type === 'date') { fields.push(b); return; }
+    const k = INPUT_KINDS[f.kind];
+    if (f.type !== 'input' || !k) return;
+    Object.assign(b, { kind: f.kind, label: itmStr(f.label, 40) || k.label, purpose: '', mode: INPUT_MODES[f.mode] ? f.mode : k.mode,
+      required: f.required !== false, maxLen: Math.min(+f.maxLen || k.max, k.max) });
+    if (f.kind === 'choice') {
+      b.multi = !!f.multi;
+      b.opts = (Array.isArray(f.opts) ? f.opts : []).map(p => { const q = r01(p); return q && { label: itmStr(p.label, 60), ...q, ...(p.must === true ? { must: true } : {}) }; }).filter(Boolean);
+      if (!b.opts.length) return;
+    }
+    fields.push(b);
+  });
+  const name = (itmStr(d.fileName, 120).replace(/[\\/:*?"<>|]/g, '') || '계약서').replace(/\.pdf$/i, '') + '.pdf';
+  return { at: Date.now(), title: itmStr(d.title, 100), fileName: name, pdf: buf, signers, fields };
+}
+function itmListen() {
+  if (new URLSearchParams(location.search).get('from') !== 'itm' || !window.opener) return;
+  const from = window.opener;
+  const say = m => ITM_ORIGINS.forEach(o => { try { from.postMessage(m, o); } catch (e) {} });   // 받는 주소를 못박는다
+  let n = 0;
+  const t = setInterval(() => { if (++n > 60) stop(); else say({ type: 'itm-ready' }); }, 500);
+  const stop = () => { clearInterval(t); window.removeEventListener('message', on); };
+  async function on(e) {
+    if (!ITM_ORIGINS.includes(e.origin) || e.source !== from || e.data?.type !== 'itm-contract') return;
+    stop();
+    const rec = itmClean(e.data);
+    if (!rec) { say({ type: 'itm-bad', why: '파일 모양이 맞지 않습니다.' }); return; }
+    try { await draftOp('readwrite', st => st.put(rec, ITM_KEY)); }
+    catch (err) { say({ type: 'itm-bad', why: '이 브라우저에 잠깐 저장할 수 없습니다 (시크릿 창이면 일반 창에서 열어 주세요).' }); return; }
+    say({ type: 'itm-got' });
+    if (state.session && document.getElementById('dashPage')?.classList.contains('active')) itmOpenIncoming();
+    else if (!await hasSession()) { showPage('loginPage'); showToast('로그인하면 인투마케팅에서 가져온 계약서가 열립니다.', true); }
+  }
+  window.addEventListener('message', on);
+  say({ type: 'itm-ready' });
+  // 새로고침해도 다시 기다리지 않게 주소를 정리한다
+  try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
+}
+let itmBusy = false;
+async function itmOpenIncoming() {
+  if (itmBusy || !state.session) return;
+  itmBusy = true;
+  try {
+    const rec = await draftOp('readonly', st => st.get(ITM_KEY));
+    if (!rec) return;
+    await draftOp('readwrite', st => st.delete(ITM_KEY));
+    if (Date.now() - rec.at > ITM_TTL) return;
+    const ok = await applyCopiedSetup({
+      from: 'itm', title: rec.title, srcTitle: rec.title, file: new File([rec.pdf], rec.fileName, { type: 'application/pdf' }), fileType: 'pdf',
+      signers: rec.signers, fields: rec.fields, fieldIdCounter: rec.fields.length,
+      reqMode: rec.fields.some(f => f.type === 'input') ? 'fill' : 'sign', labels: [], afterNote: null
+    });
+    showToast(ok ? '계약서를 가져왔습니다. 서명자를 확인해 주세요.' : '가져오지 않았습니다. 필요하면 어드민에서 다시 보내 주세요.', ok);
+  } catch (e) { console.warn('itm', e); }
+  finally { itmBusy = false; }
 }
 
 // 문서 메뉴 · 불러오기 창에서
@@ -20557,6 +20639,7 @@ function init() {
   });
   // 길 찾기가 실패하거나 오래 걸리면 로딩 화면에 갇히지 않게 소개 페이지로
   const bootFallback = () => { if (document.getElementById('bootPage')?.classList.contains('active')) showPage('landingPage'); };
+  itmListen();   // handleRoute 가 주소를 정리하기 전에
   handleRoute().catch(e => { console.error('route', e); bootFallback(); });
   setTimeout(bootFallback, 10000);
   window.addEventListener('hashchange', handleRoute);
