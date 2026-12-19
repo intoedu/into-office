@@ -4778,7 +4778,7 @@ async function routeByProfile() {
 // ============================================================
 const SB_FN_ADMIN = SB_URL + '/functions/v1/esign-admin';
 const APP_URL = shareBase();
-const BUILD = '2026-12-19.1';   // 배포 확인용. 화면 하단과 콘솔에 표시된다.
+const BUILD = '2026-12-19.2';   // 배포 확인용. 화면 하단과 콘솔에 표시된다.
 
 
 // ============================================================
@@ -16775,8 +16775,12 @@ async function saveLabelEditor() {
 }
 
 // ===== CREATE DOCUMENT =====
+// 요청자 이름 — 기본은 인투유학. 인투마케팅 어드민에서 넘어온 계약서(와 그 문서를 복사한 것)만 인투마케팅으로 나간다
+const REQ_DEFAULT = '인투유학', REQ_ITM = '인투마케팅';
+const reqName = v => v === REQ_ITM ? REQ_ITM : '';   // 정해 둔 이름만
 function resetCreate() {
   leaveBulkEditor();
+  state.requester = '';
   state.dlChoice.create = '1w';
   renderDeadlineChips('create');
   state.currentPdf = null;
@@ -17637,6 +17641,7 @@ function createDraftMeta() {
     fileName: state.uploadedFile?.name || '', fileMime: state.uploadedFile?.type || '', fileType: state.uploadedFileType || '',
     fileHash: state.currentPdfHash || '', convertedFrom: state.convertedFrom || null,
     signers: state.signers, title: document.getElementById('docTitle')?.value || '',
+    requester: state.requester || '',
     reqMode: state.reqMode || 'sign', fields, fieldIdCounter: state.fieldIdCounter || 0,
     cardPrefs: normCardPrefs(state.cardPrefs),
     dl: state.dlChoice?.create || '1w',
@@ -17693,6 +17698,7 @@ async function restoreCreateDraft(d) {
   }
   state.signers = (d.signers && d.signers.length >= 2) ? d.signers : state.signers;
   const t = document.getElementById('docTitle'); if (t) t.value = d.title || '';
+  state.requester = reqName(d.requester);
   state.cardPrefs = normCardPrefs(d.cardPrefs);
   if (d.reqMode === 'fill') setReqMode('fill');
   state.fields = (d.fields || []).map(f => ({ ...f }));
@@ -17861,6 +17867,7 @@ async function docSetupSnapshot(docId) {
   return {
     srcTitle: d.title || doc.title || '',
     title: d.title || doc.title || '',
+    requester: d.requester_name || doc.requester_name || '',
     file: new File([blob], fname, { type: blob.type || '' }), fileType: ext,
     signers: sgs.map((s, i) => ({
       prev: { name: String(s.name || '').trim(), phone: s.phone || '', lang: per[i]?.[0]?.lang || 'ko' },
@@ -17878,7 +17885,7 @@ async function docSetupSnapshot(docId) {
 function setupFromCurrent(srcTitle) {
   const m = createDraftMeta();
   return {
-    srcTitle, title: m.title, file: state.uploadedFile, fileType: m.fileType, convertedFrom: m.convertedFrom,
+    srcTitle, title: m.title, requester: m.requester, file: state.uploadedFile, fileType: m.fileType, convertedFrom: m.convertedFrom,
     signers: state.signers.map(s => ({
       prev: String(s.name || '').trim() ? { name: String(s.name).trim(), phone: s.phone || '', lang: s.lang || 'ko' } : null,
       allowMarks: !!s.allowMarks
@@ -17908,6 +17915,7 @@ async function applyCopiedSetup(snap) {
   state.signers = (snap.signers || []).slice(0, 5).map(s => ({ name: s.name || '', phone: s.phone ? fmtPhone(s.phone) : '', lang: 'ko', allowMarks: !!s.allowMarks, prev: s.prev || null }));
   while (state.signers.length < 2) state.signers.push({ name: '', phone: '' });
   const t = document.getElementById('docTitle'); if (t) t.value = snap.title || '';
+  state.requester = reqName(snap.requester);
   state.cardPrefs = normCardPrefs(snap.cardPrefs);
   if (snap.reqMode === 'fill') setReqMode('fill');
   state.fields = JSON.parse(JSON.stringify(snap.fields || [])).filter(f => (f.signerIdx || 0) < state.signers.length);
@@ -17927,7 +17935,7 @@ async function applyCopiedSetup(snap) {
   document.getElementById('copyBar')?.remove();
   const card = document.querySelector('#createPage .create-container');
   if (card) card.insertAdjacentHTML('afterbegin', '<div class="draft-bar copy-bar" id="copyBar"><span><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg> ' +
-    (snap.from === 'itm' ? '인투마케팅 어드민에서 「' + esc(snap.title || '') + '」를 가져왔습니다' + (parts ? ' — ' + parts + '를 자리에 맞춰 놓았습니다' : '') + '.<br>' +
+    (snap.from === 'itm' ? '인투마케팅 어드민에서 「' + esc(snap.title || '') + '」를 가져왔습니다' + (parts ? ' — ' + parts + '를 자리에 맞춰 놓았습니다' : '') + '. 요청자 이름은 「' + REQ_ITM + '」으로 나갑니다.<br>' +
     '<b>서명자 이름 · 휴대전화와 제목을 확인</b>한 뒤 「다음 단계」로 가세요. 3단계에서 칸 위치를 확인하고 「서명 요청 보내기」를 눌러야 알림톡이 나갑니다.' :
     '「' + esc(snap.srcTitle || snap.title || '') + '」 문서를 복사했습니다' + (parts ? ' — ' + parts + '가 같은 자리에 그대로 들어 있습니다' : '') + '.<br>' +
     '<b>서명자 이름 · 휴대전화만 새로 넣고</b> 문서 제목을 확인한 뒤 「다음 단계」로 가세요. 3단계에서 칸 위치를 한 번 더 확인할 수 있습니다. ' +
@@ -18007,7 +18015,7 @@ async function itmOpenIncoming() {
     await draftOp('readwrite', st => st.delete(ITM_KEY));
     if (Date.now() - rec.at > ITM_TTL) return;
     const ok = await applyCopiedSetup({
-      from: 'itm', title: rec.title, srcTitle: rec.title, file: new File([rec.pdf], rec.fileName, { type: 'application/pdf' }), fileType: 'pdf',
+      from: 'itm', requester: REQ_ITM, title: rec.title, srcTitle: rec.title, file: new File([rec.pdf], rec.fileName, { type: 'application/pdf' }), fileType: 'pdf',
       signers: rec.signers, fields: rec.fields, fieldIdCounter: rec.fields.length,
       reqMode: rec.fields.some(f => f.type === 'input') ? 'fill' : 'sign', labels: [], afterNote: null
     });
@@ -19739,7 +19747,7 @@ async function createDocument() {
     // 3) 문서 생성 RPC
     const { data, error } = await sb.rpc('esign_create_document', {
       p_title: title,
-      p_requester_name: '인투유학',
+      p_requester_name: state.requester || REQ_DEFAULT,   // 알림톡 · 서명 화면의 「요청자」
       p_file_path: filePath,
       p_file_name: state.uploadedFile?.name || null,
       p_file_type: state.uploadedFileType || null,
@@ -19788,7 +19796,7 @@ async function createDocument() {
     const first = data.signers[0];
     document.getElementById('shareDocName').textContent = title;
     document.getElementById('shareRequester').textContent =
-      state.org?.org?.name || state.profile?.biz_name || state.profile?.name || '-';
+      state.requester || state.org?.org?.name || state.profile?.biz_name || state.profile?.name || '-';
     // 알림톡과 같은 형식: · 이름 님 (끝자리 1234)
     document.getElementById('shareSignerInfo').innerHTML =
       data.signers.map(s => '· ' + esc(s.name) + ' 님 (끝자리 ' + esc(String(s.phone || '').replace(/[^0-9]/g, '').slice(-4)) + ')').join('<br>');
