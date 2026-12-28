@@ -1018,7 +1018,7 @@ html[data-theme="white"] .btn-theme { color:var(--text-secondary); border-color:
 
 /* Signature pad */
 .sig-pad-wrapper { border:1.5px solid var(--border); border-radius:8px; background:#fafbfc; overflow:hidden; }
-.sig-pad-wrapper canvas { display:block; width:100%; height:200px; }
+.sig-pad-wrapper canvas { display:block; width:100%; height:200px; touch-action:none; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
 .sig-pad-actions { display:flex; justify-content:flex-end; padding:8px; border-top:1px solid var(--border); }
 
 /* Toast */
@@ -4778,7 +4778,7 @@ async function routeByProfile() {
 // ============================================================
 const SB_FN_ADMIN = SB_URL + '/functions/v1/esign-admin';
 const APP_URL = shareBase();
-const BUILD = '2026-12-19.2';   // 배포 확인용. 화면 하단과 콘솔에 표시된다.
+const BUILD = '2026-12-28.1';   // 배포 확인용. 화면 하단과 콘솔에 표시된다.
 
 
 // ============================================================
@@ -12411,14 +12411,14 @@ const SL = {
     mk_save_fail: '추가한 내용을 저장하지 못했습니다: ',
     consent_first: '아래 「전자서명 동의」에 체크하면 바로 서명할 수 있습니다.',
     undo_btn: '서명 되돌리고 고치기',
-    undo_note: '빠뜨린 것이 있으면 되돌려 고친 뒤 다시 서명할 수 있습니다. <b>서명 후 30분 안</b>, 다른 분이 모두 서명하기 전까지만 가능하며 입력한 내용 · 추가한 항목은 그대로 남습니다.',
-    undo_confirm: '서명을 되돌릴까요?\n입력한 내용과 추가한 항목은 그대로 남고, 고친 뒤 다시 서명하면 됩니다.',
+    undo_note: '빠뜨린 것이 있으면 되돌려 고친 뒤 다시 서명할 수 있습니다. <b>서명 기한 안</b>에 가능하며, 모두 서명해 완료된 문서는 <b>완료 후 24시간</b>까지 됩니다. 입력한 내용 · 추가한 항목은 그대로 남습니다.',
+    undo_confirm: '서명을 되돌릴까요?\n입력한 내용과 추가한 항목은 그대로 남습니다.\n\n고친 뒤 반드시 다시 서명해야 하며, 그때까지 문서는 완료되지 않은 상태가 됩니다.',
     undo_ok: '서명을 되돌렸습니다. 고친 뒤 다시 서명해 주세요.',
-    undo_err_UNDO_TIME_PASSED: '서명한 지 30분이 지나 되돌릴 수 없습니다.',
+    undo_err_UNDO_TIME_PASSED: '완료된 지 24시간이 지나 되돌릴 수 없습니다. 보낸 곳에 재요청을 부탁해 주세요.',
     undo_err_DOC_COMPLETE: '모든 서명이 끝난 문서는 되돌릴 수 없습니다.',
     undo_err_DEADLINE_PASSED: '서명 기한이 지나 되돌릴 수 없습니다.',
     undo_err_default: '서명을 되돌리지 못했습니다.',
-    final_confirm: '이 서명으로 문서가 최종 완료되며, 완료 후에는 되돌릴 수 없습니다.\n\n빠뜨린 내용은 없나요?\n[확인] 서명 완료   [취소] 돌아가서 고치기',
+    final_confirm: '이 서명으로 모든 서명이 끝나 문서가 완료됩니다.\n\n빠뜨린 내용은 없나요?\n[확인] 서명 완료   [취소] 돌아가서 고치기',
     rr_title: '요청자가 다시 요청했습니다',
     rr_hint: '아래 내용을 확인해 고친 뒤 다시 서명해 주세요. 전에 입력한 내용과 추가한 항목은 그대로 남아 있습니다.',
     sa_title: '다음부터 자동으로 채우기',
@@ -12509,7 +12509,7 @@ const SL = {
     pvs_edit: '수정하기',
     pvs_submit: '이대로 서명 제출',
     pvs_note: '내 서명과 입력한 내용이 이렇게 들어갑니다. 고칠 곳이 있으면 <b>「수정하기」</b>를 눌러 돌아가세요.',
-    pvs_last: '마지막 서명자입니다. 제출하면 <b>모든 서명이 끝나 문서가 완료되고 되돌릴 수 없습니다.</b> 고칠 곳이 있으면 「수정하기」를 누르세요.',
+    pvs_last: '마지막 서명자입니다. 제출하면 <b>모든 서명이 끝나 문서가 완료됩니다.</b> 고칠 곳이 있으면 「수정하기」를 누르세요.',
     pvs_mine: '내가 서명한 문서',
     pvs_mine_btn: '내가 서명한 문서 보기',
     mk_tapnote: '문서의 <b>빈 칸을 누르면</b> 그 칸에 바로 쓸 수 있습니다. <b>□</b>를 누르면 체크, <b>(인) · 서명 칸</b>을 누르면 서명합니다.',
@@ -12671,14 +12671,14 @@ const SL = {
     mk_save_fail: 'Could not save the items you added: ',
     consent_first: 'Check the e-signature consent below, then you can sign right away.',
     undo_btn: 'Undo signature and edit',
-    undo_note: 'If you missed something, you can undo, edit and sign again — <b>within 30 minutes of signing</b> and before everyone else has signed. Your entries and added items are kept.',
-    undo_confirm: 'Undo your signature?\nYour entries and added items are kept. Edit them and sign again.',
+    undo_note: 'If you missed something, you can undo, edit and sign again <b>until the signing deadline</b>. Once everyone has signed, this is possible for <b>24 hours after completion</b>. Your entries and added items are kept.',
+    undo_confirm: 'Undo your signature?\nYour entries and added items are kept.\n\nYou must sign again after editing. Until then, the document is not complete.',
     undo_ok: 'Your signature has been undone. Please edit and sign again.',
-    undo_err_UNDO_TIME_PASSED: 'More than 30 minutes have passed since you signed, so it cannot be undone.',
+    undo_err_UNDO_TIME_PASSED: 'More than 24 hours have passed since the document was completed, so it cannot be undone. Please ask the sender to request your signature again.',
     undo_err_DOC_COMPLETE: 'A document signed by everyone cannot be undone.',
     undo_err_DEADLINE_PASSED: 'The signing deadline has passed, so it cannot be undone.',
     undo_err_default: 'Could not undo your signature.',
-    final_confirm: 'Your signature will complete this document, and it cannot be undone afterwards.\n\nHave you checked everything?\n[OK] Finish signing   [Cancel] Go back and edit',
+    final_confirm: 'Your signature will complete this document.\n\nHave you checked everything?\n[OK] Finish signing   [Cancel] Go back and edit',
     rr_title: 'The requester has asked you again',
     rr_hint: 'Please check the note below, make the changes and sign again. Your previous entries and added items are kept.',
     sa_title: 'Fill in automatically next time',
@@ -12769,7 +12769,7 @@ const SL = {
     pvs_edit: 'Edit',
     pvs_submit: 'Submit signature',
     pvs_note: 'This is how your signature and entries will appear. To change anything, tap <b>「Edit」</b> to go back.',
-    pvs_last: 'You are the last signer. Once submitted, <b>the document is completed and cannot be undone.</b> Tap 「Edit」 to change anything.',
+    pvs_last: 'You are the last signer. Once submitted, <b>the document is completed.</b> Tap 「Edit」 to change anything.',
     pvs_mine: 'Document I signed',
     pvs_mine_btn: 'View the document I signed',
     mk_tapnote: '<b>Tap an empty cell</b> on the document to write in it right away. Tap a <b>□</b> to check it, or a <b>signature spot</b> to sign.',
@@ -12930,14 +12930,14 @@ const SL = {
     mk_save_fail: '无法保存添加的内容：',
     consent_first: '请先勾选下方的电子签名同意，即可立即签名。',
     undo_btn: '撤回签名并修改',
-    undo_note: '如有遗漏，可撤回签名、修改后重新签名。<b>仅限签名后30分钟内</b>，且在其他人全部签名之前。已填写和添加的内容将保留。',
-    undo_confirm: '要撤回签名吗？\n已填写和添加的内容将保留，修改后重新签名即可。',
+    undo_note: '如有遗漏，可在<b>签名期限内</b>撤回签名、修改后重新签名。所有人签完后，<b>完成后24小时内</b>仍可修改。已填写和添加的内容将保留。',
+    undo_confirm: '要撤回签名吗？\n已填写和添加的内容将保留。\n\n修改后必须重新签名，在此之前文件处于未完成状态。',
     undo_ok: '已撤回签名。请修改后重新签名。',
-    undo_err_UNDO_TIME_PASSED: '签名已超过30分钟，无法撤回。',
+    undo_err_UNDO_TIME_PASSED: '文件完成已超过24小时，无法撤回。请联系发送方重新发起签名请求。',
     undo_err_DOC_COMPLETE: '所有人已签名完成的文件无法撤回。',
     undo_err_DEADLINE_PASSED: '已过签名期限，无法撤回。',
     undo_err_default: '无法撤回签名。',
-    final_confirm: '您的签名将使本文件最终完成，完成后无法撤回。\n\n确认没有遗漏吗？\n[确定] 完成签名   [取消] 返回修改',
+    final_confirm: '您的签名将使本文件最终完成。\n\n确认没有遗漏吗？\n[确定] 完成签名   [取消] 返回修改',
     rr_title: '请求方再次请求',
     rr_hint: '请确认以下内容，修改后重新签名。之前填写和添加的内容均已保留。',
     sa_title: '下次自动填写',
@@ -13028,7 +13028,7 @@ const SL = {
     pvs_edit: '修改',
     pvs_submit: '确认提交签名',
     pvs_note: '您的签名和填写内容将如此显示。如需修改，请点击<b>「修改」</b>返回。',
-    pvs_last: '您是最后一位签名人。提交后<b>文件即完成，无法撤销。</b>如需修改，请点击「修改」。',
+    pvs_last: '您是最后一位签名人。提交后<b>文件即完成。</b>如需修改，请点击「修改」。',
     pvs_mine: '我签署的文件',
     pvs_mine_btn: '查看我签署的文件',
     mk_tapnote: '<b>点击文件中的空白栏</b>即可直接填写。点击 <b>□</b> 即可勾选，点击<b>签名处</b>即可签名。',
@@ -13189,14 +13189,14 @@ const SL = {
     mk_save_fail: '追加した内容を保存できませんでした：',
     consent_first: '下の電子署名の同意にチェックすると、すぐに署名できます。',
     undo_btn: '署名を取り消して修正',
-    undo_note: '記入漏れがあれば、取り消して修正し、もう一度署名できます。<b>署名後30分以内</b>、ほかの方が全員署名する前のみ可能です。入力内容・追加項目はそのまま残ります。',
-    undo_confirm: '署名を取り消しますか？\n入力内容と追加項目はそのまま残ります。修正してもう一度署名してください。',
+    undo_note: '記入漏れがあれば、<b>署名期限内</b>なら取り消して修正し、もう一度署名できます。全員の署名が完了した文書は<b>完了後24時間以内</b>まで可能です。入力内容・追加項目はそのまま残ります。',
+    undo_confirm: '署名を取り消しますか？\n入力内容と追加項目はそのまま残ります。\n\n修正後、必ずもう一度署名してください。それまで文書は未完了の状態になります。',
     undo_ok: '署名を取り消しました。修正して、もう一度署名してください。',
-    undo_err_UNDO_TIME_PASSED: '署名から30分が過ぎたため取り消せません。',
+    undo_err_UNDO_TIME_PASSED: '完了から24時間が過ぎたため取り消せません。送信元に再依頼をお願いしてください。',
     undo_err_DOC_COMPLETE: '全員の署名が完了した文書は取り消せません。',
     undo_err_DEADLINE_PASSED: '署名期限が過ぎたため取り消せません。',
     undo_err_default: '署名を取り消せませんでした。',
-    final_confirm: 'この署名で文書が最終的に完了し、完了後は取り消せません。\n\n記入漏れはありませんか？\n[OK] 署名を完了   [キャンセル] 戻って修正',
+    final_confirm: 'この署名で文書が完了します。\n\n記入漏れはありませんか？\n[OK] 署名を完了   [キャンセル] 戻って修正',
     rr_title: '依頼者から再依頼がありました',
     rr_hint: '下記の内容を確認して修正し、もう一度署名してください。以前の入力内容と追加項目はそのまま残っています。',
     sa_title: '次回から自動入力',
@@ -13287,7 +13287,7 @@ const SL = {
     pvs_edit: '修正する',
     pvs_submit: 'この内容で署名を提出',
     pvs_note: '署名と入力内容はこのように入ります。直す所があれば<b>「修正する」</b>で戻ってください。',
-    pvs_last: '最後の署名者です。提出すると<b>文書が完了し、元に戻せません。</b>直す所があれば「修正する」を押してください。',
+    pvs_last: '最後の署名者です。提出すると<b>文書が完了します。</b>直す所があれば「修正する」を押してください。',
     pvs_mine: '署名した文書',
     pvs_mine_btn: '署名した文書を見る',
     mk_tapnote: '文書の<b>空欄を押す</b>と、その欄にすぐ書き込めます。<b>□</b> を押すとチェック、<b>(印)・署名欄</b>を押すと署名します。',
@@ -13448,14 +13448,14 @@ const SL = {
     mk_save_fail: 'Không thể lưu các mục đã thêm: ',
     consent_first: 'Hãy đánh dấu đồng ý chữ ký điện tử bên dưới, sau đó bạn có thể ký ngay.',
     undo_btn: 'Hoàn tác chữ ký và sửa',
-    undo_note: 'Nếu bỏ sót nội dung, bạn có thể hoàn tác, sửa rồi ký lại — <b>trong vòng 30 phút sau khi ký</b> và trước khi mọi người khác ký xong. Nội dung đã nhập và các mục đã thêm được giữ nguyên.',
-    undo_confirm: 'Hoàn tác chữ ký?\nNội dung đã nhập và các mục đã thêm được giữ nguyên. Hãy sửa rồi ký lại.',
+    undo_note: 'Nếu bỏ sót nội dung, bạn có thể hoàn tác, sửa rồi ký lại <b>trong thời hạn ký</b>. Khi mọi người đã ký xong, vẫn có thể sửa <b>trong vòng 24 giờ sau khi hoàn tất</b>. Nội dung đã nhập và các mục đã thêm được giữ nguyên.',
+    undo_confirm: 'Hoàn tác chữ ký?\nNội dung đã nhập và các mục đã thêm được giữ nguyên.\n\nSau khi sửa, bạn phải ký lại. Cho đến lúc đó, tài liệu ở trạng thái chưa hoàn tất.',
     undo_ok: 'Đã hoàn tác chữ ký. Vui lòng sửa và ký lại.',
-    undo_err_UNDO_TIME_PASSED: 'Đã quá 30 phút kể từ khi ký nên không thể hoàn tác.',
+    undo_err_UNDO_TIME_PASSED: 'Đã quá 24 giờ kể từ khi tài liệu hoàn tất nên không thể hoàn tác. Vui lòng nhờ bên gửi yêu cầu ký lại.',
     undo_err_DOC_COMPLETE: 'Không thể hoàn tác tài liệu mà mọi người đã ký xong.',
     undo_err_DEADLINE_PASSED: 'Đã quá hạn ký nên không thể hoàn tác.',
     undo_err_default: 'Không thể hoàn tác chữ ký.',
-    final_confirm: 'Chữ ký của bạn sẽ hoàn tất tài liệu này và không thể hoàn tác sau đó.\n\nBạn đã kiểm tra kỹ chưa?\n[OK] Hoàn tất ký   [Hủy] Quay lại sửa',
+    final_confirm: 'Chữ ký của bạn sẽ hoàn tất tài liệu này.\n\nBạn đã kiểm tra kỹ chưa?\n[OK] Hoàn tất ký   [Hủy] Quay lại sửa',
     rr_title: 'Người yêu cầu đã yêu cầu lại',
     rr_hint: 'Vui lòng xem nội dung bên dưới, sửa lại rồi ký lại. Nội dung đã nhập và các mục đã thêm trước đó vẫn được giữ nguyên.',
     sa_title: 'Tự động điền lần sau',
@@ -13546,7 +13546,7 @@ const SL = {
     pvs_edit: 'Chỉnh sửa',
     pvs_submit: 'Gửi chữ ký',
     pvs_note: 'Chữ ký và nội dung bạn nhập sẽ hiển thị như thế này. Nếu cần sửa, hãy nhấn <b>「Chỉnh sửa」</b> để quay lại.',
-    pvs_last: 'Bạn là người ký cuối cùng. Sau khi gửi, <b>tài liệu sẽ hoàn tất và không thể hoàn tác.</b> Nhấn 「Chỉnh sửa」 nếu cần sửa.',
+    pvs_last: 'Bạn là người ký cuối cùng. Sau khi gửi, <b>tài liệu sẽ hoàn tất.</b> Nhấn 「Chỉnh sửa」 nếu cần sửa.',
     pvs_mine: 'Tài liệu tôi đã ký',
     pvs_mine_btn: 'Xem tài liệu tôi đã ký',
     mk_tapnote: '<b>Chạm vào ô trống</b> trên tài liệu để viết ngay vào ô đó. Chạm vào <b>□</b> để đánh dấu, chạm vào <b>chỗ ký</b> để ký.',
@@ -13768,6 +13768,7 @@ async function openSignByToken(token) {
           ic('search') + ' ' + st('open_btn') + '</button>' +
           '<p style="font-size:11.5px;color:var(--text-muted);line-height:1.7;text-align:center;margin-top:2px;">' +
           st('kakao_note') + '</p>' +
+          (state.signPreview ? '' : undoBoxHtml()) +   // 요청자의 미리보기에서는 서명자 대신 되돌리지 못하게
         '</div>';
     }
     document.querySelector('.sign-actions').innerHTML = done;
@@ -13801,6 +13802,9 @@ async function openSignByToken(token) {
   // (원본 위에 빈 서명란을 그리면 서명이 안 된 것처럼 보인다)
   editor.innerHTML = '';
   const completed = d.status === 'complete' ? await loadCompletedDoc(token) : null;
+  // 완료된 지 24시간이 지났으면 되돌리기 버튼을 감춘다 (서버도 같은 기준으로 막는다)
+  const doneAt = Date.parse(completed?.document?.completed_at || '');
+  if (doneAt && Date.now() - doneAt > 864e5) document.querySelector('.sign-actions .undo-box')?.remove();
   if (d.file_path) {
     if (d.file_type === 'pdf' && completed) {
       let shown = false;
@@ -20316,6 +20320,7 @@ function openSignPad() {
   if (!checkSignMarks()) return;    // 비어 있는 텍스트 상자
   if (!checkAutoCells()) return;
   document.getElementById('sigModal').classList.add('active');
+  lockSignBg();
   state.currentSigMethod = 0;
   switchSigTab(0);
   // Pre-fill typed name if available
@@ -20349,7 +20354,27 @@ function clearSigPad() {
 
 function closeSigModal() {
   document.getElementById('sigModal').classList.remove('active');
+  unlockSignBg();
 }
+
+// 서명 창이 떠 있는 동안 뒤 화면을 그 자리에 붙잡아 둔다.
+// iOS · 카카오톡 브라우저는 overflow:hidden 만으로는 뒤 화면이 손가락을 따라 움직인다.
+function lockSignBg() {
+  if (state.signBgY != null) return;
+  state.signBgY = window.scrollY;
+  Object.assign(document.body.style, { position: 'fixed', top: -state.signBgY + 'px', left: '0', right: '0' });
+}
+function unlockSignBg() {
+  if (state.signBgY == null) return;
+  const y = state.signBgY;
+  state.signBgY = null;
+  Object.assign(document.body.style, { position: '', top: '', left: '', right: '' });
+  window.scrollTo(0, y);
+}
+// 서명을 그리는 손가락이 화면을 굴리거나 당기지 않게 (touch-action 을 따르지 않는 브라우저 대비)
+document.addEventListener('touchmove', e => {
+  if (e.cancelable && e.target.closest?.('.sig-pad-wrapper canvas, .pa-pad canvas')) e.preventDefault();
+}, { passive: false });
 
 async function submitSignature() {
   const method = state.currentSigMethod || 0;
@@ -20375,8 +20400,10 @@ async function submitSignature() {
 
   const methodKey = ['draw','typed','upload'][method];
   // 작성할 항목 · 추가한 항목이 맞는지 먼저 (틀리면 서명 창을 닫고 그 칸으로)
+  unlockSignBg();   // 틀린 칸으로 화면을 옮길 수 있게 잠깐 푼다
   if (!checkSignInputs()) { closeSigModal(); return; }
   if (!checkSignMarks()) { closeSigModal(); return; }
+  lockSignBg();
   state.pendingSig = { method, methodKey, sigData };
   const left = (state.signData?.all_signers || []).filter(x => x.status !== 'signed').length;
 
@@ -20496,7 +20523,7 @@ async function viewMySignedDoc(btn) {
 
 // 서명 완료 화면
 // ===== 서명 되돌리기 =====
-// 서명 후 30분 안, 다른 서명자가 남아 있을 때만. 기입 항목 · 직접 추가한 내용은 그대로 남는다.
+// 완료 전에는 서명 기한 안, 완료된 문서는 완료 후 24시간 안 (서버 esign_undo_signature 가 판단). 기입 항목 · 직접 추가한 내용은 그대로 남는다.
 function undoBoxHtml() {
   return '<div class="undo-box"><button type="button" class="btn-undo" onclick="undoMySignature(this)">' + ic('undo-2') + ' ' + st('undo_btn') + '</button>' +
     '<p>' + st('undo_note') + '</p></div>';
@@ -20542,7 +20569,7 @@ function showSignComplete(result) {
         ? '<button type="button" class="btn-secondary" style="margin-top:14px;width:100%;max-width:340px;padding:12px;" onclick="viewMySignedDoc(this)"><svg class="ico" aria-hidden="true"><use href="#i-file-text"/></svg> ' + st('pvs_mine_btn') + '</button>' : '') +
       '<div id="afterNoteDone"></div>' +
       '<p class="ip-notice">' + st('done_legal') + '</p>' +
-      (result.all_completed ? '' : undoBoxHtml()) +
+      undoBoxHtml() +
     '</div>';
   loadAfterNote().then(a => {
     const el = document.getElementById('afterNoteDone');
